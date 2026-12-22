@@ -1,20 +1,8 @@
-# Khaled Hasan - Data Analyst Portfolio
+# Khaled Hasan
 
-Professional portfolio showcasing my work as a Data Analyst and Power BI Developer.
+Portfolio site: [smartdatavisions.online](https://smartdatavisions.online)
 
-🔗 **Live Site**: [smartdatavisions.com](https://smartdatavisions.com)
+One HTML page with no build step, served by GitHub Pages. Edit `index.html` to change the text. Dashboard screenshots are in `img/`.
 
-## 🛠️ Built With
-- HTML5 & CSS3
-- JavaScript
-- GitHub Pages
-
-## 📊 Featured Projects
-- ITI Examination Management System (Full-stack Data Platform)
-- Egyptian Economic Dashboard (Real-time BI)
-- Amazon Dataset Analysis
-
-## 📫 Contact
-- Email: [contactme](contact@smartdatavisions.com)
-- LinkedIn: [Linkedin](www.linkedin.com/in/khaled-hasan-abdo)
-- GitHub: [@khaled-hasan-hasan](https://github.com/khaled-hasan-hasan)
+- Email: khaled.habdo@gmail.com
+- LinkedIn: [khaled-hasan-abdo](https://www.linkedin.com/in/khaled-hasan-abdo)

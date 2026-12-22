@@ -1,524 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Khaled Hasan - Data Analyst & BI Developer Portfolio. Specializing in SQL Server, Power BI, Python, Machine Learning, and ETL pipelines.">
-    <meta name="keywords" content="Data Analyst, BI Developer, Power BI, SQL Server, Python, Machine Learning, ETL, Data Engineering">
-    <title>Khaled Hasan | Data Analyst & BI Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khaled Hasan</title>
+<meta name="description" content="Khaled Hasan is a data analyst in Cairo who builds Power BI reports on SQL Server and moves dashboards from Zoho Analytics to Power BI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#5a606c,#a5acb9);--line:light-dark(#d5d8de,#323844);--red:light-dark(#c1121f,#ff6b73);--blue:light-dark(#0b4f8a,#7db8ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(33px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,.shots:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+small,.s{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#home" class="nav-logo">Khaled Hasan</a>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#certifications" class="nav-link">Certifications</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font-weight:600;font-size:19px}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
+#top{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(36px,5vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.hero header{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}.hero header p{font-size:19px;margin:0}
+#chart{width:100%;height:clamp(300px,36vw,420px);display:block}#chart text{font:400 14px Literata,Georgia,serif;fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:10px}
+.seg{display:flex;border:1px solid var(--ink)}.seg button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl label{flex:1 1 240px;font-size:16px}.ctl input{display:block;width:100%;height:28px;margin:4px 0 0;accent-color:var(--red)}
+.read{border-top:3px solid var(--ink);padding-top:16px}.read div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.read b{display:block;font-weight:600;font-size:clamp(40px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums}.read #full{color:var(--soft)}.read p{margin:8px 0 0;font-size:16px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero header{gap:14px}.hero header p{font-size:18px}nav b{flex-basis:100%}nav{gap:0 22px}}
+</style>
+<nav aria-label="Main"><b>Khaled Hasan</b><a href="#migration">Migration</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<main>
+<section class="band" id="top"><div class="hero">
+<header><h1>Power BI reports on SQL Server, checked against the source</h1>
+<p>I’m Khaled Hasan, a data analyst in Cairo. I work remotely for a US company, moving its dashboards from Zoho Analytics to Power BI.</p></header>
+<figure style="margin:0"><svg id="chart" role="img" aria-label="Sales this year and last year, by period"></svg>
+<div class="ctl"><div class="seg" id="seg" role="group" aria-label="Period"><button id="p-m" data-p="m" aria-pressed="true">Month</button><button id="p-q" data-p="q" aria-pressed="false">Quarter</button><button id="p-y" data-p="y" aria-pressed="false">Year</button></div>
+<label for="day">Data up to <strong id="date"></strong><input id="day" type="range" min="20" max="365" value="227"></label></div></figure>
+<div class="read"><div><b id="same"></b><p>This year against last year, both cut at the same day. This is the number to report.</p></div>
+<div><b id="full"></b><p>What the card says if last year is left whole. Drag the date to see how far off it gets.</p></div><small>Sample data</small></div>
+</div></section>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hi, I'm <span class="highlight">Khaled Hasan</span></h1>
-                <h2 class="hero-subtitle">Data Analyst | BI Developer | Data Engineer</h2>
-                <p class="hero-description">
-                    Transforming complex data into actionable insights through end-to-end solutions. 
-                    Specializing in <strong>SQL Server, Power BI, Python, Machine Learning</strong>, and <strong>ETL pipelines</strong>.
-                </p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-                <div class="hero-social">
-                    <a href="https://www.linkedin.com/in/khaled-hasan-abdo" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/khaled-hasan-hasan" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.kaggle.com/khaledabdo" target="_blank" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
-                    <a href="mailto:khaled.habdo@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#migration{background:light-dark(#0b4f8a,#0c2c4a);color:#fff}#migration .s{color:#d3e3f2}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:3px solid #fff}
+.steps div{padding:16px 22px 0 0;position:relative}.steps div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#fff}
+.steps p{margin:8px 0 0;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:44px;align-items:start}
+pre{margin:12px 0 0;padding:18px;overflow-x:auto;background:light-dark(#083b68,#081f35);font:14px/1.6 ui-monospace,Consolas,Menlo,monospace}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 0 9px 12px;border-bottom:1px solid #ffffff55;font-weight:400}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid #fff;margin-left:7px}.steps div{padding:0 0 24px 24px}.steps div::before{top:6px;left:-9px}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="migration"><h2>Moving a dashboard without changing its numbers</h2>
+<div class="steps"><div><h3>Trace</h3><p>Find the tables, queries and stored procedures behind each chart in the old dashboard.</p></div><div><h3>Rebuild</h3><p>Move that logic into SQL Server views, so the Power BI model reads clean tables.</p></div><div><h3>Measure</h3><p>Write the DAX in TMDL. Default dates follow the data, so nothing is pinned to a day.</p></div><div><h3>Reconcile</h3><p>Put old and new side by side, and match row counts and KPIs before handover.</p></div></div>
+<div class="two"><div><h3>The same-period measure behind the chart above</h3><pre tabindex="0">Sales PY Same Period =
+VAR LastDataDay =
+    CALCULATE ( MAX ( Sales[Date] ), REMOVEFILTERS () )
+RETURN
+    CALCULATE (
+        [Sales],
+        SAMEPERIODLASTYEAR ( 'Date'[Date] ),
+        'Date'[Date] &lt;= EDATE ( LastDataDay, -12 )
+    )</pre></div>
+<div><h3>What a reconciliation looks like</h3><table><thead><tr><th>Check</th><th>Old</th><th>New</th></tr></thead><tbody><tr><td>Rows</td><td>12,480</td><td>12,480</td></tr><tr><td>Surveys</td><td>3,115</td><td>3,115</td></tr><tr><td>Average score</td><td>8.74</td><td>8.74</td></tr></tbody></table><p class="s" style="margin-top:12px">Sample figures. Client work stays private.</p></div></div></section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        I'm a <strong>Data Analyst and BI Developer</strong> with comprehensive experience in building end-to-end data solutions. 
-                        Currently pursuing an <strong>MSc in Data Science at Cairo University</strong>, I combine academic rigor with practical expertise 
-                        gained through intensive training at ITI and NTI.
-                    </p>
-                    <p>
-                        My expertise spans the entire data pipeline: from <strong>database design and ETL development</strong> using SQL Server and SSIS, 
-                        to <strong>machine learning model deployment</strong> with Python and PyTorch, to creating <strong>interactive business intelligence 
-                        dashboards</strong> in Power BI. I excel at translating complex technical implementations into clear business value.
-                    </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div>
-                                <h4>Education</h4>
-                                <p>MSc Data Science (In Progress)<br>BSc Computer Science</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-certificate"></i>
-                            <div>
-                                <h4>Training</h4>
-                                <p>ITI Power BI Developer<br>NTI Machine Learning</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-project-diagram"></i>
-                            <div>
-                                <h4>Projects</h4>
-                                <p>5+ End-to-End<br>Data Solutions</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#projects h3{font-size:26px}.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:40px}
+.proj+.proj{border-top:1px solid var(--line);padding-top:44px;margin-top:52px}.proj ul{padding-left:20px;margin:14px 0}.proj li{margin-bottom:8px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{flex:0 0 100%;margin:0;scroll-snap-align:start}.shots img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+.shots figcaption{font-size:16px;margin-top:8px}.go{display:flex;gap:10px;margin-top:8px}.go button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:14px;align-items:center;font-size:16px}.bars i{display:block;font-style:normal;background:var(--blue);color:light-dark(#fff,#0f1217);padding:7px 10px;text-align:right;font-variant-numeric:tabular-nums}.bars .hi{background:var(--red)}
+.trade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;border-top:3px solid var(--ink);padding-top:16px}.trade b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;font-variant-numeric:tabular-nums}.trade p{font-size:16px;margin:4px 0 0}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:minmax(0,1fr);gap:3px}}
+</style>
+<section class="band" id="projects"><h2>Projects you can open</h2>
+<article class="proj"><div><h3>Examination management system</h3><p class="s" style="margin-top:8px">ITI team project, 2025</p><p>A SQL Server exam database of 24 tables, a galaxy-schema warehouse beside it, and Power BI dashboards on top.</p>
+<ul><li>SSIS packages load the warehouse</li><li>SSRS reports run from stored procedures</li><li>A Flask web app runs and grades the exams</li></ul><p><a href="https://github.com/khaled-hasan-hasan/ITI-Examination-System">See the code on GitHub</a></p><small>The dashboards show generated sample data.</small></div>
+<div><div class="shots" id="shots" tabindex="0" aria-label="Dashboard screenshots"></div><div class="go"><button id="prev">Previous</button><button id="next">Next</button></div></div></article>
+<article class="proj"><div><h3>Credit card fraud detection</h3><p class="s" style="margin-top:8px">Python, scikit-learn and PyTorch, 2025</p><p>Fraud is rare, so accuracy says little. I compared four model types on how well they find the fraud cases themselves.</p><p>The neural network, trained with focal loss, came first by a small margin.</p><p><a href="https://github.com/khaled-hasan-hasan/Credit_Card_Fraud_Detection">See the code on GitHub</a></p></div>
+<div><p><strong>F1 score on the fraud class, validation data</strong></p><div class="bars" id="bars"></div>
+<div class="trade"><div><b>0.95 recall</b><p>Neural network at the default threshold, with 0.79 precision. It misses few frauds.</p></div><div><b>0.95 precision</b><p>The same network at the tuned threshold, with 0.79 recall. It raises few false alarms.</p></div></div></div></article></section>
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-database"></i></div>
-                    <h3>Data Engineering</h3>
-                    <div class="skill-tags">
-                        <span>SQL Server</span>
-                        <span>SSIS</span>
-                        <span>SSAS</span>
-                        <span>PostgreSQL</span>
-                        <span>ETL</span>
-                        <span>Data Warehousing</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Business Intelligence</h3>
-                    <div class="skill-tags">
-                        <span>Power BI</span>
-                        <span>DAX</span>
-                        <span>Power Query</span>
-                        <span>Tableau</span>
-                        <span>SSRS</span>
-                        <span>Excel</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-code"></i></div>
-                    <h3>Programming</h3>
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>SQL</span>
-                        <span>Pandas</span>
-                        <span>NumPy</span>
-                        <span>Flask</span>
-                        <span>REST API</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                    <h3>Machine Learning</h3>
-                    <div class="skill-tags">
-                        <span>Scikit-learn</span>
-                        <span>PyTorch</span>
-                        <span>Deep Learning</span>
-                        <span>Model Deployment</span>
-                        <span>Statistical Analysis</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-tools"></i></div>
-                    <h3>Tools & Platforms</h3>
-                    <div class="skill-tags">
-                        <span>Git/GitHub</span>
-                        <span>Jupyter</span>
-                        <span>Linux</span>
-                        <span>Azure</span>
-                        <span>Trello</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#experience{background:light-dark(#f3f4f6,#171b22)}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:34px}
+.job{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}.job:first-child{border-top:3px solid var(--ink)}.job p{margin:4px 0 0;font-size:16px}
+dl{margin:0;border-top:3px solid var(--ink)}dl div{padding:13px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:2px 0 0;font-size:16px}
+@media(max-width:760px){.cols,.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><h2>Experience and certifications</h2><div class="cols"><div id="jobs"></div>
+<dl><div><dt>Fabric Analytics Engineer Associate (DP-600)</dt><dd><a href="https://learn.microsoft.com/en-gb/users/07371517/credentials/cbedc39900d7587c">Microsoft, 2026</a></dd></div><div><dt>Power BI Data Analyst Associate (PL-300)</dt><dd>Microsoft, 2025</dd></div><div><dt>Associate Data Analyst in SQL</dt><dd><a href="https://www.datacamp.com/statement-of-accomplishment/track/86b8751d25529b137fec68df1faca6491e0706c1?raw=1">DataCamp, 2025</a></dd></div><div><dt>Google Data Analytics Professional Certificate</dt><dd><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/5XBHN76GQQFR">Coursera, 2024</a></dd></div>
+<div><dt>Tools I use</dt><dd>Power BI, DAX, TMDL, Power Query, Microsoft Fabric, SQL Server, SSIS, SSRS, Zoho Analytics, Python, Azure DevOps, Git</dd></div></dl></div></section>
 
-  <!-- Projects Section - PROFESSIONAL VERSION -->
-<section class="projects" id="projects">
-    <div class="container">
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">End-to-end data solutions integrating databases, ETL, machine learning, and business intelligence</p>
-
-        <!-- Project 1: ITI Examination System -->
-        <article class="project-card featured-project">
-            <div class="project-badge-container">
-                <span class="featured-badge">⭐ Featured Project</span>
-            </div>
-            
-            <div class="project-header-pro">
-                <h3>ITI Examination Management System</h3>
-                <p class="project-category">Full-Stack Data Engineering Project</p>
-            </div>
-
-            <div class="project-body">
-                <div class="project-summary">
-                    <p><strong>Challenge:</strong> Educational institutions needed a comprehensive examination system integrating automated grading, real-time analytics, and AI support across 12 branches serving 9,000 students.</p>
-                    
-                    <p><strong>Solution:</strong> Built a full-stack data platform with Flask REST API, Gemini AI chatbot, ML prediction models, SSIS ETL pipelines, and interactive Power BI dashboards with 4 analytical views.</p>
-                    
-                    <p><strong>Impact:</strong> Reduced manual processing by 80%, enabled real-time decision-making for 96 instructors, and achieved 85% average attendance rate with automated tracking.</p>
-                </div>
-
-                <div class="project-gallery">
-                    <img src="1.jpg" alt="Executive Summary Dashboard" loading="lazy">
-                    <img src="2.jpg" alt="Student Analytics Dashboard" loading="lazy">
-                    <img src="16.jpg" alt="Attendance Tracking Dashboard" loading="lazy">
-                    <img src="6.jpg" alt="Instructor Performance Dashboard" loading="lazy">
-                    <img src="ERD_Examination.jpeg" alt="Database ERD Diagram" loading="lazy">
-                    <img src="DWH_Diagram.jpg" alt="Data Warehouse Schema" loading="lazy">
-                    <img src="login_page.jpeg" alt="Login Page" loading="lazy">
-                    <img src="ai_page.jpeg" alt="Suggestion Page" loading="lazy">
-                    <img src="lr_page.jpeg" alt="Predictiong Page" loading="lazy">
-                    <img src="chatbot_page.jpeg" alt="Chatbot Page" loading="lazy">
-                
-                    
-                    
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-badge">Flask</span>
-                    <span class="tech-badge">Python</span>
-                    <span class="tech-badge">SQL Server</span>
-                    <span class="tech-badge">SSIS</span>
-                    <span class="tech-badge">Power BI</span>
-                    <span class="tech-badge">DAX</span>
-                    <span class="tech-badge">Scikit-learn</span>
-                    <span class="tech-badge">Gemini API</span>
-                    <span class="tech-badge">REST API</span>
-                    <span class="tech-badge">ETL</span>
-                </div>
-
-                <div class="project-links-pro">
-                    <a href="https://github.com/khaled-hasan-hasan/ITI-Examination-System" target="_blank" class="btn-github">
-                        <i class="fab fa-github"></i> View Source Code
-                    </a>
-                    <a href="https://github.com/khaled-hasan-hasan/ITI-Examination-System#readme" target="_blank" class="btn-docs">
-                        <i class="fas fa-book"></i> Documentation
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Project 2: Credit Card Fraud Detection -->
-        <article class="project-card">
-            <div class="project-header-pro">
-                <h3>Credit Card Fraud Detection System</h3>
-                <p class="project-category">Machine Learning & Deep Learning</p>
-            </div>
-
-            <div class="project-body">
-                <div class="project-summary">
-                    <p><strong>Challenge:</strong> Financial institutions lose billions to fraud. Traditional methods fail with severe class imbalance (frauds < 0.2% of transactions).</p>
-                    
-                    <p><strong>Solution:</strong> Developed deep learning models using PyTorch with Focal Loss for imbalance handling, ensemble methods combining Random Forest, Neural Networks, and LDA with optimal threshold tuning.</p>
-                    
-                    <p><strong>Impact:</strong> Achieved 0.95 F1-score (recall) and 0.93 F1 macro average with Neural Network. Random Forest delivered 0.93 F1-score, significantly outperforming baseline methods.</p>
-                </div>
-
-                <div class="project-gallery">
-                    <img src="model_comparison-(validation dataset).jpg" alt="Model Performance Comparison" loading="lazy">
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-badge">Python</span>
-                    <span class="tech-badge">PyTorch</span>
-                    <span class="tech-badge">Scikit-learn</span>
-                    <span class="tech-badge">Pandas</span>
-                    <span class="tech-badge">NumPy</span>
-                    <span class="tech-badge">Deep Learning</span>
-                    <span class="tech-badge">Focal Loss</span>
-                </div>
-
-                <div class="project-links-pro">
-                    <a href="https://github.com/khaled-hasan-hasan/Credit_Card_Fraud_Detection" target="_blank" class="btn-github">
-                        <i class="fab fa-github"></i> View Source Code
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Project 3: Marketing Campaign Analysis -->
-        <article class="project-card">
-            <div class="project-header-pro">
-                <h3>Marketing Campaign Performance Analysis</h3>
-                <p class="project-category">Data Analysis & Customer Segmentation</p>
-            </div>
-
-            <div class="project-body">
-                <div class="project-summary">
-                    <p><strong>Challenge:</strong> Marketing teams needed data-driven insights on campaign effectiveness across 4 languages and multiple regions to optimize ROI.</p>
-                    
-                    <p><strong>Solution:</strong> Analyzed conversion rates, performed customer segmentation using clustering, and created visualizations identifying high-performing markets and optimization opportunities.</p>
-                    
-                    <p><strong>Impact:</strong> German market showed 0.70% conversion (3.5x average), Arabic 0.50%, enabling data-driven budget allocation saving estimated 40% in marketing spend.</p>
-                </div>
-
-                <div class="project-gallery">
-                    <img src="market compaign.png" alt="Conversion Rate by Language" loading="lazy">
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-badge">Python</span>
-                    <span class="tech-badge">Pandas</span>
-                    <span class="tech-badge">Matplotlib</span>
-                    <span class="tech-badge">Seaborn</span>
-                    <span class="tech-badge">Statistical Analysis</span>
-                </div>
-
-                <div class="project-links-pro">
-                    <a href="https://www.kaggle.com/code/khaledabdo/analyzing-marketing-campaign" target="_blank" class="btn-github">
-                        <i class="fab fa-kaggle"></i> View on Kaggle
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Project 4: Olympic Games Analytics -->
-        <article class="project-card">
-            <div class="project-header-pro">
-                <h3>Olympic Games Historical Analytics</h3>
-                <p class="project-category">SQL & Database Design</p>
-            </div>
-
-            <div class="project-body">
-                <div class="project-summary">
-                    <p><strong>Challenge:</strong> Analyze 120 years of Olympic data (1896-2016) to uncover athlete performance trends, country dominance patterns, and medal distributions.</p>
-                    
-                    <p><strong>Solution:</strong> Designed normalized database with 4 tables (Athletes, Countries, Summer/Winter Games), implemented complex SQL queries using window functions, CTEs, and multi-dimensional analysis.</p>
-                    
-                    <p><strong>Impact:</strong> Revealed top-performing nations, athlete demographic evolution, sport-specific patterns, and gender participation trends enabling historical insights and predictions.</p>
-                </div>
-
-                <div class="project-gallery">
-                    <img src="ERD_Olympics.jpg" alt="Olympic Database ERD" loading="lazy">
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-badge">SQL</span>
-                    <span class="tech-badge">SQL Server</span>
-                    <span class="tech-badge">Database Design</span>
-                    <span class="tech-badge">ERD Modeling</span>
-                    <span class="tech-badge">Data Analysis</span>
-                </div>
-
-                <div class="project-links-pro">
-                    <a href="https://github.com/khaled-hasan-hasan/SQL_projects/tree/main/Reporting%20SQL" target="_blank" class="btn-github">
-                        <i class="fab fa-github"></i> View Source Code
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Project 5: Hotel Booking Analysis -->
-        <article class="project-card">
-            <div class="project-header-pro">
-                <h3>Hotel Booking Analysis Dashboard</h3>
-                <p class="project-category">Business Intelligence & Visualization</p>
-            </div>
-
-            <div class="project-body">
-                <div class="project-summary">
-                    <p><strong>Challenge:</strong> Hotel management needed insights on revenue trends, guest preferences, meal/room performance, and seasonal patterns for strategic decisions.</p>
-                    
-                    <p><strong>Solution:</strong> Built Power BI dashboard with star schema, advanced DAX measures for time intelligence, interactive visualizations with drill-through and dynamic filtering across 3 analytical pages.</p>
-                    
-                    <p><strong>Impact:</strong> Enabled real-time revenue tracking, identified high-margin room types, optimized meal offerings, and improved demand forecasting for capacity planning.</p>
-                </div>
-
-                <div class="project-gallery">
-                    <img src="Executive_Sammary.png" alt="Executive Summary" loading="lazy">
-                    <img src="Guests.png" alt="Guest Analysis" loading="lazy">
-                    <img src="Rooms&meals.png" alt="Rooms & Meals Analysis" loading="lazy">
-                    <video src="2025-11-11 13-55-52.mp4" controls loading="lazy"></video>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-badge">Power BI</span>
-                    <span class="tech-badge">DAX</span>
-                    <span class="tech-badge">Power Query</span>
-                    <span class="tech-badge">Star Schema</span>
-                    <span class="tech-badge">Data Modeling</span>
-                </div>
-
-                <div class="project-links-pro">
-                    <a href="https://github.com/khaled-hasan-hasan/Hotel-BI-Project" target="_blank" class="btn-github">
-                        <i class="fab fa-github"></i> View Source Code
-                    </a>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</section>
-
-
-
-    <!-- Certifications Section -->
-    <section class="certifications" id="certifications">
-        <div class="container">
-            <h2 class="section-title">Certifications & Education</h2>
-            
-            <div class="cert-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon education"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="timeline-content">
-                        <h3>MSc in Data Science</h3>
-                        <p class="timeline-org">Cairo University, Egypt</p>
-                        <p class="timeline-date">Expected Graduation: 2026 | Currently Enrolled</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon training"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <div class="timeline-content">
-                        <h3>Power BI Developer Track</h3>
-                        <p class="timeline-org">Information Technology Institute (ITI)</p>
-                        <p class="timeline-date">2025 | 4-Month Intensive Program</p>
-                        <p>Comprehensive training in BI development, data warehousing, ETL design, and advanced analytics</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon certification"><i class="fas fa-certificate"></i></div>
-                    <div class="timeline-content">
-                        <h3>Associate Data Analyst in SQL</h3>
-                        <p class="timeline-org">DataCamp</p>
-                        <p class="timeline-date">2025</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon training"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <div class="timeline-content">
-                        <h3>Machine Learning Trainee</h3>
-                        <p class="timeline-org">National Telecommunication Institute (NTI)</p>
-                        <p class="timeline-date">2024</p>
-                        <p>Practical experience in supervised/unsupervised learning, model development, and deployment</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon certification"><i class="fas fa-certificate"></i></div>
-                    <div class="timeline-content">
-                        <h3>Google Data Analytics Professional Certificate</h3>
-                        <p class="timeline-org">Coursera</p>
-                        <p class="timeline-date">2024</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon education"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="timeline-content">
-                        <h3>BSc in Computer Science</h3>
-                        <p class="timeline-org">Tanta University, Egypt</p>
-                        <p class="timeline-date">Graduated: July 2023</p>
-                        <p>Grade: Very Good | Graduation Project: Excellent</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon certification"><i class="fas fa-certificate"></i></div>
-                    <div class="timeline-content">
-                        <h3>Data Analyst with Python Track</h3>
-                        <p class="timeline-org">DataCamp</p>
-                        <p class="timeline-date">2022</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon certification"><i class="fas fa-certificate"></i></div>
-                    <div class="timeline-content">
-                        <h3>Data Challenger Track</h3>
-                        <p class="timeline-org">FWD/Udacity</p>
-                        <p class="timeline-date">2021</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Work Together</h2>
-            <p class="section-subtitle">
-                I'm always open to discussing new projects, opportunities, or collaborations in data analytics and business intelligence.
-            </p>
-            
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <h3>Email</h3>
-                    <a href="mailto:khaled.habdo@gmail.com">khaled.habdo@gmail.com</a>
-                </div>
-                
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
-                    <h3>LinkedIn</h3>
-                    <a href="https://www.linkedin.com/in/khaled-hasan-abdo" target="_blank">linkedin.com/in/khaled-hasan-abdo</a>
-                </div>
-                
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fab fa-github"></i></div>
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/khaled-hasan-hasan" target="_blank">github.com/khaled-hasan-hasan</a>
-                </div>
-                
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fab fa-kaggle"></i></div>
-                    <h3>Kaggle</h3>
-                    <a href="https://www.kaggle.com/khaledabdo" target="_blank">kaggle.com/khaledabdo</a>
-                </div>
-            </div>
-            
-            <div class="contact-location">
-                <i class="fas fa-map-marker-alt"></i>
-                <p>Cairo, Egypt</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Khaled Hasan. All rights reserved.</p>
-            <p class="footer-note">Built with passion for data and insights</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<style>
+#contact{background:light-dark(#c1121f,#7d0f18);color:#fff}#contact a{color:#fff}.mail{display:inline-block;font-size:clamp(23px,4.2vw,46px);font-weight:600;line-height:1.2;margin:18px 0 22px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:4px 30px}.links a{padding:10px 0}
+</style>
+<section class="band" id="contact"><h2>Have a dashboard to build or move?</h2><div><a class="mail" href="mailto:khaled.habdo@gmail.com">khaled.habdo@gmail.com</a></div><div class="links"><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a><span style="padding:10px 0">Arabic and English</span></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],len=[31,28,31,30,31,30,31,31,30,31,30,31];
+const start=len.map((_,i)=>len.slice(0,i).reduce((a,b)=>a+b,0)),all=[...start,365];
+// Sample data: two years of daily sales as running totals
+const py=[0],cy=[0];for(let d=0;d<365;d++){const s=100*(1+.22*Math.sin((d-70)/58))+((d*37)%23)-11;py.push(py[d]+s);cy.push(cy[d]+s*(1.075+.05*Math.sin(d/40)))}
+const cuts={m:all,q:[0,90,181,273,365],y:[0,365]},names={m:M,q:['Jan to Mar','Apr to Jun','Jul to Sep','Oct to Dec'],y:['Full year']};
+let per='m';const pct=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%';
+function draw(){const day=+$('day').value,sv=$('chart'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+ const mi=all.findIndex(x=>x>=day)-1;$('date').textContent=(day-all[mi])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][mi];
+ const same=cy[day]/py[day]-1,full=cy[day]/py[365]-1;$('same').textContent=pct(same);$('full').textContent=pct(full);
+ const c=cuts[per],n=c.length-1,T=66,B=H-28,max=Math.max(...c.slice(1).map((e,i)=>Math.max(py[e]-py[c[i]],cy[e]-cy[c[i]]))),y=v=>B-(B-T)*v/max,g=W/n,bw=Math.min(g*.38,120);
+ let o=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="var(--ink)"/>`,part;
+ for(let i=0;i<n;i++){const a=c[i],e=c[i+1],t=Math.max(a,Math.min(day,e)),L=py[e]-py[a],Ls=py[t]-py[a],C=cy[t]-cy[a],m=g*i+g/2,x=m-bw-1;
+  o+=`<rect x="${x+.75}" y="${y(L)}" width="${bw-1.5}" height="${B-y(L)}" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3" opacity="${t<e?1:0}"/><rect x="${x}" y="${y(Ls)}" width="${bw}" height="${B-y(Ls)}" fill="var(--blue)"/><rect x="${m+1}" y="${y(C)}" width="${bw}" height="${B-y(C)}" fill="var(--red)"/>`;
+  if(n<12||W>560||i%2==0)o+=`<text x="${m}" y="${H-8}" text-anchor="middle">${names[per][i].replace(/ to .*/,W<480&&n==4?'–'+names[per][i].slice(-3):'$&')}</text>`;
+  if(i==0)o+=`<path d="M${x+bw/2} ${y(Ls)-4}V24M${m+1+bw/2} ${y(C)-4}V46" stroke="var(--ink)" fill="none"/><text x="${x+bw/2-2}" y="18" style="fill:var(--blue)">Last year</text><text x="${m+1+bw/2-2}" y="40" style="fill:var(--red)">This year</text>`;
+  if(t<e&&!part&&(t>a||day==a))part=[x+bw/2,y(L)]}
+ if(part){const [px,top]=part,short=W<600,right=px+(short?70:300)>W,far=px>150;
+  if(n==1)o+=`<path d="M${W/2-bw-1} ${top+14}h-10" stroke="var(--ink)"/><text x="${W/2-bw-13}" y="${top+19}" text-anchor="end">Left out</text>`;
+  else if(far){o+=`<path d="M${px} ${top+6}V46" stroke="var(--ink)" fill="none"/><circle cx="${px}" cy="${top+6}" r="3" fill="var(--ink)"/><text x="${right?px+4:px-4}" y="40" text-anchor="${right?'end':'start'}">${short?'Left out':'Rest of last year, left out of the comparison'}</text>`}}
+ sv.innerHTML=o;sv.setAttribute('aria-label',`Sales up to ${$('date').textContent}: ${pct(same)} against the same days last year.`)}
+$('day').addEventListener('input',draw);$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;for(const x of $('seg').children)x.setAttribute('aria-pressed',x==b);draw()});
+new ResizeObserver(draw).observe($('chart'));document.fonts?.ready.then(draw);
+const shots=[['summary','Summary page: students, instructors and branches'],['questions','Question accuracy by difficulty and department'],['attendance','Attendance rate by track, city and date'],['courses','Course portfolio by department and difficulty'],['operations','Class use and branch workload'],['students','Student numbers, cities and graduation over time']];
+$('shots').innerHTML=shots.map(([f,t],i)=>`<figure><img src="img/${f}.webp" width="1400" height="679" alt="Power BI dashboard. ${t}"${i?' loading="lazy"':''}><figcaption>${t}</figcaption></figure>`).join('');
+const step=d=>{const s=$('shots');s.scrollTo({left:Math.round(s.scrollLeft/(s.clientWidth+14)+d)*(s.clientWidth+14),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));$('shots').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();step(e.key=='ArrowRight'?1:-1)}});
+$('bars').innerHTML=[['Neural network',.86,1],['Random forest',.85],['Linear discriminant',.83],['Logistic regression',.82]].map(([n,v,h])=>`<div><span>${n}</span><i class="${h?'hi':''}" style="width:${v*100}%">${v.toFixed(2)}</i></div>`).join('');
+$('jobs').innerHTML=[['Feb 2026 to now','Jr. Data Analyst, contract','Pulse, Ohio, USA (remote)','Power BI migration, SQL Server views, DAX measures, and a daily Python load of client sales files.'],['Jan 2026','BI Analyst','Ibnsina Pharma, Cairo',''],['2025','Power BI Developer Track','Information Technology Institute (ITI), 4 months','BI development, ETL design, data warehousing and DAX.'],['In progress','MSc in Data Science','Cairo University',''],['2023','BSc in Computer Science','Tanta University, grade: Very Good','']].map(([d,t,w,x])=>`<div class="job"><span class="s">${d}</span><div><h3>${t}</h3><p>${w}</p>${x?`<p>${x}</p>`:''}</div></div>`).join('');
+}</script>
+</body></html>
