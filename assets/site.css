@@ -416,6 +416,7 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
 .marked h3 { margin-bottom: 14px; }
 .marked h3:not(:first-child) { margin-top: 24px; }
 .marked li { margin-bottom: 10px; }
+.marked .scroll { margin-bottom: 22px; }
 .marked > :last-child, .marked :is(p, li):last-child { margin-bottom: 0; }
 .marked ins { text-decoration: none; font-weight: 650; }
 .marked .no:not(:last-child) bdi { text-decoration: line-through 1.5px #14161ab0; }
@@ -450,7 +451,8 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
 .strip .may { background: var(--grey); color: light-dark(#14161a, #fff); }
 .strip .no { background: var(--red); }
 .strip i:empty { padding: 0; }
-@media (max-width: 900px) { .strip .thin { padding: 0; font-size: 0; } }
+.strip .thin { min-width: 14px; padding: 0; text-align: center; }
+@media (max-width: 900px) { .strip .slim { padding: 0; text-align: center; } }
 .strips + .marks .may { background: var(--grey); box-shadow: none; }
 .cmp { max-width: 860px; }
 .cmp th.r { width: 11em; }

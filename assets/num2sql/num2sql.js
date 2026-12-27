@@ -28,9 +28,9 @@ export function setup(tables, buffer) {
     compare: T.compare.map(([p, side, closed]) => [rx(p, "g"), side, closed]), cues, up: rx(T.up), down: rx(T.down), above: rx(T.above),
     below: rx(T.below), between: rx(T.between), per: rx(T.per), missing: rx(T.missing), minus: rx(T.minus), negation: rx(T.negation), each: rx(T.each), led: Object.fromEntries(T.led.map((k) => [k, rx(T.cues[k], "g")])), eachAll: rx(T.each, "g"), trend: rx(T.trend), level: rx(T.level), grewTo: rx(T.grewTo),
     none: rx(" (no|none|zero|never|without|nobody|بدون|صفر|لا) "), units: Object.fromEntries(Object.entries(T.perUnits).map(([k, p]) => [k, rx(p)])),
-    notAddable: rx(T.notAddable), id: rx(T.id), pctName: rx(T.pctName, "i"), sentence: rx(T.sentence, "g"), abbreviation: rx(T.abbreviation),
-    monthBefore: rx(`\\b(?:${T.month})\\.?\\s$`, "i"), monthAfter: rx(`^\\s(?:${T.month})\\b`, "i"),
-    numbered: rx("\\b(?:أكبر|أعلى|أول|أهم|top|largest|q|quarter|page|step|version|v|chapter|figure|table|phase|week|day)\\s?$", "i"),
+    notAddable: rx(T.notAddable), id: rx(T.id), thing: rx(T.thing), code: rx(T.code), year: rx(T.year), fiscal: rx(T.fiscal, "gi"), yearMonth: rx(T.yearMonth, "g"), monthNumber: rx(T.monthNumber, "g"), may: rx(T.may, "g"), monthYear: rx(T.monthYear, "g"), yearName: rx(T.yearName), date: rx(T.date, "g"), pctName: rx(T.pctName, "i"), sentence: rx(T.sentence, "g"), abbreviation: rx(T.abbreviation),
+    monthBefore: rx(`\\b(?:${T.month})\\.?(?:\\s|\\s?[-'’]\\s?)$`, "i"), monthAfter: rx(`^\\s(?:${T.month})\\b`, "i"),
+    numbered: rx(T.numbered),
     leavesOut: rx(T.leavesOut),
     hedges: T.hedges.map(([k, ws]) => [k, new RegExp(`(?:^|\\s)(?:${ws.map(escape).join("|")})(?:\\sa|\\sthe)?$`, "u")]),
     range: /(?<!\d)(?:1[6-9]|20)\d\d(?!\d)/g,
@@ -44,7 +44,7 @@ Object.assign(DIGIT, { "٫": ".", "٬": ",", "٪": "%" });
 const digits = (s) => s.replace(/[٠-٩۰-۹٫٬٪]/g, (c) => DIGIT[c]);
 
 function split(text) {
-  const s = String(text).normalize("NFKC").replaceAll("’", "'").replace(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, " ").replaceAll("_", " ");
+  const s = String(text).normalize("NFKC").replace(/[\u0640\u064b-\u065f\u0670]/g, "").replaceAll("’", "'").replace(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, " ").replaceAll("_", " ");
   return (s.match(/[\p{L}\p{Nl}\p{No}]+(?:'[\p{L}\p{Nl}\p{No}]+)?|\p{Nd}+(?:\.\p{Nd}+)?/gu) || []).map((w) => w.toLowerCase().replace(/'s$/, ""));
 }
 
@@ -58,7 +58,7 @@ function stem(w) {
 function cut(w) {
   if (isDigits(w) || w.length < 4) return w;
   if (w[0] >= "\u0600" && w[0] <= "\u06ff") {
-    w = w.replace(/[\u064b-\u0652]/g, "").replace(/[إأآ]/g, "ا").replaceAll("ى", "ي").replaceAll("ة", "ه");
+    w = w.replace(/[إأآ]/g, "ا").replaceAll("ى", "ي").replaceAll("ة", "ه");
     for (const p of ["وال", "بال", "كال", "فال", "لل", "ال"]) if (w.startsWith(p) && w.length - p.length >= 3) return w.slice(p.length);
     return w;
   }
@@ -75,7 +75,8 @@ function english(w) {
   if (got) return got;
   const s = stem(w), shorter = [s];
   for (const p of "وفبلك") if (s.startsWith(p) && s.length > 3) shorter.push(stem(s.slice(1)));
-  for (const x of [...shorter]) for (const e of ["نا", "ها", "هم", "ات", "ين", "ون", "ه", "ي"]) if (x.endsWith(e) && x.length - e.length >= 3) shorter.push(x.slice(0, -e.length));
+  for (const x of [...shorter]) for (const e of ["نا", "ها", "هم", "ات", "ين", "ون", "ه", "ي", "ا"]) if (x.endsWith(e) && x.length - e.length >= 3) shorter.push(x.slice(0, -e.length));
+  for (const x of [...shorter]) if (x.endsWith("ت") && x.length >= 4) shorter.push(x.slice(0, -1) + "ه"); // "ميزانيتها", its budget, is "ميزانية" and "ها"
   got = []; for (const x of shorter) if (T.arabic[x]) { got = T.arabic[x]; break; }
   translated.set(w, got);
   return got;
@@ -149,6 +150,9 @@ function wordValue(s) {
   return total + part;
 }
 
+/** خمسة وعشرون is five and twenty. */
+const arabicValue = (s) => s.split(/\s+/).reduce((sum, w) => sum + (T.arWords[w] || T.arWords[w.slice(1)] || 0), 0);
+
 export function findNumbers(text) {
   const t = digits(text), out = [];
   for (const m of t.matchAll(RX.number)) {
@@ -156,11 +160,12 @@ export function findNumbers(text) {
     if (g.ord) continue;
     let n;
     if (g.num) {
-      const raw = g.num.replaceAll(",", ""), scale = T.scales[(g.scale || "").toLowerCase()] ?? 1, d = raw.includes(".") ? raw.split(".")[1].length : 0;
-      n = new Num("", Number(raw) * scale * (g.sign ? -1 : 1), 10 ** -d * scale, !!g.pct, (g.cur || "").trim());
-    } else if (g.frac) n = new Num("", T.fractions[g.frac.toLowerCase()], 5, true, "", true);
+      const raw = g.num.replace(/[,،]/g, ""), scale = T.scales[(g.scale || "").toLowerCase()] ?? 1, d = raw.includes(".") ? raw.split(".")[1].length : 0;
+      n = new Num("", Number(raw) * scale * (g.sign ? -1 : 1), 10 ** -d * scale, !!(g.pct || g.lead), (g.cur || (!g.pct && !g.lead && g.aft) || "").trim());
+    } else if (g.fscale) { const scale = T.scales[g.fscale.toLowerCase()]; n = new Num("", T.fractions[g.frac.toLowerCase()] / 100 * scale, scale / 10, false, "", true); } // half a million
+    else if (g.frac) n = new Num("", T.fractions[g.frac.toLowerCase()], 5, true, "", true);
     else if (g.word) { const scale = T.scales[(g.wscale || "").toLowerCase()] ?? 1; n = new Num("", wordValue(g.word) * scale, scale, !!g.wpct, "", true); }
-    else { const scale = T.scales[g.arscale || ""] ?? 1; n = new Num("", T.arWords[g.ar] * scale, scale, !!g.arpct, "", true); }
+    else { const scale = T.scales[g.arscale || ""] ?? 1; n = new Num("", arabicValue(g.ar) * scale, scale, !!g.arpct, "", true); }
     n.start = m.index + m[0].length - m[0].trimStart().length; n.end = m.index + m[0].length;
     n.text = text.slice(n.start, n.end);
     const before = t.slice(0, n.start).toLowerCase().split(/\s+/).filter(Boolean).join(" ").slice(-24);
@@ -305,7 +310,7 @@ export class Table {
     this.kinds[c] = "number"; this.cells.push(x);
     const u = distinct(x), n = this.n, whole = u.every((v) => v === Math.floor(v)), flag = u.length === 2 && u[0] === 0 && u[1] === 1;
     if (!flag) this.measure(c, x, u);
-    const few = u.length <= Math.max(60, Math.min(400, 0.05 * n)) || (RX.id.test(c) && u.length < Math.min(0.98 * n, MAX_VALUES));
+    const few = u.length <= Math.max(60, Math.min(400, 0.05 * n)) || (whole && numbered(c, u) && u.length < Math.min(0.98 * n, MAX_VALUES));
     const listed = whole && few && (!u.length || Math.max(-u[0], u[u.length - 1]) < 2 ** 53);
     if (listed) { const at = new Map([...u].map((v, i) => [v, i])); this.add(c, "", Int32Array.from(x, (v) => Number.isNaN(v) ? -1 : at.get(v)), [...u]); }
     if (u.length > 2 && u[0] === 0) this.add(c, "any", Int32Array.from(x, (v) => v > 0 ? 0 : listed ? -1 : v === 0 ? 1 : -1), listed ? ["> 0"] : ["> 0", "0"], x.reduce((s, v) => s + !Number.isNaN(v), 0));
@@ -313,7 +318,7 @@ export class Table {
   }
   measure(c, x, u, expr = "") {
     const whole = u.every((v) => v === Math.floor(v)), year = whole && isYears(u), key = whole && u.length === this.n && this.n > 60;
-    this.measures.push({ col: c, data: x, integer: whole, addable: !(year || key || RX.notAddable.test(c)), label: whole && RX.id.test(c), fraction: !whole && u[0] >= -1 && u[u.length - 1] <= 1, sql: expr || q(c) });
+    this.measures.push({ col: c, data: x, integer: whole, addable: !(year || key || RX.notAddable.test(c)), label: (whole && numbered(c, u)) || (year && RX.year.test(c)), fraction: !whole && u[0] >= -1 && u[u.length - 1] <= 1, sql: expr || q(c) });
   }
   text(c, text) {
     this.kinds[c] = "text"; this.cells.push(text);
@@ -367,6 +372,9 @@ export class Table {
     return String(v);
   }
 }
+
+/** Whole numbers that name something: a customer number, or 12583 in a column called "Customer". */
+const numbered = (name, u) => RX.id.test(name) || (RX.thing.test(name) && u.length > 0 && u[0] >= 1000 && u[u.length - 1] < Math.min(1e15, 10 ** String(u[0]).length));
 
 function distinct(x) {
   const s = Float64Array.from(x.filter((v) => !Number.isNaN(v))).sort();
@@ -516,11 +524,13 @@ class Engine {
     return p;
   }
   /** Rows that meet two or three of the given filters, where every filter leaves something out. */
+  /** One filter per column, except that "Q4 2011" is a year and a quarter. */
+  apart(fs) { const ds = fs.map(([k]) => this.dims[k]); return ds.every((a, i) => ds.slice(i + 1).every((b) => a.col !== b.col || [a.part, b.part].sort().join() === "quarter,year")); }
   *named(first, sizes = [2, 3]) {
     const N = this.t.n;
     for (const n of sizes) for (const which of combos(first.length, n)) {
       const fs = which.map((w) => first[w]);
-      if (new Set(fs.map(([k]) => this.dims[k].col)).size !== n) continue;
+      if (!this.apart(fs)) continue;
       const rows = [], rest = new Array(n).fill(0), ds = fs.map(([k]) => this.dims[k].codes), vs = fs.map((f) => f[1]);
       for (let r = 0; r < N; r++) {
         let miss = 0, last = -1;
@@ -686,6 +696,7 @@ class Phrases {
   /** Stems like s in these phrases: itself, one that only differs in its ending, or another word for the same thing. */
   find(s) {
     if (this.index.has(s)) return [[s, 1]];
+    if (s.length > 3 && s.endsWith("ا") && this.index.has(s.slice(0, -1))) return [[s.slice(0, -1), 1]]; // "45 طلبا": the ending of a counted word
     const head = s.slice(0, 4), got = [], long = s.length >= 5 && !isDigits(s);
     let a = 0, b = this.sorted.length;
     while (a < b) { const m = (a + b) >> 1; if (this.sorted[m] < head) a = m + 1; else b = m; }
@@ -698,8 +709,17 @@ class Phrases {
   }
 }
 
+/** The years in a text, each with the words that name it. "2023-24" is one year with two names, and "FY24" is 2024. */
+function years(text) {
+  const out = new Map([...text.matchAll(RX.range)].map((m) => [Number(m[0]), new Set([m[0]])])), add = (y, ...names) => { if (!out.has(y)) out.set(y, new Set()); for (const w of names) out.get(y).add(w); };
+  for (const [, a, b, short] of text.matchAll(RX.fiscal)) if (short) add(2000 + Number(short), short); else if (Number(b) === (Number(a) + 1) % 100) { add(Number(a), a, b); add(Number(a) + 1, a, b); }
+  for (const [, short] of text.matchAll(RX.monthYear)) add(2000 + Number(short), short);
+  return out;
+}
+
 class Context {
   constructor(sentence, start, end, before, noun) {
+    sentence = digits(sentence); before = digits(before);
     const skip = new Set(STOP); if (noun) for (const w of split(sentence + " " + before)) if (stem(w) === noun) skip.add(w);
     const left = split(sentence.slice(0, start)), right = split(sentence.slice(end));
     this.tokens = [...left, ...right];
@@ -714,18 +734,24 @@ class Context {
     this.text = ` ${[...this.tokens, "|", ...this.bare.filter((w, i) => w !== this.tokens[i])].join(" ")} `;
     this.numbers = new Set(this.tokens.map((w) => T.small[w] ?? w));
     this.months = new Set(this.tokens.map((w) => T.monthWords[w]).filter(Boolean)); this.days = new Set(this.tokens.map((w) => T.dayWords[w.replace(/s+$/, "")]).filter(Boolean));
-    const d = digits(sentence), ints = (s) => [...s.matchAll(RX.range)].map((m) => Number(m[0]));
-    this.years = new Set([...ints(d), ...[...d.matchAll(/(20\d\d)[-–/](\d\d)(?!\d)/g)].map((m) => 2000 + Number(m[2]))]);
+    const d = sentence, rest = d.slice(0, start) + " ".repeat(end - start) + d.slice(end);
+    this.monthNames = new Map(); // months written as numbers, "may" and "mar", each with the words that name it
+    const name = (m, w) => this.monthNames.set(m, (this.monthNames.get(m) ?? new Set()).add(w));
+    for (const m of rest.matchAll(RX.monthNumber)) name(Number(m[1]), m[1]);
+    for (const m of rest.matchAll(RX.yearMonth)) name(Number(m[2] ?? m[3]), m[2] ?? m[3]);
+    for (const m of rest.matchAll(RX.may)) { const w = (m[1] ?? m[2] ?? m[3]).toLowerCase(); name(w === "may" ? 5 : 3, w); }
+    for (const m of this.monthNames.keys()) this.months.add(m);
+    this.years = years(d);
     this.said = new Set([...(d.slice(0, start) + " " + d.slice(end)).matchAll(/(?<![\d.,])\d[\d,]*(?![\d.])/g)].map((m) => Number(m[0].replaceAll(",", ""))));
     for (const w of this.tokens) if (w in T.small) this.said.add(Number(T.small[w]));
-    this.farYears = new Set(ints(digits(before)));
+    this.farYears = years(before);
     this.beside = ` ${[...left.slice(-3), "|", ...right.slice(0, 3), "|", ...left.slice(-3).filter((w) => w.length > 4 && "وبفل".includes(w[0])).map((w) => w.slice(1))].join(" ")} `;
     this.next = right.filter((w) => !skip.has(w)).slice(0, 2).map(meanings);
     // "45 employees" counts employees: the place of the word after the number. -1 without one, and when the rows are called that
     const after = right.find((w) => !STOP.has(w)), k = left.filter((w) => !skip.has(w)).length;
     this.counted = after && !skip.has(after) && k < 63 ? k : -1;
     this.missing = this.cue(RX.missing); this.minus = this.cue(RX.minus); this.negated = this.cue(RX.negation); this.kept = keep.map(([w]) => w);
-    const rest = d.slice(0, start) + " ".repeat(end - start) + d.slice(end), lower = rest.toLowerCase();
+    const lower = rest.toLowerCase();
     this.top = null;
     for (const m of rest.matchAll(RX.topK)) { const i = [1, 3, 5].find((i) => m[i]); this.top = [Number(T.small[m[i].toLowerCase()] ?? m[i]), !!m[i + 1]]; }
     this.yearRanges = []; const taken = new Set(), span = (m) => Array.from(m[0], (_, i) => m.index + i);
@@ -761,7 +787,7 @@ class Context {
   where(test) { const b = [0, 0]; this.kept.forEach((w, j) => { if (test(w)) b[j >> 5] |= 1 << (j & 31); }); return b; }
   get dates() {
     const each = (set, is) => new Map([...set].map((x) => [x, this.where((w) => is(w, x))]));
-    return (this.seenDates ??= { year: each(this.years, (w, y) => w === String(y)), month: each(this.months, (w, m) => T.monthWords[w] === m), day: each(this.days, (w, d) => T.dayWords[w.replace(/s+$/, "")] === d) });
+    return (this.seenDates ??= { year: new Map([...this.years].map(([y, names]) => [y, this.where((w) => names.has(w))])), month: each(this.months, (w, m) => T.monthWords[w] === m || !!this.monthNames.get(m)?.has(w)), day: each(this.days, (w, d) => T.dayWords[w.replace(/s+$/, "")] === d) });
   }
   score(p) {
     const lex = new Float32Array(p.n), near = new Float32Array(p.n), far = new Float32Array(p.n), used = [new Uint32Array(p.n), new Uint32Array(p.n)], best = new Map(), credit = new Map();
@@ -1035,9 +1061,11 @@ function pool(ev, num, keep = 1500, pairs = 40) {
 /** Calculations that are only tried when the words ask for them. */
 function asked(ev, num, top, sure, ms) {
   const e = ev.e, c = ev.c, out = [];
+  ms = ms.filter((j) => !e.measures[j].label);
   if (c.cue(RX.up) || c.cue(RX.down) || num.value < 0) out.push(e.growth(top.slice(0, 12), ms.slice(0, 6), num.percent));
-  const adds = ms.filter((j) => e.measures[j].addable && !e.measures[j].label).slice(0, 6), above = c.cue(RX.above), below = c.cue(RX.below), per = c.cue(RX.per), gap = above || below || c.cue(RX.between), pairs = [];
-  for (const i of adds) for (const j of adds) if (i !== j && Math.max(ev.said[ev.meaCol[i]], ev.said[ev.meaCol[j]]) >= 0.4) pairs.push([i, j]);
+  const adds = ms.filter((j) => e.measures[j].addable).slice(0, 6), above = c.cue(RX.above), below = c.cue(RX.below), per = c.cue(RX.per), gap = above || below || c.cue(RX.between), pairs = [];
+  const read = (j) => Math.max(ev.said[ev.meaCol[j]], gap ? ev.col.far[ev.meaCol[j]] : 0); // "Overtime was 68% over", after a sentence about the budget
+  for (const i of adds) for (const j of adds) if (i !== j && Math.max(read(i), read(j)) >= 0.4) pairs.push([i, j]);
   if (pairs.length && (gap || per || num.percent)) out.push(e.compare(sure, pairs, num.percent, gap, above === below ? 0 : above ? 1 : -1));
   const things = e.dims.map((_, k) => k).filter((k) => e.dims[k].part === "" && e.dims[k].n > 1 && ev.said[ev.dimCol[k]] >= 0.4).slice(0, 6);
   if (per && !num.percent) out.push(e.per(sure, adds, things, [...things, ...e.dims.map((_, k) => k).filter((k) => e.dims[k].part in RX.units && e.dims[k].n > 1 && c.cue(RX.units[e.dims[k].part]))]));
@@ -1099,7 +1127,7 @@ function others(ks, probs) {
 
 // ---------------------------------------------------------------- verdict
 
-const SURE = 0.8, DOUBT = 0.25, SAID = 0.4, LUCK = 0.05, PERIODS = new Set(["year", "quarter", "month", "year-month", "day", "weekday"]);
+const SURE = 0.8, DOUBT = 0.25, SAID = 0.4, LUCK = 0.05, RIVAL = 0.1, HEARD = 0.3, PERIODS = new Set(["year", "quarter", "month", "year-month", "day", "weekday"]);
 const close = (a, b) => a === b || Math.abs(a - b) <= 1e-12 * Math.max(Math.abs(a), Math.abs(b));
 
 /** What to tell the reader. "taken" are queries that already explain another number of the same sentence. */
@@ -1126,7 +1154,7 @@ function judge(ev, p, X, s, n, taken = null) {
   if (i >= 0) out.plain = [i, prob[i]];
   const [best, sure] = out.ranked[0], accident = out.lucky < 0 || out.chance >= LUCK, assume = (j) => assumed(ev, p, j).length > 0;
   if (fit[best] && sure >= SURE) out.name = assume(best) ? "unsure" : "found";
-  else if (out.plain && accident && ((out.fits < DOUBT && enough >= 0.05) || (out.lucky >= 0 && assume(out.lucky) && (x(i, "cover") >= 0.8 || enough >= 0.37 * (place.get(out.lucky) ?? 0))))) {
+  else if (out.plain && accident && (out.fits < RIVAL || turned >= 0 || x(i, "cover") >= HEARD) && ((out.fits < DOUBT && enough >= 0.05) || (out.lucky >= 0 && assume(out.lucky) && (x(i, "cover") >= 0.8 || enough >= 0.37 * (place.get(out.lucky) ?? 0))))) {
     out.name = near(i) && (turned >= 0 || clear(ev, p, (k) => x(i, k), i, n)) ? "differs" : "none";
     out.ranked = [out.plain, ...out.ranked.filter(([j]) => j !== i)];
   } else if (out.fits >= 0.02 || !accident) { out.name = "unsure"; if (!place.has(out.lucky)) out.ranked.splice(1, 0, [out.lucky, prob[out.lucky]]); }
@@ -1303,7 +1331,7 @@ function lineOf(line) {
   return BULLET.test(text) ? { what: "item", text: text.replace(BULLET, "") } : { what: "text", text };
 }
 
-/** [sentence, what was read before it, is it a table cell, its place] for running text, bullet lists and tables. */
+/** [sentence, what was read before it, where the table cell starts in it or 0, its place] for running text, bullet lists and tables. */
 export function passages(text) {
   const out = []; let title = "", head = "", prev = "", first = "", columns = null;
   text.split(/\r\n|\r|\n/).forEach((raw, line) => {
@@ -1317,7 +1345,7 @@ export function passages(text) {
       }
       if (!ruler(cells)) for (let k = 1; k < Math.min(columns.length, cells.length); k++) {
         const front = columns[k] ? `${columns[0]} ${cells[0]}, ${columns[k]}: ` : `${cells[0]}: `;
-        out.push([front + cells[k], `${title} . ${head}`, true, { line, cell: k, start: -front.length }]);
+        out.push([front + cells[k], `${title} . ${head}`, front.length, { line, cell: k, start: -front.length }]);
       }
       return;
     }
@@ -1325,7 +1353,7 @@ export function passages(text) {
     if (what === "heading") { if (!title) { title = s; head = ""; } else head = s; prev = first = ""; return; }
     const parts = []; let from = 0;
     for (const part of s.split(RX.sentence)) { if (parts.length && RX.abbreviation.test(parts[parts.length - 1])) parts[parts.length - 1] += " " + part; else if (part) parts.push(part); }
-    for (const x of parts) { const start = Math.max(0, s.indexOf(x, from)); from = start + x.length; out.push([x, [...new Set([title, head, first, prev].filter(Boolean))].join(" . "), false, { line, start }]); first ||= x; prev = x; }
+    for (const x of parts) { const start = Math.max(0, s.indexOf(x, from)); from = start + x.length; out.push([x, [...new Set([title, head, first, prev].filter(Boolean))].join(" . "), 0, { line, start }]); first ||= x; prev = x; }
   });
   return out;
 }
@@ -1339,15 +1367,18 @@ export function layout(text) {
 /** The line of dashes under the column names of a Markdown table. */
 const ruler = (cells) => cells.every((c) => /^:?-+:?$/.test(c));
 
-/** The numbers of a sentence that say something about the data: not years, dates or list numbers. */
-export function claims(sentence, cell = false) {
+/** The numbers of a sentence that say something about the data: not years, dates or list numbers. In a table row only those from ``cell`` on. */
+export function claims(sentence, cell = 0) {
+  const t = digits(sentence), dates = [...t.matchAll(RX.date)].map((m) => [m.index, m.index + m[0].length]), months = new Set([...t.matchAll(RX.monthNumber)].map((m) => m.index + m[0].length));
   return findNumbers(sentence).filter((n) => {
+    if (n.start < cell || dates.some(([a, b]) => a < n.end && n.start < b)) return false;
     const simple = n.unit === 1 && !n.percent && !n.currency, before = digits(sentence.slice(0, n.start)), after = digits(sentence.slice(n.end));
-    if (simple && /^(?:1[6-9]|20)\d\d$/.test(digits(n.text)) && !cell) return false;
-    if (simple && n.value < 100 && /(?<!\d)(?:1[6-9]|20)\d\d\s?[-–—/]\s?$/.test(before)) return false;
+    if (simple && /^(?:1[6-9]|20)\d\d$/.test(digits(n.text)) && (!cell || RX.yearName.test(before))) return false;
+    if (simple && n.value < 100 && /(?<!\d)(?:1[6-9]|20)\d\d\s?[-–—/]\s?$|(?<![\p{L}\p{N}_])[Ff][Yy]\s?['’]?$/u.test(before)) return false; // 2023-24, FY24
+    if (simple && (RX.code.test(before) || (RX.thing.test(before) && /^\d{4,}$/.test(digits(n.text))))) return false; // "customer 14646"
     if (n.word && n.value === 1 && !n.percent) return false;
     if (!n.percent && /\d[/:]\d/.test(digits(sentence.slice(Math.max(0, n.start - 2), n.end + 2)))) return false;
-    if (simple && RX.numbered.test(before)) return false;
+    if (simple && (RX.numbered.test(before) || months.has(n.end))) return false;
     return !(simple && n.value <= 31 && (RX.monthBefore.test(before) || RX.monthAfter.test(after)));
   });
 }

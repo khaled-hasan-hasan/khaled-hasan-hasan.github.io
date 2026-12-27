@@ -104,21 +104,21 @@
   <div class="wrap two">
     <div>
       <h2>الذكاء الاصطناعي يكتب التقرير. فمن يراجع أرقامه؟</h2>
-      <p class="lead" style="margin-top: 20px">بنيت أداة مجانية ومفتوحة المصدر تراجعها. أعطها التقرير والبيانات التي كُتب منها، فتجد الاستعلام الذي يعطي كل رقم، وتضع علامة على الأرقام التي لا تطابق البيانات.</p>
+      <p class="lead" style="margin-top: 20px">بنيت أداة مجانية ومفتوحة المصدر تراجعها. أعطها التقرير والبيانات التي كُتب منها، فتبحث عن الاستعلام الذي يعطي كل رقم، وتضع علامة على الأرقام التي لا تجد ما يطابقها.</p>
       <div class="row" style="margin-top: 28px"><a class="btn" href="/ar/num2sql/#own">راجع تقريرك</a><a href="/ar/num2sql/#tested">كم مرة تصيب؟</a></div>
-      <p class="s" style="margin-top: 28px">اختبرتها على 392 رقمًا من 53 مقالًا منشورًا. وضعت 180 علامة صفراء، منها 177 على أرقام صحيحة فعلًا. ومن بين 48 رقمًا خاطئًا، نبّهت إلى 24 وطلبت أن يراجع إنسان 21 غيرها.</p>
+      <p class="s" style="margin-top: 28px">اختبرتها على 392 رقمًا من 53 مقالًا منشورًا. وضعت 180 علامة صفراء، منها 177 على أرقام صحيحة فعلًا. ومن بين 48 رقمًا خاطئًا، نبّهت إلى 19 وطلبت أن يراجع إنسان 26 غيرها.</p>
     </div>
     <div>
         <div class="marked">
 <h3 dir="auto">المبيعات خارج بريطانيا، من ديسمبر 2010 إلى ديسمبر 2011</h3>
 <ul>
 <li dir="auto">هولندا أكبر سوق، بمبيعات <span class="nw"><a class="n" href="/ar/num2sql/#try" data-slip="slip-3" aria-label="283,480, يطابق البيانات"><bdi dir="ltr">283,480</bdi></a></span> جنيهًا، وبعدها أيرلندا بمبيعات <span class="nw"><a class="n" href="/ar/num2sql/#try" data-slip="slip-4" aria-label="259,380, يطابق البيانات"><bdi dir="ltr">259,380</bdi></a></span> جنيهًا.</li>
-<li dir="auto">مبيعات فرنسا وصلت إلى <span class="nw"><a class="n no" href="/ar/num2sql/#try" data-slip="slip-6" aria-label="212,077, لا يطابق البيانات"><bdi dir="ltr">212,077</bdi></a> <ins><bdi dir="ltr">182,077</bdi></ins></span> جنيهًا.</li>
+<li dir="auto">مبيعات فرنسا وصلت إلى <span class="nw"><a class="n no" href="/ar/num2sql/#try" data-slip="slip-6" aria-label="212,077, لم أجد ما يطابقه"><bdi dir="ltr">212,077</bdi></a> <ins><bdi dir="ltr">182,077</bdi></ins></span> جنيهًا.</li>
 <li dir="auto">الإلغاءات كلفتنا <span class="nw"><a class="n" href="/ar/num2sql/#try" data-slip="slip-7" aria-label="32,848, يطابق البيانات"><bdi dir="ltr">32,848</bdi></a></span> جنيهًا.</li>
-<li dir="auto">نسبة الإلغاءات <span class="nw"><a class="n no" href="/ar/num2sql/#try" data-slip="slip-11" aria-label="12%, لا يطابق البيانات"><bdi dir="ltr">12%</bdi></a> <ins><bdi dir="ltr">19%</bdi></ins></span> فقط من كل المستندات.</li>
+<li dir="auto">نسبة الإلغاءات <span class="nw"><a class="n no" href="/ar/num2sql/#try" data-slip="slip-11" aria-label="12%, لم أجد ما يطابقه"><bdi dir="ltr">12%</bdi></a> <ins><bdi dir="ltr">19%</bdi></ins></span> فقط من كل المستندات.</li>
 </ul>
         </div>
-        <div class="key marks"><span><i class="n "></i>يطابق البيانات</span><span><i class="n no"></i>لا يطابق البيانات</span></div>
+        <div class="key marks"><span><i class="n "></i>يطابق البيانات</span><span><i class="n no"></i>لم أجد ما يطابقه</span></div>
         <template id="slip-3"><h2>إجمالي ⁨Sales⁩ في صفوف ⁨Country⁩: ⁨Netherlands⁩</h2><span class="big"><bdi dir="ltr">283,479.54</bdi></span>
 <dl><div><dt>في التقرير</dt><dd dir="ltr"><span class="ok">283,480</span></dd></div><div><dt>في البيانات</dt><dd dir="ltr">283,479.54</dd></div><div><dt>الصفوف المستخدمة</dt><dd dir="ltr">101</dd></div></dl><pre dir="ltr">SELECT sum(&#34;Sales&#34;) FROM &#34;orders_abroad&#34; WHERE &#34;Country&#34; = &#39;Netherlands&#39;</pre><p>المصدر: <a href="https://archive.ics.uci.edu/dataset/352/online+retail"><bdi dir="ltr">Online Retail, UCI</bdi></a></p><p><a href="/ar/num2sql/#try">شاهد التقرير كاملًا</a></p></template>
 <template id="slip-4"><h2>إجمالي ⁨Sales⁩ في صفوف ⁨Country⁩: ⁨Ireland⁩</h2><span class="big"><bdi dir="ltr">259,380.02</bdi></span>

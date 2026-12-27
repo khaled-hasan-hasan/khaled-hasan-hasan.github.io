@@ -136,6 +136,7 @@ function show(html, sum, note, own) {
   $('sum').innerHTML = sum;
   $('note').innerHTML = note;
   $('again').hidden = !own;
+  $('about').hidden = source !== EXAMPLE;
   slip.hidden = !answers.length;
   if (answers.length) choose(worst(), false);
   $('sum').focus({ preventScroll: true });

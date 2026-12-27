@@ -104,21 +104,21 @@
   <div class="wrap two">
     <div>
       <h2>AI can write the report. Who checks its numbers?</h2>
-      <p class="lead" style="margin-top: 20px">I built a free, open-source tool that does. Give it the report and the data behind it. It finds the query that gives each number, and marks the ones that don’t match.</p>
+      <p class="lead" style="margin-top: 20px">I built a free, open-source tool that does. Give it the report and the data behind it. It looks for the query that gives each number, and marks the numbers it can’t match.</p>
       <div class="row" style="margin-top: 28px"><a class="btn" href="/num2sql/#own">Check your own report</a><a href="/num2sql/#tested">How often is it right?</a></div>
-      <p class="s" style="margin-top: 28px">I tested it on 392 numbers from 53 published articles. Of its 180 yellow marks, 177 were on a right number. Of the 48 wrong numbers, it pointed out 24 and asked for a person to look at 21 more.</p>
+      <p class="s" style="margin-top: 28px">I tested it on 392 numbers from 53 published articles. Of its 180 yellow marks, 177 were on a right number. Of the 48 wrong numbers, it pointed out 19 and asked for a person to look at 26 more.</p>
     </div>
     <div>
         <div class="marked">
 <h3 dir="auto">Sales abroad, December 2010 to December 2011</h3>
 <ul>
 <li dir="auto">The Netherlands was the biggest market, with <span class="nw"><a class="n" href="/num2sql/#try" data-slip="slip-3" aria-label="£283,480, matches the data"><bdi dir="ltr">£283,480</bdi></a></span>. Ireland followed with <span class="nw"><a class="n" href="/num2sql/#try" data-slip="slip-4" aria-label="£259,380, matches the data"><bdi dir="ltr">£259,380</bdi></a></span>.</li>
-<li dir="auto">France bought goods worth <span class="nw"><a class="n no" href="/num2sql/#try" data-slip="slip-6" aria-label="£212,077, does not match the data"><bdi dir="ltr">£212,077</bdi></a> <ins><bdi dir="ltr">£182,077</bdi></ins></span>.</li>
+<li dir="auto">France bought goods worth <span class="nw"><a class="n no" href="/num2sql/#try" data-slip="slip-6" aria-label="£212,077, no match found"><bdi dir="ltr">£212,077</bdi></a> <ins><bdi dir="ltr">£182,077</bdi></ins></span>.</li>
 <li dir="auto">Cancellations cost us <span class="nw"><a class="n" href="/num2sql/#try" data-slip="slip-7" aria-label="£32,848, matches the data"><bdi dir="ltr">£32,848</bdi></a></span>.</li>
-<li dir="auto"><span class="nw"><a class="n no" href="/num2sql/#try" data-slip="slip-11" aria-label="12%, does not match the data"><bdi dir="ltr">12%</bdi></a> <ins><bdi dir="ltr">19%</bdi></ins></span> of all documents were cancellations.</li>
+<li dir="auto"><span class="nw"><a class="n no" href="/num2sql/#try" data-slip="slip-11" aria-label="12%, no match found"><bdi dir="ltr">12%</bdi></a> <ins><bdi dir="ltr">19%</bdi></ins></span> of all documents were cancellations.</li>
 </ul>
         </div>
-        <div class="key marks"><span><i class="n "></i>Matches the data</span><span><i class="n no"></i>Does not match</span></div>
+        <div class="key marks"><span><i class="n "></i>Matches the data</span><span><i class="n no"></i>No match found</span></div>
         <template id="slip-3"><h2>Total Sales where Country is Netherlands</h2><span class="big"><bdi dir="ltr">£283,479.54</bdi></span>
 <dl><div><dt>In the report</dt><dd dir="ltr"><span class="ok">£283,480</span></dd></div><div><dt>In the data</dt><dd dir="ltr">£283,479.54</dd></div><div><dt>Rows used</dt><dd dir="ltr">101</dd></div></dl><pre dir="ltr">SELECT sum(&#34;Sales&#34;) FROM &#34;orders_abroad&#34; WHERE &#34;Country&#34; = &#39;Netherlands&#39;</pre><p>Source: <a href="https://archive.ics.uci.edu/dataset/352/online+retail"><bdi dir="ltr">Online Retail, UCI</bdi></a></p><p><a href="/num2sql/#try">See the whole report</a></p></template>
 <template id="slip-4"><h2>Total Sales where Country is Ireland</h2><span class="big"><bdi dir="ltr">£259,380.02</bdi></span>

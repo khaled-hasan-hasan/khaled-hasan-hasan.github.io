@@ -1,16 +1,16 @@
 // What the page shows for a checked report. Needs no browser, so the example is written into the page when the site is built.
 
 const count = (n) => n.toLocaleString('en-US');
-const arabic = n => (n === 1 ? 'رقم واحد' : n === 2 ? 'رقمان' : n <= 10 ? `${n} أرقام` : `${n} رقمًا`);
+const arabic = n => (n === 1 ? 'رقمًا واحدًا' : n === 2 ? 'رقمين' : n <= 10 ? `${n} أرقام` : `${n} رقمًا`); // after "ما يطابق"
 
 export const TEXT = {
   en: {
     ok: 'matches the data',
-    no: 'does not match the data',
+    no: 'no match found',
     may: 'needs your eye',
     sum: (all, no, may) =>
       no
-        ? `${no} of ${all} ${all === 1 ? 'number' : 'numbers'} ${no === 1 ? 'does' : 'do'} not match the data`
+        ? all === 1 ? 'No match found for this number' : `No match found for ${no} of ${all} numbers`
         : may === all
           ? all === 1 ? 'I’m not sure about this number' : 'I’m not sure about these numbers'
           : 'No wrong numbers found',
@@ -20,8 +20,8 @@ export const TEXT = {
     data: 'In the data',
     rows: 'Rows used',
     query: 'The query',
-    none: x => `Nothing in this data gives ${x}`,
-    noneWhy: 'Ask where this number came from. It may belong to another table, or it may be a mistake.',
+    none: x => `I found no query that gives ${x}`,
+    noneWhy: 'Ask where this number came from. It may be a mistake, belong to another table, or need a longer calculation than I tried.',
     has: 'The closest thing the data does have:',
     guess: 'This is how I read the sentence. Check that it is what the writer meant.',
     unsure: x => `Not sure about ${x}`,
@@ -54,11 +54,11 @@ export const TEXT = {
   },
   ar: {
     ok: 'يطابق البيانات',
-    no: 'لا يطابق البيانات',
+    no: 'لم أجد ما يطابقه',
     may: 'يحتاج إلى مراجعتك',
     sum: (all, no, may) =>
       no
-        ? `${arabic(no)} من ${all} ${no === 1 ? 'لا يطابق' : no === 2 ? 'لا يطابقان' : 'لا تطابق'} البيانات`
+        ? all === 1 ? 'لم أجد في البيانات ما يطابق هذا الرقم' : `لم أجد في البيانات ما يطابق ${arabic(no)} من ${all}`
         : may === all
           ? all === 1 ? 'لست متأكدًا من هذا الرقم' : 'لست متأكدًا من هذه الأرقام'
           : 'لم أجد أرقامًا خاطئة',
@@ -68,8 +68,8 @@ export const TEXT = {
     data: 'في البيانات',
     rows: 'الصفوف المستخدمة',
     query: 'الاستعلام',
-    none: x => `لا شيء في هذه البيانات يعطي ${x}`,
-    noneWhy: 'اسأل من أين جاء هذا الرقم. ربما يخص جدولًا آخر، أو كُتب بالخطأ.',
+    none: x => `لم أجد استعلامًا يعطي ${x}`,
+    noneWhy: 'اسأل من أين جاء هذا الرقم. قد يكون خطأ، أو من جدول آخر، أو يحتاج إلى حساب أطول مما جربته.',
     has: 'أقرب ما في البيانات إلى هذه الجملة:',
     guess: 'هكذا فهمت الجملة. تأكد أن هذا ما قصده الكاتب.',
     unsure: x => `لست متأكدًا من ${x}`,
@@ -156,15 +156,21 @@ function mark(a, i, T, ar) {
   return `<span class="nw">${number}${fix}</span>`;
 }
 
+/** A table reads the way of its first letter, and so do the cells that hold only a number. */
+const way = rows => {
+  const c = /\p{L}/u.exec(rows.flatMap(r => r.cells).join(' '))?.[0];
+  return c ? ` dir="${/[\u0590-\u08ff]/.test(c) ? 'rtl' : 'ltr'}"` : '';
+};
+
 /** The text with every number marked. */
 export function reportHtml({ lines, answers }, ar) {
   const T = TEXT[ar ? 'ar' : 'en'],
     out = [];
   let open = '';
-  const into = tag => {
+  const into = (tag, dir = '') => {
     if (open === tag) return;
     if (open) out.push(open === 'table' ? '</tbody></table></div>' : `</${open}>`);
-    if (tag) out.push(tag === 'table' ? '<div class="scroll"><table><tbody>' : `<${tag}>`);
+    if (tag) out.push(tag === 'table' ? `<div class="scroll"><table${dir}><tbody>` : `<${tag}>`);
     open = tag;
   };
   const words = (text, marks) => {
@@ -176,10 +182,11 @@ export function reportHtml({ lines, answers }, ar) {
     }
     return s + esc(text.slice(at));
   };
-  for (const l of lines) {
+  for (const [n, l] of lines.entries()) {
     if (l.what === 'row') {
-      into('table');
-      out.push('<tr>' + l.cells.map((c, k) => `<td dir="auto">${words(c, l.marks.filter(m => m.cell === k))}</td>`).join('') + '</tr>');
+      const end = lines.findIndex((o, k) => k > n && o.what !== 'row');
+      into('table', way(lines.slice(n, end < 0 ? undefined : end)));
+      out.push('<tr>' + l.cells.map((c, k) => `<td><bdi>${words(c, l.marks.filter(m => m.cell === k))}</bdi></td>`).join('') + '</tr>');
     } else if (l.what === 'item') {
       into('ul');
       out.push(`<li dir="auto">${words(l.text, l.marks)}</li>`);
@@ -215,7 +222,7 @@ export function slipHtml(a, ar) {
   }${m === 'no' ? `<p class="why">${T.guess}</p>` : ''}${sql(x.sql)}`;
 }
 
-/** "2 of 12 numbers do not match the data", and how the others did. */
+/** "No match found for 2 of 12 numbers", and how the others did. */
 export function sumOf(answers, ar) {
   const T = TEXT[ar ? 'ar' : 'en'],
     n = k => answers.filter(a => mood(a) === k).length;
