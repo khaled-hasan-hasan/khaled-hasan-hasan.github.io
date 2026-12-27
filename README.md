@@ -5,20 +5,22 @@ Source of [smartdatavisions.online](https://smartdatavisions.online), served by 
 | Path | What it is |
 | --- | --- |
 | `index.html`, `ar/` | Home page in English and Arabic |
+| `work/retail-sales/` | Live dashboard made from an Excel file with 1,067,371 rows, also in `ar/work/retail-sales/` |
 | `work/city-budget/` | San Francisco's budget against its spending, matched to the signed ordinance |
 | `work/city-budget/handover/` | Sample handover document, as a page and a PDF |
 | `work/hotel-bookings/` | Two hotel revenue reports that agree in total and differ every month |
-| `work/retail-sales/` | Sales dashboard on the Online Retail dataset |
 | `evidence/` | Every number on the site with its query, plus the SQL, the Python and the checks |
+| `num2sql/` | Free checker for the numbers in an AI-written report, also in `ar/num2sql/` |
 | `tools/compare/` | Free checker that compares two CSV exports in the browser |
 | `zoho-analytics-to-power-bi/` | Migration guide |
-| `assets/`, `data/` | Styles, scripts, fonts and the summarised data behind the dashboards |
+| `assets/dash/` | The shop dashboard: its data file, the calculations, the drawing code and the SQL it shows |
+| `assets/`, `data/` | Styles, scripts, fonts and the summarised data behind the other pages |
 
 ## Run the checks yourself
 
-Each folder in `evidence/` has the same files. Run them in order on SQL Server:
+Each report has a folder in `evidence/` with the same files. Run them in order on SQL Server:
 
-1. `01_load.sql` loads the original files
+1. `01_load.sql` loads the original files (`00_sheets.py` first for the shop)
 2. `02_views.sql` holds the definitions (`02_view.sql` for the shop)
 3. `03_checks.sql` must say PASS on every line
 4. `05_figures.sql` has one query for each number on the site
@@ -30,11 +32,11 @@ Each folder in `evidence/` has the same files. Run them in order on SQL Server:
 
 - Budget, and Spending and Revenue, City and County of San Francisco, public domain (PDDL)
 - Hotel booking demand datasets, Antonio, de Almeida and Nunes, Data in Brief 22, 2019, CC BY 4.0
-- Online Retail, Daqing Chen, UCI Machine Learning Repository, 2015, CC BY 4.0
+- Online Retail II, Daqing Chen, UCI Machine Learning Repository, 2019, CC BY 4.0
 
 Fonts are listed in `assets/fonts/LICENSES.txt`.
 
 ## Contact
 
-- Email: khaled.habdo@gmail.com
+- Email: khaled@smartdatavisions.online
 - LinkedIn: [khaled-hasan-abdo](https://www.linkedin.com/in/khaled-hasan-abdo)

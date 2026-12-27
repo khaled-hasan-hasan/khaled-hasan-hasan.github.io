@@ -52,11 +52,11 @@
       box.addEventListener('click', e => {
         if (e.target === box) box.close();
       });
-      document.body.append(box);
     }
     box.className = cls;
     box.setAttribute('aria-labelledby', 'rc-h');
     box.replaceChildren(paper);
+    (document.fullscreenElement ?? document.body).append(box);
     box.showModal();
   }
 
@@ -100,6 +100,39 @@
     paper.querySelector('h2').id = 'rc-h';
     show(paper, '');
   }
+
+  /* A number on the live dashboard: the page sends the query that gives it. */
+  function live({ title, sub, show: big, rows, code, copy, text, link: [name, href] }) {
+    const paper = el('div', null, 'rc'),
+      lines = el('dl'),
+      h = el('h2', title),
+      n = el('span', big, 'big'),
+      q = el('pre', code),
+      b = el('button', copy[0], 'copy'),
+      more = el('p');
+    for (const [k, v] of rows) {
+      const d = el('div'),
+        x = el('dd', v);
+      x.dir = 'ltr';
+      d.append(el('dt', k), x);
+      lines.append(d);
+    }
+    h.id = 'rc-h';
+    n.dir = q.dir = 'ltr';
+    b.type = 'button';
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        b.textContent = copy[1];
+      } catch {
+        getSelection().selectAllChildren(q);
+      }
+    });
+    more.append(link(name, href));
+    paper.append(shut(), h, el('p', sub), n, lines, el('p', text, 'why'), b, q, more);
+    show(paper, 'live');
+  }
+  document.addEventListener('receipt', e => live(e.detail));
 
   async function file(a) {
     const text = await fetch(a.href).then(r => {
@@ -232,7 +265,7 @@
   const ask = document.getElementById('ask');
   if (ask) {
     const ar = document.documentElement.lang === 'ar',
-      mail = 'khaled.habdo@gmail.com';
+      mail = 'khaled@smartdatavisions.online';
     const T = ar
       ? {
           gmail: `اضغط إرسال في صفحة Gmail. إذا لم تُفتح، اكتب إلى ${mail}.`,

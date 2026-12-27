@@ -5,8 +5,8 @@
    "url": "https://doi.org/10.1016/j.dib.2018.11.126"
   },
   "retail-sales": {
-   "source": "Online Retail, UCI Machine Learning Repository, 2015",
-   "url": "https://archive.ics.uci.edu/dataset/352/online+retail"
+   "source": "Online Retail II, UCI Machine Learning Repository, 2019",
+   "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
   },
   "city-budget": {
    "source": "Budget and Spending datasets, City and County of San Francisco",
@@ -204,188 +204,6 @@
    "py": "5,400.00",
    "gap": "0.00",
    "q": "SELECT MAX(DailyRate) FROM dbo.Booking WHERE Status = 'Canceled'"
-  },
-  "r-rows": {
-   "case": "retail-sales",
-   "title": "Rows in the file",
-   "show": "541,909",
-   "sql": "541,909",
-   "py": "541,909",
-   "gap": "0",
-   "q": "SELECT COUNT(*) FROM dbo.OnlineRetail"
-  },
-  "r-raw": {
-   "case": "retail-sales",
-   "title": "Plain sum of the table",
-   "show": "£9,747,748",
-   "sql": "9,747,747.93",
-   "py": "9,747,747.93",
-   "gap": "0.00",
-   "q": "SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail"
-  },
-  "r-net": {
-   "case": "retail-sales",
-   "title": "Product sales after cancelled orders",
-   "show": "£9,772,004",
-   "sql": "9,772,003.97",
-   "py": "9,772,003.97",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.ProductSales"
-  },
-  "r-gappct": {
-   "case": "retail-sales",
-   "title": "Gap between the plain sum and the checked figure",
-   "show": "0.2%",
-   "sql": "0.25%",
-   "py": "0.25%",
-   "gap": "0.00%",
-   "q": "SELECT ABS((SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail)\n         / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1)",
-   "ar": "الفرق بين الجمع المباشر والرقم المراجع"
-  },
-  "r-june": {
-   "case": "retail-sales",
-   "title": "June 2011: how far the plain sum is too low",
-   "show": "£32,847",
-   "sql": "32,847.03",
-   "py": "32,847.03",
-   "gap": "0.00",
-   "q": "SELECT (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20110601' AND SaleDate < '20110701')\n     - (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail\n        WHERE InvoiceDate >= '20110601' AND InvoiceDate < '20110701')",
-   "ar": "يونيو 2011: كم ينقص الجمع المباشر عن الصحيح"
-  },
-  "r-nov": {
-   "case": "retail-sales",
-   "title": "November 2011: how far the plain sum is too high",
-   "show": "£34,632",
-   "sql": "34,631.71",
-   "py": "34,631.71",
-   "gap": "0.00",
-   "q": "SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail\n        WHERE InvoiceDate >= '20111101' AND InvoiceDate < '20111201')\n     - (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20111101' AND SaleDate < '20111201')"
-  },
-  "r-birds": {
-   "case": "retail-sales",
-   "title": "The largest order, cancelled 12 minutes later",
-   "show": "£168,470",
-   "sql": "168,469.60",
-   "py": "168,469.60",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'"
-  },
-  "r-minutes": {
-   "case": "retail-sales",
-   "title": "Minutes between that order and its cancellation",
-   "show": "12",
-   "sql": "12",
-   "py": "12",
-   "gap": "0",
-   "q": "SELECT DATEDIFF(minute,\n         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = '581483'),\n         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = 'C581484'))"
-  },
-  "r-orders": {
-   "case": "retail-sales",
-   "title": "Orders with at least one sale",
-   "show": "19,773",
-   "sql": "19,773",
-   "py": "19,773",
-   "gap": "0",
-   "q": "SELECT COUNT(DISTINCT InvoiceNo) FROM dbo.ProductSales WHERE Amount > 0"
-  },
-  "r-cancel": {
-   "case": "retail-sales",
-   "title": "Cancelled share of everything sold",
-   "show": "4.6%",
-   "sql": "4.64%",
-   "py": "4.64%",
-   "gap": "0.00%",
-   "q": "SELECT -SUM(CASE WHEN Amount < 0 THEN Amount END)\n      / SUM(CASE WHEN Amount > 0 THEN Amount END)\nFROM dbo.ProductSales"
-  },
-  "r-top10": {
-   "case": "retail-sales",
-   "title": "Share of sales from the top 10% of customers",
-   "show": "60%",
-   "sql": "60.32%",
-   "py": "60.32%",
-   "gap": "0.00%",
-   "q": "WITH c AS (\n    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales\n    WHERE CustomerID IS NOT NULL GROUP BY CustomerID\n), r AS (\n    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,\n           COUNT(*) OVER () AS k FROM c\n)\nSELECT SUM(CASE WHEN n <= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r"
-  },
-  "r-buyers": {
-   "case": "retail-sales",
-   "title": "Customers with a customer number who bought",
-   "show": "4,334",
-   "sql": "4,334",
-   "py": "4,334",
-   "gap": "0",
-   "q": "SELECT COUNT(DISTINCT CustomerID) FROM dbo.ProductSales WHERE Amount > 0"
-  },
-  "r-repeat": {
-   "case": "retail-sales",
-   "title": "Customers who ordered more than once",
-   "show": "2,829",
-   "sql": "2,829",
-   "py": "2,829",
-   "gap": "0",
-   "q": "SELECT COUNT(*) FROM (\n    SELECT CustomerID FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL\n    GROUP BY CustomerID\n    HAVING COUNT(DISTINCT InvoiceNo) > 1) AS x"
-  },
-  "r-repeatpct": {
-   "case": "retail-sales",
-   "title": "Share of customers who ordered more than once",
-   "show": "65%",
-   "sql": "65.27%",
-   "py": "65.27%",
-   "gap": "0.00%",
-   "q": "WITH c AS (\n    SELECT COUNT(DISTINCT InvoiceNo) AS n FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL\n    GROUP BY CustomerID\n)\nSELECT AVG(CASE WHEN n > 1 THEN 1.0 ELSE 0 END) FROM c"
-  },
-  "r-nocust": {
-   "case": "retail-sales",
-   "title": "Share of net sales with no customer number",
-   "show": "15%",
-   "sql": "15.42%",
-   "py": "15.42%",
-   "gap": "0.00%",
-   "q": "SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)\n     / SUM(Amount)\nFROM dbo.ProductSales"
-  },
-  "r-dupval": {
-   "case": "retail-sales",
-   "title": "Value of the repeated rows",
-   "show": "£21,741",
-   "sql": "21,740.98",
-   "py": "21,740.98",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Repeated row'"
-  },
-  "r-post": {
-   "case": "retail-sales",
-   "title": "Postage charged to customers",
-   "show": "£279,462",
-   "sql": "279,462.12",
-   "py": "279,462.12",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Postage'"
-  },
-  "r-amazon": {
-   "case": "retail-sales",
-   "title": "Amazon fees stored as sales",
-   "show": "−£221,520",
-   "sql": "-221,520.50",
-   "py": "-221,520.50",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Amazon fee'"
-  },
-  "r-other": {
-   "case": "retail-sales",
-   "title": "Bad debt, manual entries, bank charges and other rows",
-   "show": "−£103,939",
-   "sql": "-103,938.64",
-   "py": "-103,938.64",
-   "gap": "0.00",
-   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Other'"
-  },
-  "r-duprows": {
-   "case": "retail-sales",
-   "title": "Repeated rows removed",
-   "show": "5,268",
-   "sql": "5,268",
-   "py": "5,268",
-   "gap": "0",
-   "q": "SELECT COUNT(*) - (SELECT COUNT(*) FROM (\n    SELECT DISTINCT * FROM dbo.OnlineRetail) AS d)\nFROM dbo.OnlineRetail"
   },
   "c-total": {
    "case": "city-budget",
@@ -732,6 +550,286 @@
    "py": "20,910,456.71",
    "gap": "0.00",
    "q": "SELECT SUM(Spent)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024\n  AND DeptCode = 'POL'\n  AND Fund = 'SR Police Law Enforcement Svcs'"
+  },
+  "r-rows": {
+   "case": "retail-sales",
+   "title": "Rows in the Excel file, two sheets",
+   "show": "1,067,371",
+   "sql": "1,067,371",
+   "py": "1,067,371",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.ShopFile",
+   "ar": "عدد صفوف ملف Excel، في ورقتين"
+  },
+  "r-now": {
+   "case": "retail-sales",
+   "title": "Product sales, December 2010 to November 2011",
+   "show": "£9,292,626",
+   "sql": "9,292,626.08",
+   "py": "9,292,626.08",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales\nWHERE SaleDate >= '20101201' AND SaleDate < '20111201'",
+   "ar": "مبيعات المنتجات، من ديسمبر 2010 إلى نوفمبر 2011"
+  },
+  "r-grow": {
+   "case": "retail-sales",
+   "title": "Sales against the 12 months before",
+   "show": "1.5%",
+   "sql": "1.48%",
+   "py": "1.48%",
+   "gap": "0.00%",
+   "q": "SELECT (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20101201' AND SaleDate < '20111201')\n     / (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20091201' AND SaleDate < '20101201') - 1",
+   "ar": "المبيعات مقارنة بالأشهر الـ 12 السابقة"
+  },
+  "r-uk": {
+   "case": "retail-sales",
+   "title": "Sales in the UK, change against the 12 months before",
+   "show": "−£43,765",
+   "sql": "-43,765.08",
+   "py": "-43,765.08",
+   "gap": "0.00",
+   "q": "SELECT SUM(CASE WHEN SaleDate >= '20101201' AND SaleDate < '20111201' THEN Amount ELSE 0 END)\n     - SUM(CASE WHEN SaleDate >= '20091201' AND SaleDate < '20101201' THEN Amount ELSE 0 END)\nFROM dbo.ProductSales\nWHERE Country = 'United Kingdom'",
+   "ar": "مبيعات بريطانيا، التغيّر عن الأشهر الـ 12 السابقة"
+  },
+  "r-abroad": {
+   "case": "retail-sales",
+   "title": "Sales in all other countries, change against the 12 months before",
+   "show": "£179,309",
+   "sql": "179,309.46",
+   "py": "179,309.46",
+   "gap": "0.00",
+   "q": "SELECT SUM(CASE WHEN SaleDate >= '20101201' AND SaleDate < '20111201' THEN Amount ELSE 0 END)\n     - SUM(CASE WHEN SaleDate >= '20091201' AND SaleDate < '20101201' THEN Amount ELSE 0 END)\nFROM dbo.ProductSales\nWHERE Country <> 'United Kingdom'",
+   "ar": "مبيعات كل الدول الأخرى، التغيّر عن الأشهر الـ 12 السابقة"
+  },
+  "r-lost": {
+   "case": "retail-sales",
+   "title": "Customers of the year before who then bought nothing for 12 months",
+   "show": "1,531",
+   "sql": "1,531",
+   "py": "1,531",
+   "gap": "0",
+   "q": "SELECT COUNT(DISTINCT b.CustomerID)\nFROM dbo.ProductSales AS b\nWHERE b.SaleDate >= '20091201' AND b.SaleDate < '20101201'\n  AND b.CustomerID IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount > 0 AND SaleDate >= '20091201' AND SaleDate < '20101201')\n  AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount > 0 AND SaleDate >= '20101201' AND SaleDate < '20111201'\n                           AND CustomerID IS NOT NULL)",
+   "ar": "عملاء السنة السابقة الذين لم يشتروا شيئًا بعدها لمدة 12 شهرًا"
+  },
+  "r-lostval": {
+   "case": "retail-sales",
+   "title": "What those customers had bought in the year before",
+   "show": "£1,017,381",
+   "sql": "1,017,380.53",
+   "py": "1,017,380.53",
+   "gap": "0.00",
+   "q": "SELECT SUM(b.Amount)\nFROM dbo.ProductSales AS b\nWHERE b.SaleDate >= '20091201' AND b.SaleDate < '20101201'\n  AND b.CustomerID IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount > 0 AND SaleDate >= '20091201' AND SaleDate < '20101201')\n  AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount > 0 AND SaleDate >= '20101201' AND SaleDate < '20111201'\n                           AND CustomerID IS NOT NULL)",
+   "ar": "ما اشتراه هؤلاء العملاء في السنة السابقة"
+  },
+  "r-lostmax": {
+   "case": "retail-sales",
+   "title": "The largest of those customers, by what they had bought in the year before",
+   "show": "£30,375",
+   "sql": "30,375.26",
+   "py": "30,375.26",
+   "gap": "0.00",
+   "q": "SELECT MAX(v) FROM (\n    SELECT SUM(b.Amount) AS v\n    FROM dbo.ProductSales AS b\n    WHERE b.SaleDate >= '20091201' AND b.SaleDate < '20101201'\n      AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount > 0 AND SaleDate >= '20101201' AND SaleDate < '20111201'\n                               AND CustomerID IS NOT NULL)\n    GROUP BY b.CustomerID) AS c",
+   "ar": "أكبر هؤلاء العملاء، حسب ما اشتراه في السنة السابقة"
+  },
+  "r-kept": {
+   "case": "retail-sales",
+   "title": "Share of the customers of the year before who bought again",
+   "show": "64%",
+   "sql": "63.88%",
+   "py": "63.88%",
+   "gap": "0.00%",
+   "q": "WITH was AS (\n    SELECT DISTINCT CustomerID FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL AND SaleDate >= '20091201' AND SaleDate < '20101201'\n), now AS (\n    SELECT DISTINCT CustomerID FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL AND SaleDate >= '20101201' AND SaleDate < '20111201'\n)\nSELECT AVG(CASE WHEN now.CustomerID IS NULL THEN 0.0 ELSE 1 END)\nFROM was LEFT JOIN now ON now.CustomerID = was.CustomerID",
+   "ar": "نسبة عملاء السنة السابقة الذين اشتروا مرة أخرى"
+  },
+  "r-decplain": {
+   "case": "retail-sales",
+   "title": "December 2010, every row of the file added up",
+   "show": "£1,126,445",
+   "sql": "1,126,445.47",
+   "py": "1,126,445.47",
+   "gap": "0.00",
+   "q": "SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile\nWHERE InvoiceDate >= '20101201' AND InvoiceDate < '20110101'",
+   "ar": "ديسمبر 2010، مجموع كل صفوف الملف"
+  },
+  "r-dec": {
+   "case": "retail-sales",
+   "title": "December 2010, product sales after the checks",
+   "show": "£758,167",
+   "sql": "758,167.09",
+   "py": "758,167.09",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales\nWHERE SaleDate >= '20101201' AND SaleDate < '20110101'",
+   "ar": "ديسمبر 2010، مبيعات المنتجات بعد المراجعة"
+  },
+  "r-decpct": {
+   "case": "retail-sales",
+   "title": "December 2010: how far too high the plain sum is",
+   "show": "49%",
+   "sql": "48.57%",
+   "py": "48.57%",
+   "gap": "0.00%",
+   "q": "SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile\n        WHERE InvoiceDate >= '20101201' AND InvoiceDate < '20110101')\n     / (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20101201' AND SaleDate < '20110101') - 1",
+   "ar": "ديسمبر 2010: كم يزيد الجمع المباشر عن الصحيح"
+  },
+  "r-top10": {
+   "case": "retail-sales",
+   "title": "Share of sales from the top 10% of customers, December 2010 to November 2011",
+   "show": "60%",
+   "sql": "59.86%",
+   "py": "59.86%",
+   "gap": "0.00%",
+   "q": "WITH c AS (\n    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales\n    WHERE CustomerID IS NOT NULL AND SaleDate >= '20101201' AND SaleDate < '20111201'\n    GROUP BY CustomerID HAVING MAX(Amount) > 0\n), r AS (\n    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,\n           COUNT(*) OVER () AS k FROM c\n)\nSELECT SUM(CASE WHEN n <= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r",
+   "ar": "نصيب أكبر 10% من العملاء من المبيعات، من ديسمبر 2010 إلى نوفمبر 2011"
+  },
+  "r-nocust": {
+   "case": "retail-sales",
+   "title": "Share of sales without a customer number, December 2010 to November 2011",
+   "show": "15%",
+   "sql": "15.11%",
+   "py": "15.11%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)\n     / SUM(Amount)\nFROM dbo.ProductSales\nWHERE SaleDate >= '20101201' AND SaleDate < '20111201'",
+   "ar": "نصيب المبيعات التي بلا رقم عميل، من ديسمبر 2010 إلى نوفمبر 2011"
+  },
+  "r-birds": {
+   "case": "retail-sales",
+   "title": "The largest order in the file, cancelled 12 minutes later",
+   "show": "£168,470",
+   "sql": "168,469.60",
+   "py": "168,469.60",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'",
+   "ar": "أكبر طلب في الملف، وأُلغي بعد 12 دقيقة"
+  },
+  "r-minutes": {
+   "case": "retail-sales",
+   "title": "Minutes between that order and its cancellation",
+   "show": "12",
+   "sql": "12",
+   "py": "12",
+   "gap": "0",
+   "q": "SELECT DATEDIFF(minute,\n         (SELECT MIN(InvoiceDate) FROM dbo.ShopFile WHERE InvoiceNo = '581483'),\n         (SELECT MIN(InvoiceDate) FROM dbo.ShopFile WHERE InvoiceNo = 'C581484'))",
+   "ar": "الدقائق بين هذا الطلب وإلغائه"
+  },
+  "r-raw": {
+   "case": "retail-sales",
+   "title": "Every row of the file added up",
+   "show": "£19,287,251",
+   "sql": "19,287,250.57",
+   "py": "19,287,250.57",
+   "gap": "0.00",
+   "q": "SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile",
+   "ar": "مجموع كل صفوف الملف"
+  },
+  "r-rawpct": {
+   "case": "retail-sales",
+   "title": "How far above the checked sales that plain sum is",
+   "show": "2.1%",
+   "sql": "2.10%",
+   "py": "2.10%",
+   "gap": "0.00%",
+   "q": "SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile)\n     / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1",
+   "ar": "كم يزيد هذا المجموع عن المبيعات بعد المراجعة"
+  },
+  "r-twice": {
+   "case": "retail-sales",
+   "title": "Rows that are in both sheets",
+   "show": "22,523",
+   "sql": "22,523",
+   "py": "22,523",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.ShopRows WHERE Kind = 'In both sheets'",
+   "ar": "صفوف موجودة في الورقتين"
+  },
+  "r-twiceval": {
+   "case": "retail-sales",
+   "title": "Value of the rows that are in both sheets",
+   "show": "£377,488",
+   "sql": "377,488.45",
+   "py": "377,488.45",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'In both sheets'",
+   "ar": "قيمة الصفوف الموجودة في الورقتين"
+  },
+  "r-duprows": {
+   "case": "retail-sales",
+   "title": "Repeated rows removed",
+   "show": "11,812",
+   "sql": "11,812",
+   "py": "11,812",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.ShopRows WHERE Kind = 'Repeated row'",
+   "ar": "صفوف مكررة حذفتها"
+  },
+  "r-dupval": {
+   "case": "retail-sales",
+   "title": "Value of the repeated rows",
+   "show": "£54,228",
+   "sql": "54,228.42",
+   "py": "54,228.42",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Repeated row'",
+   "ar": "قيمة الصفوف المكررة"
+  },
+  "r-typo": {
+   "case": "retail-sales",
+   "title": "An order typed wrong on 10 June 2011, and taken back three minutes later",
+   "show": "£38,970",
+   "sql": "38,970.00",
+   "py": "38,970.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile\nWHERE InvoiceNo = '556444'",
+   "ar": "طلب كُتب خطأً في 10 يونيو 2011، وأُلغي بعد ثلاث دقائق"
+  },
+  "r-manual": {
+   "case": "retail-sales",
+   "title": "Manual entries that name no product, without the one for the order typed wrong",
+   "show": "−£44,341",
+   "sql": "-44,341.28",
+   "py": "-44,341.28",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows\nWHERE Kind = 'Other'\n  AND (StockCode = 'M' OR InvoiceNo = '556444')",
+   "ar": "القيود اليدوية التي بلا منتج، بدون قيد الطلب المكتوب خطأً"
+  },
+  "r-post": {
+   "case": "retail-sales",
+   "title": "Postage charged to customers",
+   "show": "£433,411",
+   "sql": "433,410.51",
+   "py": "433,410.51",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Postage'",
+   "ar": "الشحن الذي دفعه العملاء"
+  },
+  "r-amazon": {
+   "case": "retail-sales",
+   "title": "Amazon fees stored as sales",
+   "show": "−£221,520",
+   "sql": "-221,520.50",
+   "py": "-221,520.50",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Amazon fee'",
+   "ar": "رسوم أمازون المسجلة كمبيعات"
+  },
+  "r-other": {
+   "case": "retail-sales",
+   "title": "Bad debt, manual entries, bank charges, samples and other rows",
+   "show": "−£246,472",
+   "sql": "-246,471.99",
+   "py": "-246,471.99",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Other'",
+   "ar": "ديون معدومة وقيود يدوية ورسوم بنكية وعينات وصفوف أخرى"
+  },
+  "r-net": {
+   "case": "retail-sales",
+   "title": "Product sales after cancelled orders, December 2009 to 9 December 2011",
+   "show": "£18,890,116",
+   "sql": "18,890,115.68",
+   "py": "18,890,115.68",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales",
+   "ar": "مبيعات المنتجات بعد خصم الملغى، من ديسمبر 2009 إلى 9 ديسمبر 2011"
   }
  }
 }

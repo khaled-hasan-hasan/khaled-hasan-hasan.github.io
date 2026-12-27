@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Evidence: every number in my reports and how to check it | Khaled Hasan</title>
-  <meta name="description" content="74 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
+  <meta name="description" content="82 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
   <link rel="canonical" href="https://smartdatavisions.online/evidence/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://smartdatavisions.online/evidence/">
   <meta property="og:site_name" content="Khaled Hasan">
   <meta property="og:title" content="Evidence: every number in my reports and how to check it | Khaled Hasan">
-  <meta property="og:description" content="74 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
+  <meta property="og:description" content="82 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
   <meta property="og:image" content="https://smartdatavisions.online/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <a class="me" href="/">Khaled Hasan</a>
-  <div class="links"><a href="/#work">Work</a><a href="/evidence/" aria-current="page">Evidence</a><a href="/#services">Services</a><a href="/num2sql/">AI checker</a><a href="/#about">About</a></div>
+  <div class="links"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/evidence/" aria-current="page">Evidence</a><a href="/#tools">Free tools</a><a href="/#about">About</a></div>
   <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
   <a class="talk" href="/#contact">Contact</a>
 </nav>
@@ -35,10 +35,10 @@
     <h1>Check me before you hire me</h1>
     <p class="lead" style="margin-top: 26px">Every highlighted number in my three reports is on this page, with its query, two separate results and its source.</p>
     <div class="finds">
-      <div><b class="big">74</b><p>numbers worked out twice, in SQL Server and again in Python. No differences.</p></div>
+      <div><b class="big">82</b><p>numbers worked out twice, in SQL Server and again in Python. No differences.</p></div>
       <div><b class="big">89</b><p>published figures compared with San Francisco’s own documents. All of them match.</p></div>
-      <div><b class="big">23</b><p>checks that must pass before a report is built. All of them pass.</p></div>
-      <div><b class="big">17</b><p>mistakes I made on purpose, to see if the checks notice. They caught every one.</p></div>
+      <div><b class="big">26</b><p>checks that must pass before a report is built. All of them pass.</p></div>
+      <div><b class="big">23</b><p>mistakes I made on purpose, to see if the checks notice. They caught every one.</p></div>
     </div>
   </div>
 </section>
@@ -46,16 +46,29 @@
   <div class="wrap two">
     <div class="stick">
       <h2>I broke it on purpose</h2>
-      <p style="margin-top: 20px">A check that can never fail proves nothing. So I damaged the data and the queries in 17 ways, ran the checks after each one, and put everything back.</p>
-      <p>This is how I found two checks on the shop data that could never fail. I replaced both. Now each of the 23 checks has failed at least once.</p>
+      <p style="margin-top: 20px">A check that can never fail proves nothing. So I damaged the data and the queries in 23 ways, ran the checks after each one, and put everything back.</p>
+      <p>This is how I found two checks on the shop data that could never fail. I replaced both. Now each of the 26 checks has failed at least once.</p>
       <ul class="filelist">
+        <li><a href="/evidence/retail-sales/06_break.sql">06_break.sql</a><span>The gift shop</span></li>
         <li><a href="/evidence/city-budget/06_break.sql">06_break.sql</a><span>San Francisco’s budget</span></li>
         <li><a href="/evidence/hotel-bookings/06_break.sql">06_break.sql</a><span>Hotel bookings</span></li>
-        <li><a href="/evidence/retail-sales/06_break.sql">06_break.sql</a><span>The online shop</span></li>
       </ul>
     </div>
     <div class="scroll"><table>
       <thead><tr><th scope="col">What I broke</th><th scope="col">Checks that failed</th></tr></thead>
+      <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/retail-sales/#checks">The gift shop</a></th></tr>
+<tr><td>One row deleted</td><td class="num">1 <span class="s">of 10</span></td></tr>
+<tr><td>The nine days of both sheets counted twice</td><td class="num">4, 5 <span class="s">of 10</span></td></tr>
+<tr><td>Repeated rows kept in the report</td><td class="num">4, 5 <span class="s">of 10</span></td></tr>
+<tr><td>Sales without a customer number lost on the way</td><td class="num">3, 4, 5 <span class="s">of 10</span></td></tr>
+<tr><td>One price changed in one of the two sheets</td><td class="num">2, 4, 5 <span class="s">of 10</span></td></tr>
+<tr><td>A new fee code that nobody has looked at</td><td class="num">6 <span class="s">of 10</span></td></tr>
+<tr><td>A cancelled order with a positive quantity</td><td class="num">7 <span class="s">of 10</span></td></tr>
+<tr><td>One sale dated in 2012</td><td class="num">8 <span class="s">of 10</span></td></tr>
+<tr><td>One product missing from the list of groups</td><td class="num">9 <span class="s">of 10</span></td></tr>
+<tr><td>The order typed wrong counted as a sale again</td><td class="num">4, 5 <span class="s">of 10</span></td></tr>
+<tr><td>The manual entry that took it back deleted</td><td class="num">1, 10 <span class="s">of 10</span></td></tr>
+</tbody>
       <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/city-budget/#checks">San Francisco’s budget</a></th></tr>
 <tr><td>One budget row deleted</td><td class="num">1, 3, 4, 6 <span class="s">of 8</span></td></tr>
 <tr><td>$1 added to one salary row in the budget</td><td class="num">3, 4, 5, 6 <span class="s">of 8</span></td></tr>
@@ -72,13 +85,6 @@
 <tr><td>One cancellation dated after the arrival</td><td class="num">7 <span class="s">of 8</span></td></tr>
 <tr><td>One booking without a channel</td><td class="num">8 <span class="s">of 8</span></td></tr>
 </tbody>
-      <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/retail-sales/#checks">The online shop</a></th></tr>
-<tr><td>One row deleted</td><td class="num">1 <span class="s">of 7</span></td></tr>
-<tr><td>Repeated rows kept in the report</td><td class="num">2, 4, 6 <span class="s">of 7</span></td></tr>
-<tr><td>A new fee code that nobody has sorted</td><td class="num">3 <span class="s">of 7</span></td></tr>
-<tr><td>A cancelled order with a positive quantity</td><td class="num">5 <span class="s">of 7</span></td></tr>
-<tr><td>One sale dated in 2012</td><td class="num">7 <span class="s">of 7</span></td></tr>
-</tbody>
     </table></div>
   </div>
 </section>
@@ -86,6 +92,121 @@
   <div class="wrap">
     <h2>Every number and its query</h2>
     <p style="margin-top: 18px">Open a line to see how the number was made. The unrounded results are inside.</p>
+    <h3 class="figh">The gift shop <span class="s">28 numbers, <a href="/work/retail-sales/">used in this report</a></span></h3>
+    <div class="figs">
+<details class="fig" id="r-rows"><summary><span>Rows in the Excel file, two sheets</span><b>1,067,371</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1,067,371</dd></div><div><dt>Python, separately</dt><dd>1,067,371</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.ShopFile</pre></div></div></details>
+<details class="fig" id="r-now"><summary><span>Product sales, December 2010 to November 2011</span><b>£9,292,626</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>9,292,626.08</dd></div><div><dt>Python, separately</dt><dd>9,292,626.08</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales
+WHERE SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'</pre></div></div></details>
+<details class="fig" id="r-grow"><summary><span>Sales against the 12 months before</span><b>1.5%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1.48%</dd></div><div><dt>Python, separately</dt><dd>1.48%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Amount) FROM dbo.ProductSales
+        WHERE SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201')
+     / (SELECT SUM(Amount) FROM dbo.ProductSales
+        WHERE SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201') - 1</pre></div></div></details>
+<details class="fig" id="r-uk"><summary><span>Sales in the UK, change against the 12 months before</span><b>−£43,765</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-43,765.08</dd></div><div><dt>Python, separately</dt><dd>-43,765.08</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201' THEN Amount ELSE 0 END)
+     - SUM(CASE WHEN SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201' THEN Amount ELSE 0 END)
+FROM dbo.ProductSales
+WHERE Country = 'United Kingdom'</pre></div></div></details>
+<details class="fig" id="r-abroad"><summary><span>Sales in all other countries, change against the 12 months before</span><b>£179,309</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>179,309.46</dd></div><div><dt>Python, separately</dt><dd>179,309.46</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201' THEN Amount ELSE 0 END)
+     - SUM(CASE WHEN SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201' THEN Amount ELSE 0 END)
+FROM dbo.ProductSales
+WHERE Country &lt;&gt; 'United Kingdom'</pre></div></div></details>
+<details class="fig" id="r-lost"><summary><span>Customers of the year before who then bought nothing for 12 months</span><b>1,531</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1,531</dd></div><div><dt>Python, separately</dt><dd>1,531</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT b.CustomerID)
+FROM dbo.ProductSales AS b
+WHERE b.SaleDate &gt;= '20091201' AND b.SaleDate &lt; '20101201'
+  AND b.CustomerID IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount &gt; 0 AND SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201')
+  AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount &gt; 0 AND SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'
+                           AND CustomerID IS NOT NULL)</pre></div></div></details>
+<details class="fig" id="r-lostval"><summary><span>What those customers had bought in the year before</span><b>£1,017,381</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1,017,380.53</dd></div><div><dt>Python, separately</dt><dd>1,017,380.53</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(b.Amount)
+FROM dbo.ProductSales AS b
+WHERE b.SaleDate &gt;= '20091201' AND b.SaleDate &lt; '20101201'
+  AND b.CustomerID IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount &gt; 0 AND SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201')
+  AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount &gt; 0 AND SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'
+                           AND CustomerID IS NOT NULL)</pre></div></div></details>
+<details class="fig" id="r-lostmax"><summary><span>The largest of those customers, by what they had bought in the year before</span><b>£30,375</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>30,375.26</dd></div><div><dt>Python, separately</dt><dd>30,375.26</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT MAX(v) FROM (
+    SELECT SUM(b.Amount) AS v
+    FROM dbo.ProductSales AS b
+    WHERE b.SaleDate &gt;= '20091201' AND b.SaleDate &lt; '20101201'
+      AND b.CustomerID NOT IN (SELECT CustomerID FROM dbo.ProductSales WHERE Amount &gt; 0 AND SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'
+                               AND CustomerID IS NOT NULL)
+    GROUP BY b.CustomerID) AS c</pre></div></div></details>
+<details class="fig" id="r-kept"><summary><span>Share of the customers of the year before who bought again</span><b>64%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>63.88%</dd></div><div><dt>Python, separately</dt><dd>63.88%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH was AS (
+    SELECT DISTINCT CustomerID FROM dbo.ProductSales
+    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL AND SaleDate &gt;= '20091201' AND SaleDate &lt; '20101201'
+), now AS (
+    SELECT DISTINCT CustomerID FROM dbo.ProductSales
+    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL AND SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'
+)
+SELECT AVG(CASE WHEN now.CustomerID IS NULL THEN 0.0 ELSE 1 END)
+FROM was LEFT JOIN now ON now.CustomerID = was.CustomerID</pre></div></div></details>
+<details class="fig" id="r-decplain"><summary><span>December 2010, every row of the file added up</span><b>£1,126,445</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1,126,445.47</dd></div><div><dt>Python, separately</dt><dd>1,126,445.47</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile
+WHERE InvoiceDate &gt;= '20101201' AND InvoiceDate &lt; '20110101'</pre></div></div></details>
+<details class="fig" id="r-dec"><summary><span>December 2010, product sales after the checks</span><b>£758,167</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>758,167.09</dd></div><div><dt>Python, separately</dt><dd>758,167.09</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales
+WHERE SaleDate &gt;= '20101201' AND SaleDate &lt; '20110101'</pre></div></div></details>
+<details class="fig" id="r-decpct"><summary><span>December 2010: how far too high the plain sum is</span><b>49%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>48.57%</dd></div><div><dt>Python, separately</dt><dd>48.57%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile
+        WHERE InvoiceDate &gt;= '20101201' AND InvoiceDate &lt; '20110101')
+     / (SELECT SUM(Amount) FROM dbo.ProductSales
+        WHERE SaleDate &gt;= '20101201' AND SaleDate &lt; '20110101') - 1</pre></div></div></details>
+<details class="fig" id="r-top10"><summary><span>Share of sales from the top 10% of customers, December 2010 to November 2011</span><b>60%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>59.86%</dd></div><div><dt>Python, separately</dt><dd>59.86%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH c AS (
+    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales
+    WHERE CustomerID IS NOT NULL AND SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'
+    GROUP BY CustomerID HAVING MAX(Amount) &gt; 0
+), r AS (
+    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,
+           COUNT(*) OVER () AS k FROM c
+)
+SELECT SUM(CASE WHEN n &lt;= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r</pre></div></div></details>
+<details class="fig" id="r-nocust"><summary><span>Share of sales without a customer number, December 2010 to November 2011</span><b>15%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>15.11%</dd></div><div><dt>Python, separately</dt><dd>15.11%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)
+     / SUM(Amount)
+FROM dbo.ProductSales
+WHERE SaleDate &gt;= '20101201' AND SaleDate &lt; '20111201'</pre></div></div></details>
+<details class="fig" id="r-birds"><summary><span>The largest order in the file, cancelled 12 minutes later</span><b>£168,470</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>168,469.60</dd></div><div><dt>Python, separately</dt><dd>168,469.60</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'</pre></div></div></details>
+<details class="fig" id="r-minutes"><summary><span>Minutes between that order and its cancellation</span><b>12</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>12</dd></div><div><dt>Python, separately</dt><dd>12</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT DATEDIFF(minute,
+         (SELECT MIN(InvoiceDate) FROM dbo.ShopFile WHERE InvoiceNo = '581483'),
+         (SELECT MIN(InvoiceDate) FROM dbo.ShopFile WHERE InvoiceNo = 'C581484'))</pre></div></div></details>
+<details class="fig" id="r-raw"><summary><span>Every row of the file added up</span><b>£19,287,251</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>19,287,250.57</dd></div><div><dt>Python, separately</dt><dd>19,287,250.57</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile</pre></div></div></details>
+<details class="fig" id="r-rawpct"><summary><span>How far above the checked sales that plain sum is</span><b>2.1%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>2.10%</dd></div><div><dt>Python, separately</dt><dd>2.10%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile)
+     / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1</pre></div></div></details>
+<details class="fig" id="r-twice"><summary><span>Rows that are in both sheets</span><b>22,523</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>22,523</dd></div><div><dt>Python, separately</dt><dd>22,523</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.ShopRows WHERE Kind = 'In both sheets'</pre></div></div></details>
+<details class="fig" id="r-twiceval"><summary><span>Value of the rows that are in both sheets</span><b>£377,488</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>377,488.45</dd></div><div><dt>Python, separately</dt><dd>377,488.45</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'In both sheets'</pre></div></div></details>
+<details class="fig" id="r-duprows"><summary><span>Repeated rows removed</span><b>11,812</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>11,812</dd></div><div><dt>Python, separately</dt><dd>11,812</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.ShopRows WHERE Kind = 'Repeated row'</pre></div></div></details>
+<details class="fig" id="r-dupval"><summary><span>Value of the repeated rows</span><b>£54,228</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>54,228.42</dd></div><div><dt>Python, separately</dt><dd>54,228.42</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Repeated row'</pre></div></div></details>
+<details class="fig" id="r-typo"><summary><span>An order typed wrong on 10 June 2011, and taken back three minutes later</span><b>£38,970</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>38,970.00</dd></div><div><dt>Python, separately</dt><dd>38,970.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Quantity * UnitPrice) FROM dbo.ShopFile
+WHERE InvoiceNo = '556444'</pre></div></div></details>
+<details class="fig" id="r-manual"><summary><span>Manual entries that name no product, without the one for the order typed wrong</span><b>−£44,341</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-44,341.28</dd></div><div><dt>Python, separately</dt><dd>-44,341.28</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows
+WHERE Kind = 'Other'
+  AND (StockCode = 'M' OR InvoiceNo = '556444')</pre></div></div></details>
+<details class="fig" id="r-post"><summary><span>Postage charged to customers</span><b>£433,411</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>433,410.51</dd></div><div><dt>Python, separately</dt><dd>433,410.51</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Postage'</pre></div></div></details>
+<details class="fig" id="r-amazon"><summary><span>Amazon fees stored as sales</span><b>−£221,520</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-221,520.50</dd></div><div><dt>Python, separately</dt><dd>-221,520.50</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Amazon fee'</pre></div></div></details>
+<details class="fig" id="r-other"><summary><span>Bad debt, manual entries, bank charges, samples and other rows</span><b>−£246,472</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-246,471.99</dd></div><div><dt>Python, separately</dt><dd>-246,471.99</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ShopRows WHERE Kind = 'Other'</pre></div></div></details>
+<details class="fig" id="r-net"><summary><span>Product sales after cancelled orders, December 2009 to 9 December 2011</span><b>£18,890,116</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>18,890,115.68</dd></div><div><dt>Python, separately</dt><dd>18,890,115.68</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales</pre></div></div></details>
+    </div>
     <h3 class="figh">San Francisco’s budget <span class="s">33 numbers, <a href="/work/city-budget/">used in this report</a></span></h3>
     <div class="figs">
 <details class="fig" id="c-total"><summary><span>San Francisco budget, <span class=nw>2023-24</span></span><small>city document</small><b>$14,631,715,548</b></summary>
@@ -314,80 +435,6 @@ FROM dbo.HotelBooking_raw</pre></div></div></details>
 <details class="fig" id="h-maxrate"><summary><span>Highest daily rate in the file, on a cancelled booking</span><b>€5,400</b></summary>
 <div><dl><div><dt>SQL Server 2025</dt><dd>5,400.00</dd></div><div><dt>Python, separately</dt><dd>5,400.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT MAX(DailyRate) FROM dbo.Booking WHERE Status = 'Canceled'</pre></div></div></details>
     </div>
-    <h3 class="figh">The online shop <span class="s">20 numbers, <a href="/work/retail-sales/">used in this report</a></span></h3>
-    <div class="figs">
-<details class="fig" id="r-rows"><summary><span>Rows in the file</span><b>541,909</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>541,909</dd></div><div><dt>Python, separately</dt><dd>541,909</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.OnlineRetail</pre></div></div></details>
-<details class="fig" id="r-raw"><summary><span>Plain sum of the table</span><b>£9,747,748</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>9,747,747.93</dd></div><div><dt>Python, separately</dt><dd>9,747,747.93</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail</pre></div></div></details>
-<details class="fig" id="r-net"><summary><span>Product sales after cancelled orders</span><b>£9,772,004</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>9,772,003.97</dd></div><div><dt>Python, separately</dt><dd>9,772,003.97</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales</pre></div></div></details>
-<details class="fig" id="r-gappct"><summary><span>Gap between the plain sum and the checked figure</span><b>0.2%</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>0.25%</dd></div><div><dt>Python, separately</dt><dd>0.25%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT ABS((SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail)
-         / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1)</pre></div></div></details>
-<details class="fig" id="r-june"><summary><span>June 2011: how far the plain sum is too low</span><b>£32,847</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>32,847.03</dd></div><div><dt>Python, separately</dt><dd>32,847.03</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Amount) FROM dbo.ProductSales
-        WHERE SaleDate &gt;= '20110601' AND SaleDate &lt; '20110701')
-     - (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail
-        WHERE InvoiceDate &gt;= '20110601' AND InvoiceDate &lt; '20110701')</pre></div></div></details>
-<details class="fig" id="r-nov"><summary><span>November 2011: how far the plain sum is too high</span><b>£34,632</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>34,631.71</dd></div><div><dt>Python, separately</dt><dd>34,631.71</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail
-        WHERE InvoiceDate &gt;= '20111101' AND InvoiceDate &lt; '20111201')
-     - (SELECT SUM(Amount) FROM dbo.ProductSales
-        WHERE SaleDate &gt;= '20111101' AND SaleDate &lt; '20111201')</pre></div></div></details>
-<details class="fig" id="r-birds"><summary><span>The largest order, cancelled 12 minutes later</span><b>£168,470</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>168,469.60</dd></div><div><dt>Python, separately</dt><dd>168,469.60</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'</pre></div></div></details>
-<details class="fig" id="r-minutes"><summary><span>Minutes between that order and its cancellation</span><b>12</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>12</dd></div><div><dt>Python, separately</dt><dd>12</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT DATEDIFF(minute,
-         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = '581483'),
-         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = 'C581484'))</pre></div></div></details>
-<details class="fig" id="r-orders"><summary><span>Orders with at least one sale</span><b>19,773</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>19,773</dd></div><div><dt>Python, separately</dt><dd>19,773</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT InvoiceNo) FROM dbo.ProductSales WHERE Amount &gt; 0</pre></div></div></details>
-<details class="fig" id="r-cancel"><summary><span>Cancelled share of everything sold</span><b>4.6%</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>4.64%</dd></div><div><dt>Python, separately</dt><dd>4.64%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT -SUM(CASE WHEN Amount &lt; 0 THEN Amount END)
-      / SUM(CASE WHEN Amount &gt; 0 THEN Amount END)
-FROM dbo.ProductSales</pre></div></div></details>
-<details class="fig" id="r-top10"><summary><span>Share of sales from the top 10% of customers</span><b>60%</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>60.32%</dd></div><div><dt>Python, separately</dt><dd>60.32%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH c AS (
-    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales
-    WHERE CustomerID IS NOT NULL GROUP BY CustomerID
-), r AS (
-    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,
-           COUNT(*) OVER () AS k FROM c
-)
-SELECT SUM(CASE WHEN n &lt;= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r</pre></div></div></details>
-<details class="fig" id="r-buyers"><summary><span>Customers with a customer number who bought</span><b>4,334</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>4,334</dd></div><div><dt>Python, separately</dt><dd>4,334</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT CustomerID) FROM dbo.ProductSales WHERE Amount &gt; 0</pre></div></div></details>
-<details class="fig" id="r-repeat"><summary><span>Customers who ordered more than once</span><b>2,829</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>2,829</dd></div><div><dt>Python, separately</dt><dd>2,829</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM (
-    SELECT CustomerID FROM dbo.ProductSales
-    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL
-    GROUP BY CustomerID
-    HAVING COUNT(DISTINCT InvoiceNo) &gt; 1) AS x</pre></div></div></details>
-<details class="fig" id="r-repeatpct"><summary><span>Share of customers who ordered more than once</span><b>65%</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>65.27%</dd></div><div><dt>Python, separately</dt><dd>65.27%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH c AS (
-    SELECT COUNT(DISTINCT InvoiceNo) AS n FROM dbo.ProductSales
-    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL
-    GROUP BY CustomerID
-)
-SELECT AVG(CASE WHEN n &gt; 1 THEN 1.0 ELSE 0 END) FROM c</pre></div></div></details>
-<details class="fig" id="r-nocust"><summary><span>Share of net sales with no customer number</span><b>15%</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>15.42%</dd></div><div><dt>Python, separately</dt><dd>15.42%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)
-     / SUM(Amount)
-FROM dbo.ProductSales</pre></div></div></details>
-<details class="fig" id="r-dupval"><summary><span>Value of the repeated rows</span><b>£21,741</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>21,740.98</dd></div><div><dt>Python, separately</dt><dd>21,740.98</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Repeated row'</pre></div></div></details>
-<details class="fig" id="r-post"><summary><span>Postage charged to customers</span><b>£279,462</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>279,462.12</dd></div><div><dt>Python, separately</dt><dd>279,462.12</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Postage'</pre></div></div></details>
-<details class="fig" id="r-amazon"><summary><span>Amazon fees stored as sales</span><b>−£221,520</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>-221,520.50</dd></div><div><dt>Python, separately</dt><dd>-221,520.50</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Amazon fee'</pre></div></div></details>
-<details class="fig" id="r-other"><summary><span>Bad debt, manual entries, bank charges and other rows</span><b>−£103,939</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>-103,938.64</dd></div><div><dt>Python, separately</dt><dd>-103,938.64</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Other'</pre></div></div></details>
-<details class="fig" id="r-duprows"><summary><span>Repeated rows removed</span><b>5,268</b></summary>
-<div><dl><div><dt>SQL Server 2025</dt><dd>5,268</dd></div><div><dt>Python, separately</dt><dd>5,268</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) - (SELECT COUNT(*) FROM (
-    SELECT DISTINCT * FROM dbo.OnlineRetail) AS d)
-FROM dbo.OnlineRetail</pre></div></div></details>
-    </div>
   </div>
 </section>
 <section class="paper" id="files">
@@ -400,7 +447,7 @@ FROM dbo.OnlineRetail</pre></div></div></details>
 <tr><td data-l="Data"><a href="https://data.sf.gov/City-Management-and-Ethics/Budget/xdgd-c79v">Budget</a></td><td data-l="By"><div>City and County of San Francisco</div></td><td class="r" data-l="Rows">229,961</td><td data-l="Licence"><a href="https://opendatacommons.org/licenses/pddl/1-0/">Public domain (PDDL)</a></td><td data-l="SHA-256"><code class="hash">da6d2f04a10d76189eabc0d22a18eb9004f6e93c64a7032723c4411011a1ae78</code></td></tr>
 <tr><td data-l="Data"><a href="https://data.sf.gov/City-Management-and-Ethics/Spending-and-Revenue/bpnb-jwfb">Spending and Revenue</a></td><td data-l="By"><div>City and County of San Francisco</div></td><td class="r" data-l="Rows">215,127</td><td data-l="Licence"><a href="https://opendatacommons.org/licenses/pddl/1-0/">Public domain (PDDL)</a></td><td data-l="SHA-256"><code class="hash">aa9a192014cf7269495892b50eb3f37135c22b6e09172dddcf5548e878a62696</code></td></tr>
 <tr><td data-l="Data"><a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand</a></td><td data-l="By"><div>Antonio, de Almeida and Nunes, Data in Brief 22, 2019. <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11">Public copy</a></div></td><td class="r" data-l="Rows">119,390</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td data-l="SHA-256"><code class="hash">7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06</code></td></tr>
-<tr><td data-l="Data"><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a></td><td data-l="By"><div>Daqing Chen, UCI Machine Learning Repository, 2015. <a href="https://github.com/databricks/Spark-The-Definitive-Guide/tree/master/data/retail-data/all">Public copy</a></div></td><td class="r" data-l="Rows">541,909</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td data-l="SHA-256"><code class="hash">a2f79bbdd4463df6db8a3f5a50b9c980ae8f645a370bf5e2c0d6097f9e817b05</code></td></tr>
+<tr><td data-l="Data"><a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a></td><td data-l="By"><div>Daqing Chen, UCI Machine Learning Repository, 2019. One Excel file with two sheets</div></td><td class="r" data-l="Rows">1,067,371</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td data-l="SHA-256"><code class="hash">bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980</code></td></tr>
 </tbody></table></div>
   </div>
 </section>
@@ -422,19 +469,18 @@ FROM dbo.OnlineRetail</pre></div></div></details>
         <li>Two results that agree can still share a wrong definition. That is why each definition is written down, and why I agree it with you before I build.</li>
         <li>Only San Francisco publishes totals to compare with. The hotel and shop files have none.</li>
       </ul>
-      <p style="margin-top: 28px"><a class="btn" href="mailto:khaled.habdo@gmail.com?subject=A%20number%20on%20your%20site">Tell me about a wrong number</a></p>
+      <p style="margin-top: 28px"><a class="btn" href="mailto:khaled@smartdatavisions.online?subject=A%20number%20on%20your%20site">Tell me about a wrong number</a></p>
     </div>
   </div>
 </section>
 </main>
 <footer>
   <span>Khaled Hasan, Cairo</span>
+  <a href="/work/retail-sales/">Gift shop dashboard</a>
   <a href="/work/city-budget/">City budget</a>
   <a href="/work/hotel-bookings/">Hotel bookings</a>
-  <a href="/work/retail-sales/">Online shop</a>
   <a href="/num2sql/">AI report checker</a>
   <a href="/tools/compare/">Compare two reports</a>
-  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
   <a href="/evidence/">Evidence</a>
   <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
   <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
