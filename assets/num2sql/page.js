@@ -44,7 +44,7 @@ function stop(reason) {
   waiting.clear();
   for (const w of all) w.no(reason);
 }
-const trouble = e => (e.message in ERRORS ? (ar ? ERRORS[e.message] : e.message) : T.broken);
+const trouble = e => (e.message in ERRORS ? (ar ? ERRORS[e.message] : e.message) : e.message === T.small ? T.small : T.broken);
 
 /* ---- one thing at a time ---- */
 let busy = false;
@@ -88,10 +88,15 @@ async function load(out) {
     sheet.replaceChildren(...d.sheets.map((s, i) => new Option(s, i, false, i === d.sheet)));
   }
 }
-function use(next) {
+let drafted = ''; // the report the tool wrote itself, when there was none
+async function use(next) {
+  if (busy) return;
   source = next;
-  if (text.value === first.text) text.value = '';
-  return work($('data-say'), () => load($('data-say')));
+  if (text.value === first.text || text.value === drafted) text.value = '';
+  say.textContent = '';
+  const out = $('data-say');
+  await work(out, () => load(out));
+  if (loaded === next && !text.value.trim()) out.textContent = T.ready;
 }
 $('file').addEventListener('change', e => {
   const [file] = e.target.files;
@@ -100,12 +105,17 @@ $('file').addEventListener('change', e => {
 });
 $('paste').addEventListener('change', e => e.target.value.trim() && use({ name: T.pasted, pasted: e.target.value }));
 sheet.addEventListener('change', () => use({ ...source, sheet: Number(sheet.value) }));
+// A file can be dropped anywhere on the page. The browser would open it otherwise.
 const drop = $('file').closest('.drop');
 for (const [name, on] of [['dragover', true], ['dragleave', false], ['drop', false]])
-  drop.addEventListener(name, e => {
+  document.addEventListener(name, e => {
+    if (!e.dataTransfer?.types.includes('Files')) return;
     e.preventDefault();
     drop.classList.toggle('over', on);
-    if (name === 'drop' && e.dataTransfer.files[0]) use({ name: e.dataTransfer.files[0].name, file: e.dataTransfer.files[0] });
+    const file = name === 'drop' && e.dataTransfer.files[0];
+    if (!file) return;
+    drop.scrollIntoView({ block: 'center' });
+    use({ name: file.name, file });
   });
 
 /* ---- the report ---- */
@@ -145,13 +155,16 @@ function show(html, sum, note, own) {
 
 go.addEventListener('click', () => {
   if (busy) return stop(Object.assign(new Error(''), { stopped: true }));
-  if (!text.value.trim()) {
-    say.textContent = T.empty;
-    say.classList.add('warn');
-    return text.focus();
-  }
   work(say, async () => {
     await load(say);
+    $('data-say').textContent = '';
+    let wrong = 0;
+    if (!text.value.trim()) {
+      const d = await ask({ do: 'draft', lang: ar ? 'ar' : 'en' });
+      if (!d.changed.length) throw new Error(T.small);
+      text.value = drafted = d.text;
+      wrong = d.changed.length;
+    }
     say.textContent = T.start;
     bar.hidden = false;
     bar.value = 0;
@@ -161,7 +174,7 @@ go.addEventListener('click', () => {
     });
     answers = r.answers;
     const [sum, rest] = sumOf(answers, ar);
-    show(reportHtml(r, ar), esc(answers.length ? sum : T.nothing), `${esc(answers.length ? rest : T.nothingWhy)} ${T.against(esc(source.name), source.rows)}`, true);
+    show(reportHtml(r, ar), esc(answers.length ? sum : T.nothing), `${wrong ? `${T.drafted(wrong)} ` : ''}${esc(answers.length ? rest : T.nothingWhy)} ${T.against(esc(source.name), source.rows)}`, true);
   });
 });
 $('again').addEventListener('click', () => {

@@ -398,8 +398,8 @@
    "ar": "ميزانية سان فرانسيسكو، 2023-24",
    "pub": {
     "v": "14,631,715,548.00",
-    "label": "Signed ordinance No. 144-23, PDF page 15",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15"
+    "label": "Signed ordinance No. 144-23, page 15",
+    "url": "/evidence/city-documents/#c-total"
    }
   },
   "c-dph": {
@@ -413,8 +413,8 @@
    "ar": "الصحة العامة، ميزانية 2023-24",
    "pub": {
     "v": "3,190,092,002.00",
-    "label": "Signed ordinance No. 144-23, PDF page 14",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+    "label": "Signed ordinance No. 144-23, page 14",
+    "url": "/evidence/city-documents/#c-dph"
    }
   },
   "c-air": {
@@ -428,8 +428,8 @@
    "ar": "المطار، ميزانية 2023-24",
    "pub": {
     "v": "1,305,429,570.00",
-    "label": "Signed ordinance No. 144-23, PDF page 14",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+    "label": "Signed ordinance No. 144-23, page 14",
+    "url": "/evidence/city-documents/#c-air"
    }
   },
   "c-pol": {
@@ -443,8 +443,8 @@
    "ar": "الشرطة، ميزانية 2023-24",
    "pub": {
     "v": "774,911,711.00",
-    "label": "Signed ordinance No. 144-23, PDF page 14",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+    "label": "Signed ordinance No. 144-23, page 14",
+    "url": "/evidence/city-documents/#c-pol"
    }
   },
   "c-fir": {
@@ -458,8 +458,8 @@
    "ar": "الإطفاء، ميزانية 2023-24",
    "pub": {
     "v": "511,284,481.00",
-    "label": "Signed ordinance No. 144-23, PDF page 14",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+    "label": "Signed ordinance No. 144-23, page 14",
+    "url": "/evidence/city-documents/#c-fir"
    }
   },
   "c-lib": {
@@ -472,8 +472,8 @@
    "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'LIB'",
    "pub": {
     "v": "200,254,962.00",
-    "label": "Signed ordinance No. 144-23, PDF page 15",
-    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15"
+    "label": "Signed ordinance No. 144-23, page 15",
+    "url": "/evidence/city-documents/#c-lib"
    }
   },
   "c-ot23": {
@@ -487,8 +487,8 @@
    "ar": "العمل الإضافي للشرطة، 2022-23",
    "pub": {
     "v": "108,373,261.00",
-    "label": "City audit of police overtime, PDF page 17",
-    "url": "https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17"
+    "label": "City audit of police overtime, page 17",
+    "url": "/evidence/city-documents/#c-ot23"
    }
   },
   "c-ot19": {
@@ -501,8 +501,8 @@
    "q": "SELECT SUM(Amount)\nFROM dbo.CitySpending\nWHERE DeptCode = 'POL' AND Item = 'Overtime'\n  AND FiscalYear = 2019",
    "pub": {
     "v": "52,872,460.00",
-    "label": "City audit of police overtime, PDF page 17",
-    "url": "https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17"
+    "label": "City audit of police overtime, page 17",
+    "url": "/evidence/city-documents/#c-ot19"
    }
   },
   "c-depts": {

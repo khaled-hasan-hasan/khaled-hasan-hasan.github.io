@@ -30,11 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <a class="me" href="/">Khaled Hasan</a>
-  <a href="/#work">Work</a>
-  <a href="/evidence/">Evidence</a>
-  <a href="/#services">Services</a>
-  <a href="/num2sql/">AI checker</a>
-  <a href="/#about">About</a>
+  <div class="links"><a href="/#work">Work</a><a href="/evidence/">Evidence</a><a href="/#services">Services</a><a href="/num2sql/" aria-current="page">AI checker</a><a href="/#about">About</a></div>
   <a class="lang" href="/ar/num2sql/" lang="ar" hreflang="ar">العربية</a>
   <a class="talk" href="/#contact">Contact</a>
 </nav>
@@ -85,7 +81,7 @@
       <div class="drop">
         <h3>The data</h3>
         <p><b id="data-name" dir="ltr">orders-abroad.csv</b><br><span class="s" id="data-rows" data-first="2,406 rows, 8 columns">2,406 rows, 8 columns</span></p>
-        <label class="btn alt">Choose a CSV or Excel file<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm"></label>
+        <label class="btn alt">Choose a CSV or Excel file<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls"></label>
         <label class="field" hidden>Sheet<select id="sheet"></select></label>
         <details><summary>Or paste a table from Excel</summary><textarea id="paste" aria-label="Paste the table here, with its column names" spellcheck="false" dir="auto"></textarea></details>
         <p id="data-say" role="status"></p>

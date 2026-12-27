@@ -31,11 +31,7 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <nav class="top" aria-label="القائمة">
   <a class="me" href="/ar/">خالد حسن</a>
-  <a href="/ar/#work">الأعمال</a>
-  <a href="/ar/#why">لماذا أنا</a>
-  <a href="/ar/#services">الخدمات</a>
-  <a href="/ar/num2sql/">فحص الأرقام</a>
-  <a href="/ar/#about">عنّي</a>
+  <div class="links"><a href="/ar/#work">الأعمال</a><a href="/ar/#why">لماذا أنا</a><a href="/ar/#services">الخدمات</a><a href="/ar/num2sql/" aria-current="page">فحص الأرقام</a><a href="/ar/#about">عنّي</a></div>
   <a class="lang" href="/num2sql/" lang="en" hreflang="en">English</a>
   <a class="talk" href="/ar/#contact">تواصل معي</a>
 </nav>
@@ -86,7 +82,7 @@
       <div class="drop">
         <h3>البيانات</h3>
         <p><b id="data-name" dir="ltr">orders-abroad.csv</b><br><span class="s" id="data-rows" data-first="عدد الصفوف: 2,406، وعدد الأعمدة: 8">عدد الصفوف: 2,406، وعدد الأعمدة: 8</span></p>
-        <label class="btn alt">اختر ملف CSV أو Excel<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm"></label>
+        <label class="btn alt">اختر ملف CSV أو Excel<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls"></label>
         <label class="field" hidden>الورقة<select id="sheet"></select></label>
         <details><summary>أو الصق جدولًا من Excel</summary><textarea id="paste" aria-label="الصق الجدول هنا مع أسماء الأعمدة" spellcheck="false" dir="auto"></textarea></details>
         <p id="data-say" role="status"></p>

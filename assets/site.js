@@ -168,6 +168,44 @@
   }
 }
 
+/* The menu marks the part of the page you are reading. Pressing the name goes back to the top. */
+{
+  const here = location.pathname,
+    row = document.querySelector('.top .links'),
+    links = [...document.querySelectorAll('.top a')].filter(a => a.hash && a.pathname === here),
+    parts = links.map(a => document.getElementById(a.hash.slice(1)));
+  let now;
+  const mark = () => {
+    let on = null,
+      best = -Infinity;
+    parts.forEach((p, i) => {
+      const y = p ? p.getBoundingClientRect().top : Infinity;
+      if (y <= innerHeight * 0.4 && y > best) [on, best] = [links[i], y];
+    });
+    if (on === now) return;
+    now?.removeAttribute('aria-current');
+    now = on;
+    if (!on) return;
+    on.setAttribute('aria-current', 'true');
+    if (row.contains(on)) {
+      const a = on.getBoundingClientRect(),
+        b = row.getBoundingClientRect();
+      row.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: 'smooth' });
+    }
+  };
+  if (links.length) {
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  }
+  document.querySelector('.top .me')?.addEventListener('click', e => {
+    if (e.currentTarget.pathname !== here || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    scrollTo({ top: 0 });
+    history.replaceState(null, '', here);
+  });
+}
+
 /* Evidence page: open the number that the link points at. */
 {
   const show = () => {

@@ -25,11 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <a class="me" href="/">Khaled Hasan</a>
-  <a href="/#work">Work</a>
-  <a href="/evidence/">Evidence</a>
-  <a href="/#services">Services</a>
-  <a href="/num2sql/">AI checker</a>
-  <a href="/#about">About</a>
+  <div class="links"><a href="/#work">Work</a><a href="/evidence/" aria-current="page">Evidence</a><a href="/#services">Services</a><a href="/num2sql/">AI checker</a><a href="/#about">About</a></div>
   <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
   <a class="talk" href="/#contact">Contact</a>
 </nav>
@@ -95,37 +91,37 @@
 <details class="fig" id="c-total"><summary><span>San Francisco budget, <span class=nw>2023-24</span></span><small>city document</small><b>$14,631,715,548</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>14,631,715,548.00</dd></div><div><dt>SQL Server 2025</dt><dd>14,631,715,548.00</dd></div><div><dt>Python, separately</dt><dd>14,631,715,548.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
 FROM dbo.CityBudget
-WHERE Side = 'Spending' AND FiscalYear = 2024</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15">Signed ordinance No. 144-23, PDF page 15</a></p></div></div></details>
+WHERE Side = 'Spending' AND FiscalYear = 2024</pre><p class="s"><a href="/evidence/city-documents/#c-total">Signed ordinance No. 144-23, page 15</a></p></div></div></details>
 <details class="fig" id="c-dph"><summary><span>Public Health, budget <span class=nw>2023-24</span></span><small>city document</small><b>$3,190,092,002</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>3,190,092,002.00</dd></div><div><dt>SQL Server 2025</dt><dd>3,190,092,002.00</dd></div><div><dt>Python, separately</dt><dd>3,190,092,002.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
 FROM dbo.CityDepartmentBudget
-WHERE FiscalYear = 2024 AND DeptCode = 'DPH'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+WHERE FiscalYear = 2024 AND DeptCode = 'DPH'</pre><p class="s"><a href="/evidence/city-documents/#c-dph">Signed ordinance No. 144-23, page 14</a></p></div></div></details>
 <details class="fig" id="c-air"><summary><span>Airport, budget <span class=nw>2023-24</span></span><small>city document</small><b>$1,305,429,570</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>1,305,429,570.00</dd></div><div><dt>SQL Server 2025</dt><dd>1,305,429,570.00</dd></div><div><dt>Python, separately</dt><dd>1,305,429,570.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
 FROM dbo.CityDepartmentBudget
-WHERE FiscalYear = 2024 AND DeptCode = 'AIR'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+WHERE FiscalYear = 2024 AND DeptCode = 'AIR'</pre><p class="s"><a href="/evidence/city-documents/#c-air">Signed ordinance No. 144-23, page 14</a></p></div></div></details>
 <details class="fig" id="c-pol"><summary><span>Police, budget <span class=nw>2023-24</span></span><small>city document</small><b>$774,911,711</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>774,911,711.00</dd></div><div><dt>SQL Server 2025</dt><dd>774,911,711.00</dd></div><div><dt>Python, separately</dt><dd>774,911,711.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
 FROM dbo.CityDepartmentBudget
-WHERE FiscalYear = 2024 AND DeptCode = 'POL'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+WHERE FiscalYear = 2024 AND DeptCode = 'POL'</pre><p class="s"><a href="/evidence/city-documents/#c-pol">Signed ordinance No. 144-23, page 14</a></p></div></div></details>
 <details class="fig" id="c-fir"><summary><span>Fire Department, budget <span class=nw>2023-24</span></span><small>city document</small><b>$511,284,481</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>511,284,481.00</dd></div><div><dt>SQL Server 2025</dt><dd>511,284,481.00</dd></div><div><dt>Python, separately</dt><dd>511,284,481.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
 FROM dbo.CityDepartmentBudget
-WHERE FiscalYear = 2024 AND DeptCode = 'FIR'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+WHERE FiscalYear = 2024 AND DeptCode = 'FIR'</pre><p class="s"><a href="/evidence/city-documents/#c-fir">Signed ordinance No. 144-23, page 14</a></p></div></div></details>
 <details class="fig" id="c-lib"><summary><span>Public Library, budget <span class=nw>2023-24</span></span><small>city document</small><b>$200,254,962</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>200,254,962.00</dd></div><div><dt>SQL Server 2025</dt><dd>200,254,962.00</dd></div><div><dt>Python, separately</dt><dd>200,254,962.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
 FROM dbo.CityDepartmentBudget
-WHERE FiscalYear = 2024 AND DeptCode = 'LIB'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15">Signed ordinance No. 144-23, PDF page 15</a></p></div></div></details>
+WHERE FiscalYear = 2024 AND DeptCode = 'LIB'</pre><p class="s"><a href="/evidence/city-documents/#c-lib">Signed ordinance No. 144-23, page 15</a></p></div></div></details>
 <details class="fig" id="c-ot23"><summary><span>Police overtime, <span class=nw>2022-23</span></span><small>city document</small><b>$108,373,261</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>108,373,261.00</dd></div><div><dt>SQL Server 2025</dt><dd>108,373,260.90</dd></div><div><dt>Python, separately</dt><dd>108,373,260.90</dd></div><div><dt>Gap</dt><dd class="ok">less than $1</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
 FROM dbo.CitySpending
 WHERE DeptCode = 'POL' AND Item = 'Overtime'
-  AND FiscalYear = 2023</pre><p class="s"><a href="https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17">City audit of police overtime, PDF page 17</a></p></div></div></details>
+  AND FiscalYear = 2023</pre><p class="s"><a href="/evidence/city-documents/#c-ot23">City audit of police overtime, page 17</a></p></div></div></details>
 <details class="fig" id="c-ot19"><summary><span>Police overtime, <span class=nw>2018-19</span></span><small>city document</small><b>$52,872,460</b></summary>
 <div><dl><div><dt>Published by the city</dt><dd>52,872,460.00</dd></div><div><dt>SQL Server 2025</dt><dd>52,872,459.72</dd></div><div><dt>Python, separately</dt><dd>52,872,459.72</dd></div><div><dt>Gap</dt><dd class="ok">less than $1</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
 FROM dbo.CitySpending
 WHERE DeptCode = 'POL' AND Item = 'Overtime'
-  AND FiscalYear = 2019</pre><p class="s"><a href="https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17">City audit of police overtime, PDF page 17</a></p></div></div></details>
+  AND FiscalYear = 2019</pre><p class="s"><a href="/evidence/city-documents/#c-ot19">City audit of police overtime, page 17</a></p></div></div></details>
 <details class="fig" id="c-depts"><summary><span>Departments compared with the signed ordinance</span><b>53</b></summary>
 <div><dl><div><dt>SQL Server 2025</dt><dd>53</dd></div><div><dt>Python, separately</dt><dd>53</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT DeptCode) FROM dbo.CityOrdinance</pre></div></div></details>
 <details class="fig" id="c-diffs"><summary><span>Departments that differ from the signed ordinance</span><b>0</b></summary>

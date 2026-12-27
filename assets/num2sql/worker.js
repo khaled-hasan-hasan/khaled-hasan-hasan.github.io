@@ -3,8 +3,10 @@
 //   const w = new Worker("worker.js", { type: "module" });
 //   w.postMessage({ id: 1, do: "load", name: "sales.csv", file });     a File, a Blob or text
 //   w.postMessage({ id: 2, do: "check", text: "We sold 1,204 orders in Cairo." });
+//   w.postMessage({ id: 3, do: "draft", lang: "en" });                a short report about the table, with two wrong numbers
 //   w.onmessage = ({ data }) => data.id, data.done or data.step or data.error
 import { Checker, Table, layout, parse, readCsv, sayArabic, setup } from "./num2sql.js";
+import { draft } from "./draft.js";
 import { openXlsx } from "./xlsx.js";
 
 const get = async (name, how) => { const r = await fetch(new URL(name, import.meta.url)); if (!r.ok) throw new Error("The word list did not load. Check the connection and try again."); return r[how](); };
@@ -47,6 +49,7 @@ const jobs = {
     const answers = checker.check(text, step);
     return { lines: layout(text), answers: answers.map((a) => ({ number: a.number.text, value: a.number.value, percent: a.number.percent, verdict: a.verdict, best: slim(a.best), plain: a.verdict === "none" ? slim(a.plain) : null, others: a.queries.slice(1, 4).map(slim) })) };
   },
+  async draft({ lang }) { return draft(checker.table, lang); },
   async gap({ a, b }) { return { text: a, difference: Math.abs(parse(a).value - parse(b).value), found: checker.gap(a, b).map(slim) }; },
 };
 
