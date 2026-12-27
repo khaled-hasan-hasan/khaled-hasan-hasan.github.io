@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail sales dashboard, checked row by row | Khaled Hasan</title>
+<meta name="description" content="A live sales dashboard on 541,909 rows from a UK online shop. The raw total was 0.2% from the checked figure, but June was £32,847 too low.">
+<link rel="canonical" href="https://smartdatavisions.online/work/retail-sales/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://smartdatavisions.online/work/retail-sales/"><meta property="og:site_name" content="Khaled Hasan"><meta property="og:title" content="Retail sales dashboard, checked row by row | Khaled Hasan"><meta property="og:description" content="A live sales dashboard on 541,909 rows from a UK online shop. The raw total was 0.2% from the checked figure, but June was £32,847 too low."><meta property="og:image" content="https://smartdatavisions.online/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sub" aria-label="Main"><a class="me" href="/">Khaled Hasan</a><a href="/#work">Work</a><a href="/#services">Services</a><a href="/tools/compare/">Free checker</a><a href="/#experience">Experience</a><a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="talk" href="/#contact">Contact</a></nav>
+<main id="main">
+<section class="band crumb" style="padding-bottom:36px"><h1>The sales total was right by accident</h1>
+<p class="lead">A UK gift shop’s sales table adds up to £9,747,748 for the year. The checked figure for products sold is £9,772,004. That is 0.2% apart, so the raw number looks safe. Look at single months and it is not: June is £32,847 too low and November is £34,632 too high.</p>
+<p>The table mixes sales with Amazon fees, bad debt, postage and repeated rows. Some push the total up, others pull it down, and over a year they nearly cancel out. This dashboard shows product sales only, after cancelled orders.</p></section>
+<section class="band tint" id="dash" style="padding-block:32px 48px"><div>
+<div class="filters"><label>From<select id="f-from"></select></label><label>To<select id="f-to"></select></label><label>Country<select id="f-country"></select></label><button class="btn alt" id="f-reset" type="button">Reset</button></div>
+<p id="load" role="status">Loading the sales data…</p>
+<div id="board" hidden><div class="kpis" id="kpis"></div>
+<div class="grid"><figure class="card wide"><figcaption><h2>Net sales by month</h2><p class="s" id="m-note"></p></figcaption><svg id="c-month" role="img" aria-label="Net sales by month"></svg></figure>
+<figure class="card"><figcaption><h2>Net sales by country</h2><p class="s">Select a country to filter the page.</p></figcaption><div id="c-country" class="rank"></div></figure>
+<figure class="card"><figcaption><h2 id="p-title">Best sellers</h2><div class="seg" role="group" aria-label="Rank products by"><button type="button" id="p-net" aria-pressed="true">Net sales</button><button type="button" id="p-can" aria-pressed="false">Cancelled value</button></div></figcaption><div id="c-product" class="rank"></div></figure>
+<figure class="card wide"><figcaption><h2>How many customers come back</h2><p class="s">Each row is a group of customers by the month they first bought. Each cell is the share who bought again that many months later. This table follows the country filter and always covers the whole period.</p></figcaption><div class="scroll"><table id="c-cohort"></table></div></figure></div>
+<details><summary>See the monthly numbers as a table</summary><div class="scroll"><table id="t-month"></table></div></details></div>
+<noscript><p>The dashboard needs JavaScript. The findings below do not.</p></noscript></div></section>
+<section class="band"><h2>What the owner should know</h2><div class="finds">
+<div><b>£168,470</b><p>One order for 80,995 paper craft birds was cancelled 12 minutes after it was placed. Leave out cancellations and it becomes the shop’s second best seller.</p></div>
+<div><b>60%</b><p>Share of sales from the top 10% of customers, counting only orders with a customer number. Losing a few of them would show in the total.</p></div>
+<div><b>65%</b><p>Share of customers who placed more than one order in the period: 2,829 of 4,334.</p></div>
+<div><b>15%</b><p>Share of net sales with no customer number. Any customer report from this system leaves that part out.</p></div></div></section>
+<section class="band tint"><div class="two"><div><h2>The SQL behind it</h2><p style="margin-top:14px">One view decides what counts as a sale. Every chart reads from it, so no page can use its own definition.</p><pre tabindex="0">CREATE VIEW dbo.ProductSales AS
+WITH numbered AS (
+    SELECT *,
+           ROW_NUMBER() OVER (
+               PARTITION BY InvoiceNo, StockCode, Description,
+                            Quantity, InvoiceDate, UnitPrice,
+                            CustomerID, Country
+               ORDER BY InvoiceNo) AS CopyNo
+    FROM dbo.OnlineRetail
+)
+SELECT InvoiceNo, StockCode, Description, CustomerID, Country,
+       CAST(InvoiceDate AS date) AS SaleDate,
+       Quantity,
+       -- Amount is negative on cancelled orders
+       Quantity * UnitPrice AS Amount
+FROM numbered
+-- 1. Drop repeated rows.
+-- 2. Keep products only: no fees, postage,
+--    bad debt or manual adjustments.
+WHERE CopyNo = 1
+  AND (StockCode LIKE '[0-9][0-9][0-9][0-9][0-9]%'
+       OR StockCode LIKE 'DCGS%'
+       OR StockCode LIKE 'gift%'
+       OR StockCode LIKE 'PADS%');</pre></div>
+<div><h2>From raw total to checked total</h2><div class="scroll" style="margin-top:14px"><table><tbody><tr><td>Plain sum of the table</td><td class="r">£9,747,748</td></tr><tr><td>Remove repeated rows (5,268)</td><td class="r">−£21,741</td></tr><tr><td>Take out postage</td><td class="r">−£279,462</td></tr><tr><td>Put back Amazon fees</td><td class="r">+£221,521</td></tr><tr><td>Put back manual entries, bad debt, bank charges, discounts and other non-product rows</td><td class="r">+£103,939</td></tr><tr><th>Product sales after cancellations</th><th class="r">£9,772,004</th></tr></tbody></table></div><p class="s" style="margin-top:10px">Rows are rounded, so they may add up £1 off.</p>
+<h3 style="margin-top:30px">In Power BI</h3><pre tabindex="0">Net Sales = SUM ( ProductSales[Amount] )
+
+Cancelled Value =
+- CALCULATE (
+    [Net Sales],
+    ProductSales[Amount] &lt; 0
+)
+
+Cancelled Share =
+DIVIDE (
+    [Cancelled Value],
+    [Net Sales] + [Cancelled Value]
+)</pre></div></div></section>
+<section class="band"><h2>What to keep in mind</h2><ul style="margin-top:18px"><li>The data covers 1 December 2010 to 9 December 2011, so the last month is only nine days.</li><li>Two identical rows on one invoice could be a real second line. I treated them as repeats. A shop owner should confirm that.</li><li>Cancellations count in the month they were entered, not the month of the original order.</li><li>Customers who first bought before December 2010 look new here, because earlier orders are not in the data.</li><li>This page is a web dashboard built to be opened without a Power BI account.</li></ul>
+<p class="s">Data: Online Retail, by Daqing Chen, UCI Machine Learning Repository, 2015, CC BY 4.0. I cleaned and summarised it as described above.</p>
+<div class="row" style="margin-top:26px"><a class="btn" href="/?need=fix#contact">Ask me to check your numbers</a><a href="/tools/compare/">Or compare two reports yourself</a></div></section>
+</main>
+<footer><span>Khaled Hasan, Cairo</span><a href="/work/retail-sales/">Retail dashboard</a><a href="/tools/compare/">Free checker</a><a href="/zoho-analytics-to-power-bi/">Zoho to Power BI guide</a><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a></footer>
+<script src="/assets/retail.js" defer></script>
+</body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free report checker: find where two reports disagree | Khaled Hasan</title>
+<meta name="description" content="Compare two CSV exports, old and new. See missing rows, changed values and the gap in each total. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://smartdatavisions.online/tools/compare/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://smartdatavisions.online/tools/compare/"><meta property="og:site_name" content="Khaled Hasan"><meta property="og:title" content="Free report checker: find where two reports disagree | Khaled Hasan"><meta property="og:description" content="Compare two CSV exports, old and new. See missing rows, changed values and the gap in each total. Runs in your browser, nothing is uploaded."><meta property="og:image" content="https://smartdatavisions.online/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sub" aria-label="Main"><a class="me" href="/">Khaled Hasan</a><a href="/#work">Work</a><a href="/#services">Services</a><a href="/tools/compare/">Free checker</a><a href="/#experience">Experience</a><a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="talk" href="/#contact">Contact</a></nav>
+<main id="main">
+<section class="band crumb" style="padding-bottom:28px"><h1>Find where two reports disagree</h1><p class="lead">Export the same table from the old report and the new one. This page lists the missing rows, the changed values and the gap in each total. Your files stay in your browser.</p></section>
+<section class="band tint" style="padding-block:32px 56px"><div>
+<div class="files"><div class="drop" id="z-a"><h2>Old report</h2><p class="s" id="n-a"></p><label class="btn alt">Choose a CSV file<input type="file" id="i-a" accept=".csv,.tsv,.txt,text/csv"></label><details><summary>Or paste from Excel</summary><textarea id="t-a" aria-label="Paste the old report" spellcheck="false"></textarea></details></div>
+<div class="drop" id="z-b"><h2>New report</h2><p class="s" id="n-b"></p><label class="btn alt">Choose a CSV file<input type="file" id="i-b" accept=".csv,.tsv,.txt,text/csv"></label><details><summary>Or paste from Excel</summary><textarea id="t-b" aria-label="Paste the new report" spellcheck="false"></textarea></details></div></div>
+<div class="opts"><fieldset id="keys"><legend>Match rows by</legend><div></div></fieldset><fieldset id="vals"><legend>Compare these numbers</legend><div></div></fieldset>
+<div class="row"><label class="field">Ignore gaps up to<input id="tol" type="number" min="0" step="any" value="0.01" inputmode="decimal"></label><label class="field">Decimals are written with a<select id="dec"><option value=".">point (1,234.56)</option><option value=",">comma (1.234,56)</option></select></label></div></div>
+<div id="out" aria-live="polite"></div></div></section>
+<section class="band"><h2>What usually causes a gap</h2><div class="finds"><div><h3>Rows only in the old report</h3><p>The new query has a filter or an inner join that drops them. Look for blank keys first.</p></div><div><h3>Rows that appear twice</h3><p>A lookup table has two entries for one key, so the join repeats the sale.</p></div><div><h3>Every value slightly off</h3><p>Rounding, tax, or currency conversion happens at a different step.</p></div><div><h3>Only the latest month is off</h3><p>The two reports refreshed at different times, or cut the date at different hours.</p></div></div>
+<div class="row" style="margin-top:34px"><a class="btn" href="/?need=fix#contact">Ask me to find the cause</a></div></section>
+</main>
+<footer><span>Khaled Hasan, Cairo</span><a href="/work/retail-sales/">Retail dashboard</a><a href="/tools/compare/">Free checker</a><a href="/zoho-analytics-to-power-bi/">Zoho to Power BI guide</a><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a></footer>
+<script src="/assets/compare.js" defer></script>
+</body></html>
