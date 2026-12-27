@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence: every number on this site and how to check it | Khaled Hasan</title>
+  <meta name="description" content="74 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
+  <link rel="canonical" href="https://smartdatavisions.online/evidence/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartdatavisions.online/evidence/">
+  <meta property="og:site_name" content="Khaled Hasan">
+  <meta property="og:title" content="Evidence: every number on this site and how to check it | Khaled Hasan">
+  <meta property="og:description" content="74 numbers with their SQL, two separate results and their source. Plus the checks I broke on purpose, the original files and my certificates.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Khaled Hasan</a>
+  <a href="/#work">Work</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="/#services">Services</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/#about">About</a>
+  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="talk" href="/#contact">Contact</a>
+</nav>
+<main id="main">
+<section style="padding-bottom: clamp(40px, 5vw, 72px)">
+  <div class="wrap">
+    <h1>Check me before you hire me</h1>
+    <p class="lead" style="margin-top: 26px">Every highlighted number on this site is on this page, with its query, two separate results and its source.</p>
+    <div class="finds">
+      <div><b class="big">74</b><p>numbers worked out twice, in SQL Server and again in Python. No differences.</p></div>
+      <div><b class="big">89</b><p>published figures compared with San Francisco’s own documents. All of them match.</p></div>
+      <div><b class="big">23</b><p>checks that must pass before a report is built. All of them pass.</p></div>
+      <div><b class="big">17</b><p>mistakes I made on purpose, to see if the checks notice. They caught every one.</p></div>
+    </div>
+  </div>
+</section>
+<section class="paper" id="broken">
+  <div class="wrap two">
+    <div class="stick">
+      <h2>I broke it on purpose</h2>
+      <p style="margin-top: 20px">A check that can never fail proves nothing. So I damaged the data and the queries in 17 ways, ran the checks after each one, and put everything back.</p>
+      <p>This is how I found two checks on the shop data that could never fail. I replaced both. Now each of the 23 checks has failed at least once.</p>
+      <ul class="filelist">
+        <li><a href="/evidence/city-budget/06_break.sql">06_break.sql</a><span>San Francisco’s budget</span></li>
+        <li><a href="/evidence/hotel-bookings/06_break.sql">06_break.sql</a><span>Hotel bookings</span></li>
+        <li><a href="/evidence/retail-sales/06_break.sql">06_break.sql</a><span>The online shop</span></li>
+      </ul>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">What I broke</th><th scope="col">Checks that failed</th></tr></thead>
+      <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/city-budget/#checks">San Francisco’s budget</a></th></tr>
+<tr><td>One budget row deleted</td><td class="num">1, 3, 4, 6 <span class="s">of 8</span></td></tr>
+<tr><td>$1 added to one salary row in the budget</td><td class="num">3, 4, 5, 6 <span class="s">of 8</span></td></tr>
+<tr><td>One police overtime row loaded twice</td><td class="num">2, 7 <span class="s">of 8</span></td></tr>
+<tr><td>$2 added to one police overtime row</td><td class="num">7 <span class="s">of 8</span></td></tr>
+<tr><td>A wrong department code on one spending row</td><td class="num">8 <span class="s">of 8</span></td></tr>
+<tr><td>Moved money left inside a department total</td><td class="num">4 <span class="s">of 8</span></td></tr>
+</tbody>
+      <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/hotel-bookings/#checks">Hotel bookings</a></th></tr>
+<tr><td>One resort booking deleted</td><td class="num">1, 2 <span class="s">of 8</span></td></tr>
+<tr><td>One city booking deleted</td><td class="num">1, 3 <span class="s">of 8</span></td></tr>
+<tr><td>A status the report has never seen</td><td class="num">4 <span class="s">of 8</span></td></tr>
+<tr><td>The day of departure counted as a night</td><td class="num">5, 6 <span class="s">of 8</span></td></tr>
+<tr><td>One cancellation dated after the arrival</td><td class="num">7 <span class="s">of 8</span></td></tr>
+<tr><td>One booking without a channel</td><td class="num">8 <span class="s">of 8</span></td></tr>
+</tbody>
+      <tbody><tr class="grp"><th scope="rowgroup" colspan="2"><a href="/work/retail-sales/#checks">The online shop</a></th></tr>
+<tr><td>One row deleted</td><td class="num">1 <span class="s">of 7</span></td></tr>
+<tr><td>Repeated rows kept in the report</td><td class="num">2, 4, 6 <span class="s">of 7</span></td></tr>
+<tr><td>A new fee code that nobody has sorted</td><td class="num">3 <span class="s">of 7</span></td></tr>
+<tr><td>A cancelled order with a positive quantity</td><td class="num">5 <span class="s">of 7</span></td></tr>
+<tr><td>One sale dated in 2012</td><td class="num">7 <span class="s">of 7</span></td></tr>
+</tbody>
+    </table></div>
+  </div>
+</section>
+<section id="numbers">
+  <div class="wrap">
+    <h2>Every number and its query</h2>
+    <p style="margin-top: 18px">Open a line to see how the number was made. The unrounded results are inside.</p>
+    <h3 class="figh">San Francisco’s budget <span class="s">33 numbers, <a href="/work/city-budget/">used in this report</a></span></h3>
+    <div class="figs">
+<details class="fig" id="c-total"><summary><span>San Francisco budget, <span class=nw>2023-24</span></span><small>city document</small><b>$14,631,715,548</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>14,631,715,548.00</dd></div><div><dt>SQL Server 2025</dt><dd>14,631,715,548.00</dd></div><div><dt>Python, separately</dt><dd>14,631,715,548.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CityBudget
+WHERE Side = 'Spending' AND FiscalYear = 2024</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15">Signed ordinance No. 144-23, PDF page 15</a></p></div></div></details>
+<details class="fig" id="c-dph"><summary><span>Public Health, budget <span class=nw>2023-24</span></span><small>city document</small><b>$3,190,092,002</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>3,190,092,002.00</dd></div><div><dt>SQL Server 2025</dt><dd>3,190,092,002.00</dd></div><div><dt>Python, separately</dt><dd>3,190,092,002.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
+FROM dbo.CityDepartmentBudget
+WHERE FiscalYear = 2024 AND DeptCode = 'DPH'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+<details class="fig" id="c-air"><summary><span>Airport, budget <span class=nw>2023-24</span></span><small>city document</small><b>$1,305,429,570</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>1,305,429,570.00</dd></div><div><dt>SQL Server 2025</dt><dd>1,305,429,570.00</dd></div><div><dt>Python, separately</dt><dd>1,305,429,570.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
+FROM dbo.CityDepartmentBudget
+WHERE FiscalYear = 2024 AND DeptCode = 'AIR'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+<details class="fig" id="c-pol"><summary><span>Police, budget <span class=nw>2023-24</span></span><small>city document</small><b>$774,911,711</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>774,911,711.00</dd></div><div><dt>SQL Server 2025</dt><dd>774,911,711.00</dd></div><div><dt>Python, separately</dt><dd>774,911,711.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
+FROM dbo.CityDepartmentBudget
+WHERE FiscalYear = 2024 AND DeptCode = 'POL'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+<details class="fig" id="c-fir"><summary><span>Fire Department, budget <span class=nw>2023-24</span></span><small>city document</small><b>$511,284,481</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>511,284,481.00</dd></div><div><dt>SQL Server 2025</dt><dd>511,284,481.00</dd></div><div><dt>Python, separately</dt><dd>511,284,481.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
+FROM dbo.CityDepartmentBudget
+WHERE FiscalYear = 2024 AND DeptCode = 'FIR'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Signed ordinance No. 144-23, PDF page 14</a></p></div></div></details>
+<details class="fig" id="c-lib"><summary><span>Public Library, budget <span class=nw>2023-24</span></span><small>city document</small><b>$200,254,962</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>200,254,962.00</dd></div><div><dt>SQL Server 2025</dt><dd>200,254,962.00</dd></div><div><dt>Python, separately</dt><dd>200,254,962.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT Budget
+FROM dbo.CityDepartmentBudget
+WHERE FiscalYear = 2024 AND DeptCode = 'LIB'</pre><p class="s"><a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15">Signed ordinance No. 144-23, PDF page 15</a></p></div></div></details>
+<details class="fig" id="c-ot23"><summary><span>Police overtime, <span class=nw>2022-23</span></span><small>city document</small><b>$108,373,261</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>108,373,261.00</dd></div><div><dt>SQL Server 2025</dt><dd>108,373,260.90</dd></div><div><dt>Python, separately</dt><dd>108,373,260.90</dd></div><div><dt>Gap</dt><dd class="ok">less than $1</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CitySpending
+WHERE DeptCode = 'POL' AND Item = 'Overtime'
+  AND FiscalYear = 2023</pre><p class="s"><a href="https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17">City audit of police overtime, PDF page 17</a></p></div></div></details>
+<details class="fig" id="c-ot19"><summary><span>Police overtime, <span class=nw>2018-19</span></span><small>city document</small><b>$52,872,460</b></summary>
+<div><dl><div><dt>Published by the city</dt><dd>52,872,460.00</dd></div><div><dt>SQL Server 2025</dt><dd>52,872,459.72</dd></div><div><dt>Python, separately</dt><dd>52,872,459.72</dd></div><div><dt>Gap</dt><dd class="ok">less than $1</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CitySpending
+WHERE DeptCode = 'POL' AND Item = 'Overtime'
+  AND FiscalYear = 2019</pre><p class="s"><a href="https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17">City audit of police overtime, PDF page 17</a></p></div></div></details>
+<details class="fig" id="c-depts"><summary><span>Departments compared with the signed ordinance</span><b>53</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>53</dd></div><div><dt>Python, separately</dt><dd>53</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT DeptCode) FROM dbo.CityOrdinance</pre></div></div></details>
+<details class="fig" id="c-diffs"><summary><span>Departments that differ from the signed ordinance</span><b>0</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>0</dd></div><div><dt>Python, separately</dt><dd>0</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*)
+FROM (SELECT DeptCode, SUM(Published) AS Published
+      FROM dbo.CityOrdinance GROUP BY DeptCode) AS o
+LEFT JOIN dbo.CityDepartmentBudget AS b
+       ON b.DeptCode = o.DeptCode AND b.FiscalYear = 2024
+WHERE b.Budget IS NULL OR b.Budget &lt;&gt; o.Published</pre></div></div></details>
+<details class="fig" id="c-pubs"><summary><span>Published figures compared: department totals, the city total and police overtime</span><b>89</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>89</dd></div><div><dt>Python, separately</dt><dd>89</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT (SELECT COUNT(DISTINCT DeptCode) FROM dbo.CityOrdinance)
+     + 1
+     + (SELECT COUNT(*) FROM dbo.CityOvertimeAudit)</pre></div></div></details>
+<details class="fig" id="c-audits"><summary><span>Police overtime figures in the city audit</span><b>35</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>35</dd></div><div><dt>Python, separately</dt><dd>35</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.CityOvertimeAudit</pre></div></div></details>
+<details class="fig" id="c-rows"><summary><span>Rows in the two public tables, <span class=nw>2018-19</span> to <span class=nw>2025-26</span></span><b>445,088</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>445,088</dd></div><div><dt>Python, separately</dt><dd>445,088</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT (SELECT COUNT(*) FROM dbo.CityBudget)
+     + (SELECT COUNT(*) FROM dbo.CitySpending)</pre></div></div></details>
+<details class="fig" id="c-plain"><summary><span>Everything in the spending table, <span class=nw>2023-24</span></span><b>$21,161,657,066</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>21,161,657,066.09</dd></div><div><dt>Python, separately</dt><dd>21,161,657,066.09</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CitySpending
+WHERE Side = 'Spending' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-plaingap"><summary><span>Spending table minus the budget, <span class=nw>2023-24</span></span><b>$6,529,941,518</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>6,529,941,518.09</dd></div><div><dt>Python, separately</dt><dd>6,529,941,518.09</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Amount) FROM dbo.CitySpending
+        WHERE Side = 'Spending' AND FiscalYear = 2024)
+     - (SELECT SUM(Amount) FROM dbo.CityBudget
+        WHERE Side = 'Spending' AND FiscalYear = 2024)</pre></div></div></details>
+<details class="fig" id="c-plainpct"><summary><span>How far over budget the plain comparison looks, <span class=nw>2023-24</span></span><b>45%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>44.63%</dd></div><div><dt>Python, separately</dt><dd>44.63%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Amount) FROM dbo.CitySpending
+        WHERE Side = 'Spending' AND FiscalYear = 2024)
+     / (SELECT SUM(Amount) FROM dbo.CityBudget
+        WHERE Side = 'Spending' AND FiscalYear = 2024) - 1</pre></div></div></details>
+<details class="fig" id="c-held"><summary><span>Spending of money the city holds for others, <span class=nw>2023-24</span></span><b>$3,668,128,894</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>3,668,128,893.82</dd></div><div><dt>Python, separately</dt><dd>3,668,128,893.82</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CitySpending
+WHERE Side = 'Spending' AND FiscalYear = 2024
+  AND HeldForOthers = 'YES'</pre></div></div></details>
+<details class="fig" id="c-adj"><summary><span>Negative rows for money moved between departments, <span class=nw>2023-24</span></span><b>−$3,594,259,577</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-3,594,259,577.00</dd></div><div><dt>Python, separately</dt><dd>-3,594,259,577.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount)
+FROM dbo.CityBudget
+WHERE Side = 'Spending' AND FiscalYear = 2024
+  AND Kind = 'Transfer Adjustment - Uses'</pre></div></div></details>
+<details class="fig" id="c-paybud"><summary><span>Pay and benefits, budget <span class=nw>2023-24</span></span><b>$6,684,633,220</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>6,684,633,220.00</dd></div><div><dt>Python, separately</dt><dd>6,684,633,220.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Budget)
+FROM dbo.CityPay
+WHERE FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-payact"><summary><span>Pay and benefits, spent <span class=nw>2023-24</span></span><b>$6,730,119,401</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>6,730,119,400.68</dd></div><div><dt>Python, separately</dt><dd>6,730,119,400.68</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent)
+FROM dbo.CityPay
+WHERE FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-paypct"><summary><span>Pay and benefits over budget, <span class=nw>2023-24</span></span><b>0.7%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>0.68%</dd></div><div><dt>Python, separately</dt><dd>0.68%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent) / SUM(Budget) - 1
+FROM dbo.CityPay
+WHERE FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-otbud"><summary><span>Overtime, budget <span class=nw>2023-24</span></span><b>$252,586,812</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>252,586,812.00</dd></div><div><dt>Python, separately</dt><dd>252,586,812.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-otact"><summary><span>Overtime, spent <span class=nw>2023-24</span></span><b>$424,720,639</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>424,720,638.51</dd></div><div><dt>Python, separately</dt><dd>424,720,638.51</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-otgap"><summary><span>Overtime over budget, <span class=nw>2023-24</span>, in dollars</span><b>$172,133,827</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>172,133,826.51</dd></div><div><dt>Python, separately</dt><dd>172,133,826.51</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent) - SUM(Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-otpct"><summary><span>Overtime over budget, <span class=nw>2023-24</span>, as a share of the budget</span><b>68%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>68.15%</dd></div><div><dt>Python, separately</dt><dd>68.15%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent) / SUM(Budget) - 1
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-otherpay"><summary><span>Salaries and benefits under budget, <span class=nw>2023-24</span></span><b>$126,647,646</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>126,647,645.83</dd></div><div><dt>Python, separately</dt><dd>126,647,645.83</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Budget) - SUM(Spent)
+FROM dbo.CityPay
+WHERE PayType &lt;&gt; 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-top4"><summary><span>Share of the overtime gap from Police, Sheriff, Public Health and Transportation, <span class=nw>2023-24</span></span><b>81%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>81.49%</dd></div><div><dt>Python, separately</dt><dd>81.49%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN DeptCode IN ('POL','SHF','DPH','MTA')
+                THEN Spent - Budget ELSE 0 END)
+     / SUM(Spent - Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024</pre></div></div></details>
+<details class="fig" id="c-ot8"><summary><span>Overtime over budget, <span class=nw>2018-19</span> to <span class=nw>2025-26</span>, in dollars</span><b>$961,671,625</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>961,671,625.45</dd></div><div><dt>Python, separately</dt><dd>961,671,625.45</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent) - SUM(Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime'</pre></div></div></details>
+<details class="fig" id="c-ot26"><summary><span>Overtime over budget, <span class=nw>2025-26</span>, as a share of the budget</span><b>27%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>27.33%</dd></div><div><dt>Python, separately</dt><dd>27.33%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent) / SUM(Budget) - 1
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2026</pre></div></div></details>
+<details class="fig" id="c-polbud"><summary><span>Police overtime, budget <span class=nw>2023-24</span></span><b>$56,409,702</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>56,409,702.00</dd></div><div><dt>Python, separately</dt><dd>56,409,702.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024
+  AND DeptCode = 'POL'</pre></div></div></details>
+<details class="fig" id="c-polact"><summary><span>Police overtime, spent <span class=nw>2023-24</span></span><b>$132,102,799</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>132,102,799.33</dd></div><div><dt>Python, separately</dt><dd>132,102,799.33</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024
+  AND DeptCode = 'POL'</pre></div></div></details>
+<details class="fig" id="c-evbud"><summary><span>Budget for police overtime at private events, <span class=nw>2023-24</span></span><b>$2,678,030</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>2,678,030.00</dd></div><div><dt>Python, separately</dt><dd>2,678,030.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Budget)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024
+  AND DeptCode = 'POL'
+  AND Fund = 'SR Police Law Enforcement Svcs'</pre></div></div></details>
+<details class="fig" id="c-polevents"><summary><span>Police overtime for private events, <span class=nw>2023-24</span></span><b>$20,910,457</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>20,910,456.71</dd></div><div><dt>Python, separately</dt><dd>20,910,456.71</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Spent)
+FROM dbo.CityPay
+WHERE PayType = 'Overtime' AND FiscalYear = 2024
+  AND DeptCode = 'POL'
+  AND Fund = 'SR Police Law Enforcement Svcs'</pre></div></div></details>
+    </div>
+    <h3 class="figh">Hotel bookings <span class="s">21 numbers, <a href="/work/hotel-bookings/">used in this report</a></span></h3>
+    <div class="figs">
+<details class="fig" id="h-rows"><summary><span>Bookings in the file</span><b>119,390</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>119,390</dd></div><div><dt>Python, separately</dt><dd>119,390</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.HotelBooking</pre></div></div></details>
+<details class="fig" id="h-booked"><summary><span>Value of all bookings, both hotels</span><b>€42,723,498</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>42,723,497.53</dd></div><div><dt>Python, separately</dt><dd>42,723,497.53</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(BookedValue) FROM dbo.Booking</pre></div></div></details>
+<details class="fig" id="h-stayed"><summary><span>Value of the stays that happened</span><b>€25,996,260</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>25,996,260.41</dd></div><div><dt>Python, separately</dt><dd>25,996,260.41</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(StayedValue) FROM dbo.Booking</pre></div></div></details>
+<details class="fig" id="h-lost"><summary><span>Booked value that never arrived</span><b>€16,727,237</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>16,727,237.12</dd></div><div><dt>Python, separately</dt><dd>16,727,237.12</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(BookedValue) - SUM(StayedValue) FROM dbo.Booking</pre></div></div></details>
+<details class="fig" id="h-lostpct"><summary><span>Share of booked value that never arrived</span><b>39.2%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>39.15%</dd></div><div><dt>Python, separately</dt><dd>39.15%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT 1 - SUM(StayedValue) / SUM(BookedValue) FROM dbo.Booking</pre></div></div></details>
+<details class="fig" id="h-totgap"><summary><span>Resort hotel, whole period: arrival date minus night slept</span><b>€0</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>0.00</dd></div><div><dt>Python, separately</dt><dd>0.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(StayedValue) FROM dbo.Booking WHERE Hotel = 'Resort Hotel')
+     - (SELECT SUM(Revenue) FROM dbo.StayNight WHERE Hotel = 'Resort Hotel')</pre></div></div></details>
+<details class="fig" id="h-janarr"><summary><span>Resort hotel, January 2016, by arrival date</span><b>€89,289</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>89,289.31</dd></div><div><dt>Python, separately</dt><dd>89,289.31</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(StayedValue)
+FROM dbo.Booking
+WHERE Hotel = 'Resort Hotel'
+  AND ArrivalDate &gt;= '20160101' AND ArrivalDate &lt; '20160201'</pre></div></div></details>
+<details class="fig" id="h-jannight"><summary><span>Resort hotel, January 2016, by night slept</span><b>€120,315</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>120,315.21</dd></div><div><dt>Python, separately</dt><dd>120,315.21</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Revenue)
+FROM dbo.StayNight
+WHERE Hotel = 'Resort Hotel'
+  AND NightDate &gt;= '20160101' AND NightDate &lt; '20160201'</pre></div></div></details>
+<details class="fig" id="h-jangap"><summary><span>Resort hotel, January 2016: night slept minus arrival date</span><b>€31,026</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>31,025.90</dd></div><div><dt>Python, separately</dt><dd>31,025.90</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Revenue) FROM dbo.StayNight
+        WHERE Hotel = 'Resort Hotel'
+          AND NightDate &gt;= '20160101' AND NightDate &lt; '20160201')
+     - (SELECT SUM(StayedValue) FROM dbo.Booking
+        WHERE Hotel = 'Resort Hotel'
+          AND ArrivalDate &gt;= '20160101' AND ArrivalDate &lt; '20160201')</pre></div></div></details>
+<details class="fig" id="h-janpct"><summary><span>How far short the arrival report is, January 2016</span><b>26%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>25.79%</dd></div><div><dt>Python, separately</dt><dd>25.79%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT 1 - (SELECT SUM(StayedValue) FROM dbo.Booking
+            WHERE Hotel = 'Resort Hotel'
+              AND ArrivalDate &gt;= '20160101' AND ArrivalDate &lt; '20160201')
+         / (SELECT SUM(Revenue) FROM dbo.StayNight
+            WHERE Hotel = 'Resort Hotel'
+              AND NightDate &gt;= '20160101' AND NightDate &lt; '20160201')</pre></div></div></details>
+<details class="fig" id="h-decgap"><summary><span>Resort hotel, December 2015: arrival date minus night slept</span><b>€31,593</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>31,592.86</dd></div><div><dt>Python, separately</dt><dd>31,592.86</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(StayedValue) FROM dbo.Booking
+        WHERE Hotel = 'Resort Hotel'
+          AND ArrivalDate &gt;= '20151201' AND ArrivalDate &lt; '20160101')
+     - (SELECT SUM(Revenue) FROM dbo.StayNight
+        WHERE Hotel = 'Resort Hotel'
+          AND NightDate &gt;= '20151201' AND NightDate &lt; '20160101')</pre></div></div></details>
+<details class="fig" id="h-last7"><summary><span>Value cancelled with a week or less to go</span><b>€1,533,487</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>1,533,486.66</dd></div><div><dt>Python, separately</dt><dd>1,533,486.66</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(BookedValue) FROM dbo.Booking WHERE NoticeDays &lt;= 7</pre></div></div></details>
+<details class="fig" id="h-nonref"><summary><span>Bookings marked non-refundable</span><b>14,587</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>14,587</dd></div><div><dt>Python, separately</dt><dd>14,587</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.Booking WHERE DepositType = 'Non Refund'</pre></div></div></details>
+<details class="fig" id="h-nonrefpct"><summary><span>Share of non-refundable bookings that were cancelled</span><b>99.4%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>99.36%</dd></div><div><dt>Python, separately</dt><dd>99.36%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT AVG(CASE WHEN Status = 'Canceled' OR Status = 'No-Show'
+                THEN 1.0 ELSE 0 END)
+FROM dbo.Booking
+WHERE DepositType = 'Non Refund'</pre></div></div></details>
+<details class="fig" id="h-groupkeep"><summary><span>City hotel, groups: share of booked value that stayed</span><b>31%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>31.42%</dd></div><div><dt>Python, separately</dt><dd>31.42%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(StayedValue) / SUM(BookedValue)
+FROM dbo.Booking
+WHERE Hotel = 'City Hotel' AND Channel = 'Groups'</pre></div></div></details>
+<details class="fig" id="h-directkeep"><summary><span>City hotel, direct bookings: share of booked value that stayed</span><b>78%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>78.10%</dd></div><div><dt>Python, separately</dt><dd>78.10%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(StayedValue) / SUM(BookedValue)
+FROM dbo.Booking
+WHERE Hotel = 'City Hotel' AND Channel = 'Direct'</pre></div></div></details>
+<details class="fig" id="h-augnaive"><summary><span>Resort hotel, August: plain average of the rate column</span><b>€186.79</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>186.79</dd></div><div><dt>Python, separately</dt><dd>186.79</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT AVG(DailyRate)
+FROM dbo.Booking
+WHERE Hotel = 'Resort Hotel' AND MONTH(ArrivalDate) = 8</pre></div></div></details>
+<details class="fig" id="h-augrate"><summary><span>Resort hotel, August: revenue divided by nights slept</span><b>€174.47</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>174.47</dd></div><div><dt>Python, separately</dt><dd>174.47</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(StayedValue) / SUM(Nights)
+FROM dbo.Booking
+WHERE Hotel = 'Resort Hotel' AND MONTH(ArrivalDate) = 8
+  AND Status = 'Check-Out'</pre></div></div></details>
+<details class="fig" id="h-nights"><summary><span>Nights slept, both hotels</span><b>255,040</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>255,040</dd></div><div><dt>Python, separately</dt><dd>255,040</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.StayNight</pre></div></div></details>
+<details class="fig" id="h-copies"><summary><span>Rows that are an exact copy of an earlier row</span><b>31,994</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>31,994</dd></div><div><dt>Python, separately</dt><dd>31,994</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) - (SELECT COUNT(*) FROM (
+    SELECT DISTINCT * FROM dbo.HotelBooking_raw) AS d)
+FROM dbo.HotelBooking_raw</pre></div></div></details>
+<details class="fig" id="h-maxrate"><summary><span>Highest daily rate in the file, on a cancelled booking</span><b>€5,400</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>5,400.00</dd></div><div><dt>Python, separately</dt><dd>5,400.00</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT MAX(DailyRate) FROM dbo.Booking WHERE Status = 'Canceled'</pre></div></div></details>
+    </div>
+    <h3 class="figh">The online shop <span class="s">20 numbers, <a href="/work/retail-sales/">used in this report</a></span></h3>
+    <div class="figs">
+<details class="fig" id="r-rows"><summary><span>Rows in the file</span><b>541,909</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>541,909</dd></div><div><dt>Python, separately</dt><dd>541,909</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM dbo.OnlineRetail</pre></div></div></details>
+<details class="fig" id="r-raw"><summary><span>Plain sum of the table</span><b>£9,747,748</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>9,747,747.93</dd></div><div><dt>Python, separately</dt><dd>9,747,747.93</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail</pre></div></div></details>
+<details class="fig" id="r-net"><summary><span>Product sales after cancelled orders</span><b>£9,772,004</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>9,772,003.97</dd></div><div><dt>Python, separately</dt><dd>9,772,003.97</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales</pre></div></div></details>
+<details class="fig" id="r-gappct"><summary><span>Gap between the plain sum and the checked figure</span><b>0.2%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>0.25%</dd></div><div><dt>Python, separately</dt><dd>0.25%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT ABS((SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail)
+         / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1)</pre></div></div></details>
+<details class="fig" id="r-june"><summary><span>June 2011: how far the plain sum is too low</span><b>£32,847</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>32,847.03</dd></div><div><dt>Python, separately</dt><dd>32,847.03</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Amount) FROM dbo.ProductSales
+        WHERE SaleDate &gt;= '20110601' AND SaleDate &lt; '20110701')
+     - (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail
+        WHERE InvoiceDate &gt;= '20110601' AND InvoiceDate &lt; '20110701')</pre></div></div></details>
+<details class="fig" id="r-nov"><summary><span>November 2011: how far the plain sum is too high</span><b>£34,632</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>34,631.71</dd></div><div><dt>Python, separately</dt><dd>34,631.71</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail
+        WHERE InvoiceDate &gt;= '20111101' AND InvoiceDate &lt; '20111201')
+     - (SELECT SUM(Amount) FROM dbo.ProductSales
+        WHERE SaleDate &gt;= '20111101' AND SaleDate &lt; '20111201')</pre></div></div></details>
+<details class="fig" id="r-birds"><summary><span>The largest order, cancelled 12 minutes later</span><b>£168,470</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>168,469.60</dd></div><div><dt>Python, separately</dt><dd>168,469.60</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'</pre></div></div></details>
+<details class="fig" id="r-minutes"><summary><span>Minutes between that order and its cancellation</span><b>12</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>12</dd></div><div><dt>Python, separately</dt><dd>12</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT DATEDIFF(minute,
+         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = '581483'),
+         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = 'C581484'))</pre></div></div></details>
+<details class="fig" id="r-orders"><summary><span>Orders with at least one sale</span><b>19,773</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>19,773</dd></div><div><dt>Python, separately</dt><dd>19,773</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT InvoiceNo) FROM dbo.ProductSales WHERE Amount &gt; 0</pre></div></div></details>
+<details class="fig" id="r-cancel"><summary><span>Cancelled share of everything sold</span><b>4.6%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>4.64%</dd></div><div><dt>Python, separately</dt><dd>4.64%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT -SUM(CASE WHEN Amount &lt; 0 THEN Amount END)
+      / SUM(CASE WHEN Amount &gt; 0 THEN Amount END)
+FROM dbo.ProductSales</pre></div></div></details>
+<details class="fig" id="r-top10"><summary><span>Share of sales from the top 10% of customers</span><b>60%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>60.32%</dd></div><div><dt>Python, separately</dt><dd>60.32%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH c AS (
+    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales
+    WHERE CustomerID IS NOT NULL GROUP BY CustomerID
+), r AS (
+    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,
+           COUNT(*) OVER () AS k FROM c
+)
+SELECT SUM(CASE WHEN n &lt;= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r</pre></div></div></details>
+<details class="fig" id="r-buyers"><summary><span>Customers with a customer number who bought</span><b>4,334</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>4,334</dd></div><div><dt>Python, separately</dt><dd>4,334</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(DISTINCT CustomerID) FROM dbo.ProductSales WHERE Amount &gt; 0</pre></div></div></details>
+<details class="fig" id="r-repeat"><summary><span>Customers who ordered more than once</span><b>2,829</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>2,829</dd></div><div><dt>Python, separately</dt><dd>2,829</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) FROM (
+    SELECT CustomerID FROM dbo.ProductSales
+    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL
+    GROUP BY CustomerID
+    HAVING COUNT(DISTINCT InvoiceNo) &gt; 1) AS x</pre></div></div></details>
+<details class="fig" id="r-repeatpct"><summary><span>Share of customers who ordered more than once</span><b>65%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>65.27%</dd></div><div><dt>Python, separately</dt><dd>65.27%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">WITH c AS (
+    SELECT COUNT(DISTINCT InvoiceNo) AS n FROM dbo.ProductSales
+    WHERE Amount &gt; 0 AND CustomerID IS NOT NULL
+    GROUP BY CustomerID
+)
+SELECT AVG(CASE WHEN n &gt; 1 THEN 1.0 ELSE 0 END) FROM c</pre></div></div></details>
+<details class="fig" id="r-nocust"><summary><span>Share of net sales with no customer number</span><b>15%</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>15.42%</dd></div><div><dt>Python, separately</dt><dd>15.42%</dd></div><div><dt>Gap</dt><dd class="ok">0.00%</dd></div></dl><div><pre tabindex="0">SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)
+     / SUM(Amount)
+FROM dbo.ProductSales</pre></div></div></details>
+<details class="fig" id="r-dupval"><summary><span>Value of the repeated rows</span><b>£21,741</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>21,740.98</dd></div><div><dt>Python, separately</dt><dd>21,740.98</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Repeated row'</pre></div></div></details>
+<details class="fig" id="r-post"><summary><span>Postage charged to customers</span><b>£279,462</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>279,462.12</dd></div><div><dt>Python, separately</dt><dd>279,462.12</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Postage'</pre></div></div></details>
+<details class="fig" id="r-amazon"><summary><span>Amazon fees stored as sales</span><b>−£221,520</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-221,520.50</dd></div><div><dt>Python, separately</dt><dd>-221,520.50</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Amazon fee'</pre></div></div></details>
+<details class="fig" id="r-other"><summary><span>Bad debt, manual entries, bank charges and other rows</span><b>−£103,939</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>-103,938.64</dd></div><div><dt>Python, separately</dt><dd>-103,938.64</dd></div><div><dt>Gap</dt><dd class="ok">0.00</dd></div></dl><div><pre tabindex="0">SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Other'</pre></div></div></details>
+<details class="fig" id="r-duprows"><summary><span>Repeated rows removed</span><b>5,268</b></summary>
+<div><dl><div><dt>SQL Server 2025</dt><dd>5,268</dd></div><div><dt>Python, separately</dt><dd>5,268</dd></div><div><dt>Gap</dt><dd class="ok">0</dd></div></dl><div><pre tabindex="0">SELECT COUNT(*) - (SELECT COUNT(*) FROM (
+    SELECT DISTINCT * FROM dbo.OnlineRetail) AS d)
+FROM dbo.OnlineRetail</pre></div></div></details>
+    </div>
+  </div>
+</section>
+<section class="paper" id="files">
+  <div class="wrap">
+    <h2>The original files</h2>
+    <p style="margin-top: 18px">Download the same file and you should get the same fingerprint. San Francisco updates its tables, so a later download can differ. I took both on 27 December 2026.</p>
+    <div class="scroll" style="margin-top: 22px"><table class="stack">
+      <thead><tr><th scope="col">Data</th><th scope="col">Published by</th><th scope="col" class="r">Rows</th><th scope="col">Licence</th><th scope="col">SHA-256 fingerprint</th></tr></thead>
+      <tbody>
+<tr><td data-l="Data"><a href="https://data.sf.gov/City-Management-and-Ethics/Budget/xdgd-c79v">Budget</a></td><td data-l="By"><div>City and County of San Francisco</div></td><td class="r" data-l="Rows">229,961</td><td data-l="Licence"><a href="https://opendatacommons.org/licenses/pddl/1-0/">Public domain (PDDL)</a></td><td data-l="SHA-256"><code class="hash">da6d2f04a10d76189eabc0d22a18eb9004f6e93c64a7032723c4411011a1ae78</code></td></tr>
+<tr><td data-l="Data"><a href="https://data.sf.gov/City-Management-and-Ethics/Spending-and-Revenue/bpnb-jwfb">Spending and Revenue</a></td><td data-l="By"><div>City and County of San Francisco</div></td><td class="r" data-l="Rows">215,127</td><td data-l="Licence"><a href="https://opendatacommons.org/licenses/pddl/1-0/">Public domain (PDDL)</a></td><td data-l="SHA-256"><code class="hash">aa9a192014cf7269495892b50eb3f37135c22b6e09172dddcf5548e878a62696</code></td></tr>
+<tr><td data-l="Data"><a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand</a></td><td data-l="By"><div>Antonio, de Almeida and Nunes, Data in Brief 22, 2019. <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11">Public copy</a></div></td><td class="r" data-l="Rows">119,390</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td data-l="SHA-256"><code class="hash">7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06</code></td></tr>
+<tr><td data-l="Data"><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a></td><td data-l="By"><div>Daqing Chen, UCI Machine Learning Repository, 2015. <a href="https://github.com/databricks/Spark-The-Definitive-Guide/tree/master/data/retail-data/all">Public copy</a></div></td><td class="r" data-l="Rows">541,909</td><td data-l="Licence"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td data-l="SHA-256"><code class="hash">a2f79bbdd4463df6db8a3f5a50b9c980ae8f645a370bf5e2c0d6097f9e817b05</code></td></tr>
+</tbody></table></div>
+  </div>
+</section>
+<section>
+  <div class="wrap two">
+    <div id="certificates">
+      <h2>Certificates you can open</h2>
+      <ul class="filelist certs">
+        <li><a href="https://learn.microsoft.com/en-gb/users/07371517/credentials/cbedc39900d7587c">Fabric Analytics Engineer Associate</a><span>Microsoft, DP-600. Issued 8 November 2026, valid to 8 November 2027</span></li>
+        <li><a href="https://www.datacamp.com/statement-of-accomplishment/track/86b8751d25529b137fec68df1faca6491e0706c1?raw=1">Associate Data Analyst in SQL</a><span>DataCamp, 2025</span></li>
+        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/5XBHN76GQQFR">Google Data Analytics</a><span>Coursera, 2024</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What this page does not prove</h2>
+      <ul style="margin-top: 20px">
+        <li>These are three public datasets, not client projects. Client work stays private.</li>
+        <li>The city, the hotels and the shop did not order these reports or review them.</li>
+        <li>Two results that agree can still share a wrong definition. That is why each definition is written down, and why I agree it with you before I build.</li>
+        <li>Only San Francisco publishes totals to compare with. The hotel and shop files have none.</li>
+      </ul>
+      <p style="margin-top: 28px"><a class="btn" href="mailto:khaled.habdo@gmail.com?subject=A%20number%20on%20your%20site">Tell me about a wrong number</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Khaled Hasan, Cairo</span>
+  <a href="/work/city-budget/">City budget</a>
+  <a href="/work/hotel-bookings/">Hotel bookings</a>
+  <a href="/work/retail-sales/">Online shop</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
+  <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
+</footer>
+</body>
+</html>

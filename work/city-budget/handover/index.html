@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample handover document for a Power BI report | Khaled Hasan</title>
+  <meta name="description" content="What a client keeps at the end of a project: definitions, refresh steps, decisions, checks with their results, and what to do when a check fails. Written for the San Francisco budget report.">
+  <link rel="canonical" href="https://smartdatavisions.online/work/city-budget/handover/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartdatavisions.online/work/city-budget/handover/">
+  <meta property="og:site_name" content="Khaled Hasan">
+  <meta property="og:title" content="Sample handover document for a Power BI report | Khaled Hasan">
+  <meta property="og:description" content="What a client keeps at the end of a project: definitions, refresh steps, decisions, checks with their results, and what to do when a check fails. Written for the San Francisco budget report.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og-budget.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Khaled Hasan</a>
+  <a href="/#work">Work</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="/#services">Services</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/#about">About</a>
+  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="talk" href="/#contact">Contact</a>
+</nav>
+<main id="main">
+<section style="padding-bottom: 32px">
+  <div class="wrap">
+    <h1>A sample handover</h1>
+    <p class="lead" style="margin-top: 26px">At the end of a project you get a document like this, so your team can refresh the report, change it and check it without me. This one covers my San Francisco budget report.</p>
+    <div class="row noprint" style="margin-top: 26px"><a class="btn alt" href="/work/city-budget/handover/san-francisco-budget-handover.pdf">Download as PDF</a><a href="/work/city-budget/">Open the report</a></div>
+  </div>
+</section>
+<section style="padding-top: 0">
+  <div class="wrap doc">
+    <nav class="toc" aria-label="In this document"><ol><li><a href="#answers">What the report answers</a></li><li><a href="#words">What the words mean</a></li><li><a href="#refresh">How to refresh it</a></li><li><a href="#decisions">Decisions I made</a></li><li><a href="#results">Checks at handover</a></li><li><a href="#fails">If a check fails</a></li><li><a href="#limits">What it cannot tell you</a></li><li><a href="#files">Files</a></li></ol></nav>
+    <div>
+      <h2 id="answers">1. What the report answers</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">Answer for 2023-24</th><th scope="col">Where to look</th></tr></thead><tbody>
+<tr><td data-l="Question">How far did pay end from its budget?</td><td data-l="Answer for 2023-24"><div><a class="n" href="/evidence/#c-paypct" data-r="c-paypct">0.7%</a> over</div></td><td data-l="Where to look">All pay and benefits, all departments</td></tr>
+<tr><td data-l="Question">How far did overtime end from its budget?</td><td data-l="Answer for 2023-24"><div><a class="n" href="/evidence/#c-otpct" data-r="c-otpct">68%</a> over, or <a class="n" href="/evidence/#c-otgap" data-r="c-otgap">$172M</a></div></td><td data-l="Where to look">Overtime, all departments</td></tr>
+<tr><td data-l="Question">Which departments caused it?</td><td data-l="Answer for 2023-24"><div>Police, Sheriff, Public Health and Transportation, with <a class="n" href="/evidence/#c-top4" data-r="c-top4">81%</a> of the gap</div></td><td data-l="Where to look">The department bars</td></tr>
+<tr><td data-l="Question">Does the budget match the signed one?</td><td data-l="Answer for 2023-24"><div>Yes, for all <a class="n" href="/evidence/#c-depts" data-r="c-depts">53</a> departments</div></td><td data-l="Where to look">The ordinance table</td></tr>
+</tbody></table></div>
+
+      <h2 id="words">2. What the words mean</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">Meaning in this report</th><th scope="col">Defined in</th></tr></thead><tbody>
+<tr><td data-l="Word">Budget</td><td data-l="Meaning in this report">The adopted budget. Money added during the year is not in it.</td><td data-l="Defined in">01_load.sql</td></tr>
+<tr><td data-l="Word">Spent</td><td data-l="Meaning in this report">What the city recorded as spending by 27 December 2026.</td><td data-l="Defined in">01_load.sql</td></tr>
+<tr><td data-l="Word">Pay and benefits</td><td data-l="Meaning in this report">Salaries and mandatory benefits. Money the city only holds for others is left out of budget and spending.</td><td data-l="Defined in">CityPay in 02_views.sql</td></tr>
+<tr><td data-l="Word">Overtime</td><td data-l="Meaning in this report">The salary lines the city names “Overtime”.</td><td data-l="Defined in">CityPay in 02_views.sql</td></tr>
+<tr><td data-l="Word">Department budget</td><td data-l="Meaning in this report">All spending lines of a department, before transfers between departments are taken off. The ordinance prints it the same way.</td><td data-l="Defined in">CityDepartmentBudget in 02_views.sql</td></tr>
+<tr><td data-l="Word">Year</td><td data-l="Meaning in this report">July to June. 2023-24 is stored as 2024.</td><td data-l="Defined in">01_load.sql</td></tr>
+</tbody></table></div>
+
+      <h2 id="refresh">3. How to refresh it</h2>
+      <ol class="todo">
+        <li>Run <a href="/evidence/city-budget/download.sh">download.sh</a>. It gets both tables from the city’s site.</li>
+        <li>Run <a href="/evidence/city-budget/01_load.sql">01_load.sql</a>, then <a href="/evidence/city-budget/02_views.sql">02_views.sql</a>. Change the file paths in the first one to your own folder.</li>
+        <li>Run <a href="/evidence/city-budget/03_checks.sql">03_checks.sql</a>. If any line says FAIL, stop and go to section 6.</li>
+        <li>Run <a href="/evidence/city-budget/04_dashboard.sql">04_dashboard.sql</a>. It returns the rows the dashboard reads.</li>
+      </ol>
+      <p>Checks 1 and 2 hold the row counts of my download. After a new download, count the rows in the new files and update both numbers.</p>
+      <p>To check another year, type the department totals from its signed ordinance into a copy of <a href="/evidence/city-budget/ordinance_2023-24.csv">ordinance_2023-24.csv</a>. Then change the year and the totals in checks 3 to 6.</p>
+
+      <h2 id="decisions">4. Decisions I made</h2>
+      <p>Sizes are for 2023-24.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col" class=r>Size</th></tr></thead><tbody>
+<tr><td data-l="Decision">Keep the negative “Citywide” rows</td><td data-l="Why">They cancel money that moves between departments. Without them the budget is counted twice.</td><td data-l="Size" class=r><div><a class="n" href="/evidence/#c-adj" data-r="c-adj">−$3.59B</a></div></td></tr>
+<tr><td data-l="Decision">Leave out money held for others</td><td data-l="Why">The spending table includes pension payments and similar funds. The budget covers almost none of it.</td><td data-l="Size" class=r><div><a class="n" href="/evidence/#c-held" data-r="c-held">$3.67B</a></div></td></tr>
+<tr><td data-l="Decision">Compare pay only</td><td data-l="Why">Both tables mean the same thing by pay. Large projects spend money approved in earlier years, so their gaps mislead.</td><td data-l="Size" class=r>None</td></tr>
+<tr><td data-l="Decision">Keep overtime at private events</td><td data-l="Why"><div>The police worked those hours, and the organisers pay for them. The budget held only <a class="n" href="/evidence/#c-evbud" data-r="c-evbud">$2.7M</a>.</div></td><td data-l="Size" class=r><div><a class="n" href="/evidence/#c-polevents" data-r="c-polevents">$20.9M</a></div></td></tr>
+</tbody></table></div>
+
+      <h2 id="results">5. Checks at handover</h2>
+      <p>Run on SQL Server 2025 on 27 December 2026, on 445,088 rows.</p>
+      <div class="scroll"><table class="stack">
+<thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col" class="r">Expected</th><th scope="col" class="r">Found</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td data-l="No." class="num">1</td><td data-l="Check">Budget rows loaded, against rows in the file</td><td class="r" data-l="Expected">229,961</td><td class="r" data-l="Found">229,961</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">2</td><td data-l="Check">Spending rows loaded, against rows in the file</td><td class="r" data-l="Expected">215,127</td><td class="r" data-l="Found">215,127</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">3</td><td data-l="Check">Budget 2023-24, against the signed ordinance</td><td class="r" data-l="Expected">14,631,715,548</td><td class="r" data-l="Found">14,631,715,548</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">4</td><td data-l="Check">Departments with a total that differs from the ordinance</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">5</td><td data-l="Check">Pay in the 2023-24 budget, against the ordinance</td><td class="r" data-l="Expected">6,723,929,669</td><td class="r" data-l="Found">6,723,929,669</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">6</td><td data-l="Check">Revenue in the 2023-24 budget, against its spending</td><td class="r" data-l="Expected">14,631,715,548</td><td class="r" data-l="Found">14,631,715,548</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">7</td><td data-l="Check">Police overtime figures more than $1 from the city's audit</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">8</td><td data-l="Check">Department codes in spending that the budget does not have</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+</tbody></table></div>
+      <p style="margin-top: 16px">The <a href="/work/city-budget/">report page</a> lists all 53 departments next to the <a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">signed ordinance</a>.</p>
+
+      <h2 id="fails">6. If a check fails</h2>
+      <p>I damaged the data on purpose and noted which checks failed each time. Find your combination here.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th scope="col">Checks that fail</th><th scope="col">What it was in my tests</th><th scope="col">What to do first</th></tr></thead><tbody>
+<tr><td data-l="Checks that fail">1, 3, 4, 6</td><td data-l="What it was in my tests">A budget row is missing</td><td data-l="What to do first">Load the budget file again and compare the row count in check 1.</td></tr>
+<tr><td data-l="Checks that fail">3, 4, 5, 6</td><td data-l="What it was in my tests">A salary amount changed in the budget</td><td data-l="What to do first">Compare the file with the last download. The city may have corrected it.</td></tr>
+<tr><td data-l="Checks that fail">2, 7</td><td data-l="What it was in my tests">Spending rows were loaded twice</td><td data-l="What to do first">Empty the two raw tables and run 01_load.sql once.</td></tr>
+<tr><td data-l="Checks that fail">7</td><td data-l="What it was in my tests">A past year of police overtime changed</td><td data-l="What to do first">Compare it with the audit, year by year. If the city corrected the year, note the date and the new total.</td></tr>
+<tr><td data-l="Checks that fail">8</td><td data-l="What it was in my tests">A department code the budget does not have</td><td data-l="What to do first">Find the code in the spending table. A new department needs a name in the budget table first.</td></tr>
+<tr><td data-l="Checks that fail">4</td><td data-l="What it was in my tests">Transfers are inside a department total</td><td data-l="What to do first">Open 02_views.sql and check the line with ELIMUC TRANSFER.</td></tr>
+</tbody></table></div>
+
+      <h2 id="limits">7. What it cannot tell you</h2>
+      <ul style="margin-top: 16px">
+        <li>Only 2023-24 was compared with a signed ordinance.</li>
+        <li>The city can still correct recent years.</li>
+        <li>Pay rises agreed after the budget was signed show here as overspending.</li>
+        <li>There are no hours or headcount, so the report cannot say why overtime was needed.</li>
+        <li>I tested the SQL on SQL Server 2025 only.</li>
+      </ul>
+
+      <h2 id="files">8. Files</h2>
+      <ul class="filelist">
+        <li><a href="/evidence/city-budget/02_views.sql">02_views.sql</a><span>The definitions, in SQL</span></li>
+        <li><a href="/evidence/city-budget/03_checks.sql">03_checks.sql</a><span>The eight checks</span></li>
+        <li><a href="/evidence/city-budget/05_figures.sql">05_figures.sql</a><span>One query for each number quoted in the text</span></li>
+        <li><a href="/evidence/city-budget/06_break.sql">06_break.sql</a><span>The deliberate damage behind section 6</span></li>
+        <li><a href="/evidence/city-budget/check.py">check.py</a><span>The same numbers in Python, from the original files</span></li>
+      </ul>
+      <h3 style="margin-top: 48px">What a client project adds</h3>
+      <ul style="margin-top: 14px">
+        <li>The Power BI file, with a description on each measure</li>
+        <li>The old figures next to the new ones, for each page that moved</li>
+        <li>The refresh schedule, and who has access to what</li>
+        <li>A call with the person who takes over</li>
+      </ul>
+      <p class="noprint" style="margin-top: 28px"><a class="btn" href="/?need=move#contact">Ask for a report you can keep</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Khaled Hasan, Cairo</span>
+  <a href="/work/city-budget/">City budget</a>
+  <a href="/work/hotel-bookings/">Hotel bookings</a>
+  <a href="/work/retail-sales/">Online shop</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
+  <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
+</footer>
+</body>
+</html>

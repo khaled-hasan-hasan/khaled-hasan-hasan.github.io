@@ -1,35 +1,132 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retail sales dashboard, checked row by row | Khaled Hasan</title>
-<meta name="description" content="A live sales dashboard on 541,909 rows from a UK online shop. The raw total was 0.2% from the checked figure, but June was £32,847 too low.">
-<link rel="canonical" href="https://smartdatavisions.online/work/retail-sales/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:url" content="https://smartdatavisions.online/work/retail-sales/"><meta property="og:site_name" content="Khaled Hasan"><meta property="og:title" content="Retail sales dashboard, checked row by row | Khaled Hasan"><meta property="og:description" content="A live sales dashboard on 541,909 rows from a UK online shop. The raw total was 0.2% from the checked figure, but June was £32,847 too low."><meta property="og:image" content="https://smartdatavisions.online/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-</head><body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The sales total was right by accident | Khaled Hasan</title>
+  <meta name="description" content="A live sales dashboard on 541,909 real rows from a UK online shop. The yearly total was 0.2% off and single months were wrong by over £30,000. SQL and checks included.">
+  <link rel="canonical" href="https://smartdatavisions.online/work/retail-sales/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartdatavisions.online/work/retail-sales/">
+  <meta property="og:site_name" content="Khaled Hasan">
+  <meta property="og:title" content="The sales total was right by accident | Khaled Hasan">
+  <meta property="og:description" content="A live sales dashboard on 541,909 real rows from a UK online shop. The yearly total was 0.2% off and single months were wrong by over £30,000. SQL and checks included.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og-shop.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/retail.js" type="module"></script>
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="sub" aria-label="Main"><a class="me" href="/">Khaled Hasan</a><a href="/#work">Work</a><a href="/#services">Services</a><a href="/tools/compare/">Free checker</a><a href="/#experience">Experience</a><a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="talk" href="/#contact">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Khaled Hasan</a>
+  <a href="/#work">Work</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="/#services">Services</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/#about">About</a>
+  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="talk" href="/#contact">Contact</a>
+</nav>
 <main id="main">
-<section class="band crumb" style="padding-bottom:36px"><h1>The sales total was right by accident</h1>
-<p class="lead">A UK gift shop’s sales table adds up to £9,747,748 for the year. The checked figure for products sold is £9,772,004. That is 0.2% apart, so the raw number looks safe. Look at single months and it is not: June is £32,847 too low and November is £34,632 too high.</p>
-<p>The table mixes sales with Amazon fees, bad debt, postage and repeated rows. Some push the total up, others pull it down, and over a year they nearly cancel out. This dashboard shows product sales only, after cancelled orders.</p></section>
-<section class="band tint" id="dash" style="padding-block:32px 48px"><div>
-<div class="filters"><label>From<select id="f-from"></select></label><label>To<select id="f-to"></select></label><label>Country<select id="f-country"></select></label><button class="btn alt" id="f-reset" type="button">Reset</button></div>
-<p id="load" role="status">Loading the sales data…</p>
-<div id="board" hidden><div class="kpis" id="kpis"></div>
-<div class="grid"><figure class="card wide"><figcaption><h2>Net sales by month</h2><p class="s" id="m-note"></p></figcaption><svg id="c-month" role="img" aria-label="Net sales by month"></svg></figure>
-<figure class="card"><figcaption><h2>Net sales by country</h2><p class="s">Select a country to filter the page.</p></figcaption><div id="c-country" class="rank"></div></figure>
-<figure class="card"><figcaption><h2 id="p-title">Best sellers</h2><div class="seg" role="group" aria-label="Rank products by"><button type="button" id="p-net" aria-pressed="true">Net sales</button><button type="button" id="p-can" aria-pressed="false">Cancelled value</button></div></figcaption><div id="c-product" class="rank"></div></figure>
-<figure class="card wide"><figcaption><h2>How many customers come back</h2><p class="s">Each row is a group of customers by the month they first bought. Each cell is the share who bought again that many months later. This table follows the country filter and always covers the whole period.</p></figcaption><div class="scroll"><table id="c-cohort"></table></div></figure></div>
-<details><summary>See the monthly numbers as a table</summary><div class="scroll"><table id="t-month"></table></div></details></div>
-<noscript><p>The dashboard needs JavaScript. The findings below do not.</p></noscript></div></section>
-<section class="band"><h2>What the owner should know</h2><div class="finds">
-<div><b>£168,470</b><p>One order for 80,995 paper craft birds was cancelled 12 minutes after it was placed. Leave out cancellations and it becomes the shop’s second best seller.</p></div>
-<div><b>60%</b><p>Share of sales from the top 10% of customers, counting only orders with a customer number. Losing a few of them would show in the total.</p></div>
-<div><b>65%</b><p>Share of customers who placed more than one order in the period: 2,829 of 4,334.</p></div>
-<div><b>15%</b><p>Share of net sales with no customer number. Any customer report from this system leaves that part out.</p></div></div></section>
-<section class="band tint"><div class="two"><div><h2>The SQL behind it</h2><p style="margin-top:14px">One view decides what counts as a sale. Every chart reads from it, so no page can use its own definition.</p><pre tabindex="0">CREATE VIEW dbo.ProductSales AS
+<section style="padding-bottom: 40px">
+  <div class="wrap">
+    <h1>The sales total was right by accident</h1>
+    <div class="two" style="margin-top: 32px">
+      <p class="lead">A UK gift shop’s sales table adds up to <a class="n" href="/evidence/#r-raw" data-r="r-raw">£9,747,748</a>. The checked figure for products sold is <a class="n" href="/evidence/#r-net" data-r="r-net">£9,772,004</a>, only <a class="n" href="/evidence/#r-gappct" data-r="r-gappct">0.2%</a> away. Month by month it falls apart: June is <a class="n" href="/evidence/#r-june" data-r="r-june">£32,847</a> too low and November is <a class="n" href="/evidence/#r-nov" data-r="r-nov">£34,632</a> too high.</p>
+      <p>The table mixes sales with Amazon fees, bad debt, postage and repeated rows. Some push the total up, others pull it down, and over a year they nearly cancel out. The dashboard shows both, month by month.</p>
+    </div>
+  </div>
+</section>
+<section class="dash">
+  <div class="wrap">
+    <p id="load" role="status">Loading the sales data…</p>
+    <div id="board" hidden>
+      <div class="filters">
+        <label>From<select id="f-from"></select></label>
+        <label>To<select id="f-to"></select></label>
+        <label>Country<select id="f-country"></select></label>
+        <button class="btn alt" id="f-reset" type="button" style="min-height: 48px; padding: 10px 20px">Reset</button>
+      </div>
+      <div class="kpis" id="kpis" style="--k: 5"></div>
+      <div class="cards">
+        <figure class="card wide">
+          <figcaption><h2>Net sales by month</h2><div class="key"><span><i style="--c: var(--blue)"></i>Product sales after cancelled orders</span><span><i class="ln" style="--c: var(--ink)"></i>Plain sum of the table</span></div></figcaption>
+          <svg class="plot" id="c-month" role="group" aria-label="Net sales by month, against a plain sum"></svg>
+        </figure>
+        <figure class="card wide">
+          <figcaption><h2>How far off the plain sum is, month by month</h2><div class="key"><span><i style="--c: var(--red)"></i>Too high</span><span><i style="--c: var(--blue)"></i>Too low</span></div></figcaption>
+          <svg class="plot" id="c-gap" style="height: 230px" role="group" aria-label="Gap between the plain sum and net sales, by month"></svg>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>Net sales by country</h2><p class="s">Select a country to filter the page.</p></figcaption>
+          <div class="rows" id="c-country"></div>
+        </figure>
+        <figure class="card">
+          <figcaption><h2 id="p-title">Best sellers</h2><div class="seg" id="f-by" role="group" aria-label="Rank products by"><button type="button" data-v="net" aria-pressed="true">Net sales</button><button type="button" data-v="back" aria-pressed="false">Cancelled value</button></div></figcaption>
+          <div class="rows" id="c-product"></div>
+        </figure>
+        <figure class="card wide">
+          <figcaption><h2>How many customers come back</h2><p class="s">Each row is a group of customers by the month of their first order. Each cell is the share who ordered again that many months later. It follows the country filter and always covers the whole period.</p></figcaption>
+          <div class="scroll" tabindex="0"><table class="heat" id="c-cohort"></table></div>
+        </figure>
+      </div>
+      <details><summary>See the monthly numbers as a table</summary><div class="scroll"><table id="t-month"></table></div></details>
+    </div>
+    <p class="s" style="margin-top: 16px">This dashboard is a web page, so it opens without a Power BI account. For clients I build in Power BI.</p>
+    <noscript><p>The dashboard needs JavaScript. Everything below works without it.</p></noscript>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What I would tell the owner</h2>
+    <div class="finds">
+      <div><a class="n" href="/evidence/#r-birds" data-r="r-birds">£168,470</a><p>One order for 80,995 paper birds was cancelled <a class="n" href="/evidence/#r-minutes" data-r="r-minutes">12</a> minutes after it was placed. Ignore cancellations and it becomes the second best seller.</p></div>
+      <div><a class="n" href="/evidence/#r-top10" data-r="r-top10">60%</a><p>of sales come from the top 10% of customers, counting orders that carry a customer number.</p></div>
+      <div><a class="n" href="/evidence/#r-repeatpct" data-r="r-repeatpct">65%</a><p>of customers ordered more than once: <a class="n" href="/evidence/#r-repeat" data-r="r-repeat">2,829</a> of <a class="n" href="/evidence/#r-buyers" data-r="r-buyers">4,334</a>.</p></div>
+      <div><a class="n" href="/evidence/#r-nocust" data-r="r-nocust">15%</a><p>of net sales have no customer number. Any customer report from this system leaves them out.</p></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap two">
+    <div>
+      <h2>From the plain sum to the checked total</h2>
+      <div class="scroll" style="margin-top: 22px"><table>
+        <tbody>
+          <tr><td>Plain sum of the table</td><td class="r"><a class="n" href="/evidence/#r-raw" data-r="r-raw">£9,747,748</a></td></tr>
+          <tr><td>Remove 5,268 repeated rows</td><td class="r">− <a class="n" href="/evidence/#r-dupval" data-r="r-dupval">£21,741</a></td></tr>
+          <tr><td>Take out postage</td><td class="r">− <a class="n" href="/evidence/#r-post" data-r="r-post">£279,462</a></td></tr>
+          <tr><td>Put back Amazon fees stored as negative sales</td><td class="r">+ <a class="n" href="/evidence/#r-amazon" data-r="r-amazon">£221,520</a></td></tr>
+          <tr><td>Put back bad debt, manual entries, bank charges and other rows</td><td class="r">+ <a class="n" href="/evidence/#r-other" data-r="r-other">£103,939</a></td></tr>
+          <tr><th scope="row">Product sales after cancelled orders</th><th class="r"><a class="n" href="/evidence/#r-net" data-r="r-net">£9,772,004</a></th></tr>
+        </tbody>
+      </table></div>
+      <p class="s" style="margin-top: 12px">Each line is rounded, so the column can add up to £1 off.</p>
+    </div>
+    <div>
+      <h2>Traps in this data</h2>
+      <h3 style="margin-top: 22px">The product column holds more than products</h3>
+      <p>Codes such as POST, AMAZONFEE and M sit beside real product codes. A product here starts with five digits, plus three small code families I checked by hand.</p>
+      <h3>Two identical lines on one invoice</h3>
+      <p>I treated them as repeats. They could be a real second line, so the shop would have to confirm it.</p>
+      <h3>Cancellations land in a later month</h3>
+      <p>A cancelled order counts in the month it was cancelled, because that is how the system stores it.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap two">
+    <div>
+      <h2 id="definition">One definition of a sale</h2>
+      <p style="margin-top: 20px">Every chart reads from this view, so no page can use its own version.</p>
+      <pre tabindex="0">CREATE OR ALTER VIEW dbo.ProductSales AS
 WITH numbered AS (
     SELECT *,
            ROW_NUMBER() OVER (
@@ -52,25 +149,63 @@ WHERE CopyNo = 1
   AND (StockCode LIKE '[0-9][0-9][0-9][0-9][0-9]%'
        OR StockCode LIKE 'DCGS%'
        OR StockCode LIKE 'gift%'
-       OR StockCode LIKE 'PADS%');</pre></div>
-<div><h2>From raw total to checked total</h2><div class="scroll" style="margin-top:14px"><table><tbody><tr><td>Plain sum of the table</td><td class="r">£9,747,748</td></tr><tr><td>Remove repeated rows (5,268)</td><td class="r">−£21,741</td></tr><tr><td>Take out postage</td><td class="r">−£279,462</td></tr><tr><td>Put back Amazon fees</td><td class="r">+£221,521</td></tr><tr><td>Put back manual entries, bad debt, bank charges, discounts and other non-product rows</td><td class="r">+£103,939</td></tr><tr><th>Product sales after cancellations</th><th class="r">£9,772,004</th></tr></tbody></table></div><p class="s" style="margin-top:10px">Rows are rounded, so they may add up £1 off.</p>
-<h3 style="margin-top:30px">In Power BI</h3><pre tabindex="0">Net Sales = SUM ( ProductSales[Amount] )
-
-Cancelled Value =
-- CALCULATE (
-    [Net Sales],
-    ProductSales[Amount] &lt; 0
-)
-
-Cancelled Share =
-DIVIDE (
-    [Cancelled Value],
-    [Net Sales] + [Cancelled Value]
-)</pre></div></div></section>
-<section class="band"><h2>What to keep in mind</h2><ul style="margin-top:18px"><li>The data covers 1 December 2010 to 9 December 2011, so the last month is only nine days.</li><li>Two identical rows on one invoice could be a real second line. I treated them as repeats. A shop owner should confirm that.</li><li>Cancellations count in the month they were entered, not the month of the original order.</li><li>Customers who first bought before December 2010 look new here, because earlier orders are not in the data.</li><li>This page is a web dashboard built to be opened without a Power BI account.</li></ul>
-<p class="s">Data: Online Retail, by Daqing Chen, UCI Machine Learning Repository, 2015, CC BY 4.0. I cleaned and summarised it as described above.</p>
-<div class="row" style="margin-top:26px"><a class="btn" href="/?need=fix#contact">Ask me to check your numbers</a><a href="/tools/compare/">Or compare two reports yourself</a></div></section>
+       OR StockCode LIKE 'PADS%');</pre>
+    </div>
+    <div>
+      <h2 id="checks">Checked before you saw it</h2>
+      <p style="margin-top: 20px">Run on SQL Server 2025. Two of my first checks could never fail. I found that by breaking the data on purpose, and replaced both. <a href="/evidence/#broken">See everything I broke.</a></p>
+      <div class="scroll"><table class="stack">
+<thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col" class="r">Expected</th><th scope="col" class="r">Found</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td data-l="No." class="num">1</td><td data-l="Check">Rows loaded, against rows in the file</td><td class="r" data-l="Expected">541,909</td><td class="r" data-l="Found">541,909</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">2</td><td data-l="Check">Plain sum minus every row taken out, against product sales</td><td class="r" data-l="Expected">9,772,003.97</td><td class="r" data-l="Found">9,772,003.97</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">3</td><td data-l="Check">Stock codes that nobody has sorted into a group yet</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">4</td><td data-l="Check">Product sales in the list of reasons, against the report</td><td class="r" data-l="Expected">9,772,003.97</td><td class="r" data-l="Found">9,772,003.97</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">5</td><td data-l="Check">Cancelled invoices with a positive amount</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">6</td><td data-l="Check">Rows in the view, against distinct product rows in the file</td><td class="r" data-l="Expected">533,735</td><td class="r" data-l="Found">533,735</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">7</td><td data-l="Check">Sales dated outside the file's period</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+</tbody></table></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap two">
+    <div>
+      <h2>Take it apart yourself</h2>
+      <ul class="filelist">
+        <li><a href="/evidence/retail-sales/01_load.sql">01_load.sql</a><span>Loads the original file</span></li>
+        <li><a href="/evidence/retail-sales/02_view.sql">02_view.sql</a><span>What counts as a sale, and why each row is kept or left out</span></li>
+        <li><a href="/evidence/retail-sales/03_checks.sql">03_checks.sql</a><span>The seven checks above</span></li>
+        <li><a href="/evidence/retail-sales/04_dashboard.sql">04_dashboard.sql</a><span>The data behind this page</span></li>
+        <li><a href="/evidence/retail-sales/05_figures.sql">05_figures.sql</a><span>One query for each highlighted number</span></li>
+        <li><a href="/evidence/retail-sales/06_break.sql">06_break.sql</a><span>Damages the data on purpose to prove the checks work</span></li>
+        <li><a href="/evidence/retail-sales/check.py">check.py</a><span>The same numbers again in Python, from the original file</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it cannot tell you</h2>
+      <ul style="margin-top: 20px">
+        <li>The data runs from 1 December 2010 to 9 December 2011, so the last month is nine days.</li>
+        <li>Customers who first bought before December 2010 look new here.</li>
+        <li>There are no product costs in the file, so it says nothing about profit.</li>
+        <li>The shop is real. Its name is not in the published data.</li>
+      </ul>
+      <p class="s">Data: Daqing Chen, <a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a>, UCI Machine Learning Repository, 2015, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I cleaned and summarised it as described above. The analysis is mine and the shop did not order it.</p>
+      <p style="margin-top: 28px"><a class="btn" href="/?need=fix#contact">Is your total right by accident?</a></p>
+    </div>
+  </div>
+</section>
 </main>
-<footer><span>Khaled Hasan, Cairo</span><a href="/work/retail-sales/">Retail dashboard</a><a href="/tools/compare/">Free checker</a><a href="/zoho-analytics-to-power-bi/">Zoho to Power BI guide</a><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a></footer>
-<script src="/assets/retail.js" defer></script>
-</body></html>
+<footer>
+  <span>Khaled Hasan, Cairo</span>
+  <a href="/work/city-budget/">City budget</a>
+  <a href="/work/hotel-bookings/">Hotel bookings</a>
+  <a href="/work/retail-sales/">Online shop</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
+  <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
+</footer>
+</body>
+</html>

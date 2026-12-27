@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://smartdatavisions.online/</loc></url>
-<url><loc>https://smartdatavisions.online/ar/</loc></url>
-<url><loc>https://smartdatavisions.online/work/retail-sales/</loc></url>
-<url><loc>https://smartdatavisions.online/tools/compare/</loc></url>
-<url><loc>https://smartdatavisions.online/zoho-analytics-to-power-bi/</loc></url>
+<url><loc>https://smartdatavisions.online/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/ar/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/evidence/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/work/city-budget/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/work/city-budget/handover/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/work/hotel-bookings/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/work/retail-sales/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/tools/compare/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://smartdatavisions.online/zoho-analytics-to-power-bi/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

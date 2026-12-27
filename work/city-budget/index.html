@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A $14.6 billion city budget, matched to the dollar | Khaled Hasan</title>
+  <meta name="description" content="San Francisco’s 2023-24 budget rebuilt from public tables. All 53 department totals and 35 audit figures match the city’s own documents. Live budget vs actual dashboard, SQL and checks.">
+  <link rel="canonical" href="https://smartdatavisions.online/work/city-budget/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartdatavisions.online/work/city-budget/">
+  <meta property="og:site_name" content="Khaled Hasan">
+  <meta property="og:title" content="A $14.6 billion city budget, matched to the dollar | Khaled Hasan">
+  <meta property="og:description" content="San Francisco’s 2023-24 budget rebuilt from public tables. All 53 department totals and 35 audit figures match the city’s own documents. Live budget vs actual dashboard, SQL and checks.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og-budget.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/budget.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Khaled Hasan</a>
+  <a href="/#work">Work</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="/#services">Services</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/#about">About</a>
+  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="talk" href="/#contact">Contact</a>
+</nav>
+<main id="main">
+<section style="padding-bottom: 40px">
+  <div class="wrap">
+    <h1>A <a class="n" href="/evidence/#c-total" data-r="c-total">$14.6 billion</a> budget, matched to the dollar</h1>
+    <div class="two" style="margin-top: 32px">
+      <p class="lead">I rebuilt San Francisco’s 2023-24 budget from its public tables and compared it with the city’s own documents. All <a class="n" href="/evidence/#c-depts" data-r="c-depts">53</a> department totals match the signed ordinance. So do <a class="n" href="/evidence/#c-audits" data-r="c-audits">35</a> police overtime figures in a city audit.</p>
+      <p>Then comes the useful part, budget against actual. Put the two public tables side by side and the city looks <a class="n" href="/evidence/#c-plainpct" data-r="c-plainpct">45%</a> over budget. Compare the same things on both sides and pay ended <a class="n" href="/evidence/#c-paypct" data-r="c-paypct">0.7%</a> over, with overtime <a class="n" href="/evidence/#c-otpct" data-r="c-otpct">68%</a> over inside it.</p>
+    </div>
+  </div>
+</section>
+<section class="dash">
+  <div class="wrap">
+    <p id="load" role="status">Loading the budget data…</p>
+    <div id="board" hidden>
+      <div class="filters">
+        <div class="grp">Show<div class="seg" id="f-type" role="group" aria-label="What to compare"><button type="button" data-v="overtime" aria-pressed="true">Overtime</button><button type="button" data-v="all" aria-pressed="false">All pay and benefits</button></div></div>
+        <label>Year, July to June<select id="f-year"></select></label>
+        <label>Department<select id="f-dept"></select></label>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="cards">
+        <figure class="card wide">
+          <figcaption><h2 id="y-title">Overtime, all departments</h2><div class="key"><span><i style="--c: var(--blue)"></i>Spent</span><span><i class="ln" style="--c: var(--ink)"></i>Adopted budget</span></div></figcaption>
+          <svg class="plot" id="c-year" role="group" aria-label="Spending against budget by year. Select a year to filter the page."></svg>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>Which departments</h2><p class="s">The ten that spent most. The number is the gap to budget. Select one to follow it over the years.</p></figcaption>
+          <div class="rows" id="c-dept"></div>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>Over or under, every year</h2><p class="s">Red is over the adopted budget, blue is under.</p></figcaption>
+          <div class="scroll" tabindex="0"><table class="heat tight" id="c-heat"></table></div>
+        </figure>
+      </div>
+      <details><summary>See every department as a table</summary><div class="scroll"><table id="t-dept"></table></div></details>
+    </div>
+    <p class="s" style="margin-top: 16px">This dashboard is a web page, so it opens without a Power BI account. For clients I build in Power BI.</p>
+    <noscript><p>The dashboard needs JavaScript. Everything below works without it.</p></noscript>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What I would tell the finance team</h2>
+    <div class="finds">
+      <div><a class="n" href="/evidence/#c-otgap" data-r="c-otgap">$172M</a><p>over the overtime budget in 2023-24. Salaries and benefits came in <a class="n" href="/evidence/#c-otherpay" data-r="c-otherpay">$127M</a> under, so the pay total hid it.</p></div>
+      <div><a class="n" href="/evidence/#c-top4" data-r="c-top4">81%</a><p>of that gap came from four departments: Police, Sheriff, Public Health and Municipal Transportation.</p></div>
+      <div><a class="n" href="/evidence/#c-polevents" data-r="c-polevents">$20.9M</a><p>of police overtime was for private events that the organisers pay for. The budget held <a class="n" href="/evidence/#c-evbud" data-r="c-evbud">$2.7M</a> for it, so part of the police gap is not a cost to the city.</p></div>
+      <div><a class="n" href="/evidence/#c-ot26" data-r="c-ot26">27%</a><p>over in 2025-26. Overtime went over budget in all eight years here. As a share of the budget, this is the smallest gap.</p></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap">
+    <h2>Every department, against the signed ordinance</h2>
+    <p style="margin-top: 18px">The city signed these totals in <a href="https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14">Ordinance No. 144-23, PDF pages 14 and 15</a>. Open it and compare any line.</p>
+    <div class="scroll" style="margin-top: 22px"><table class="stack"><thead><tr><th scope="col">Department</th><th scope="col" class="r">Signed ordinance</th><th scope="col" class="r">My report</th><th scope="col" class="r">Gap</th></tr></thead>
+<tbody>
+<tr><td data-l="Department">Public Health</td><td class="r" data-l="Published">$3,190,092,002</td><td class="r" data-l="My report">$3,190,092,002</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">General City</td><td class="r" data-l="Published">$1,830,274,079</td><td class="r" data-l="My report">$1,830,274,079</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Public Utilities</td><td class="r" data-l="Published">$1,788,497,463</td><td class="r" data-l="My report">$1,788,497,463</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Municipal Transportation</td><td class="r" data-l="Published">$1,472,760,301</td><td class="r" data-l="My report">$1,472,760,301</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Airport</td><td class="r" data-l="Published">$1,305,429,570</td><td class="r" data-l="My report">$1,305,429,570</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Human Services</td><td class="r" data-l="Published">$1,191,048,628</td><td class="r" data-l="My report">$1,191,048,628</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Police</td><td class="r" data-l="Published">$774,911,711</td><td class="r" data-l="My report">$774,911,711</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Homelessness and Housing</td><td class="r" data-l="Published">$713,292,581</td><td class="r" data-l="My report">$713,292,581</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+</tbody></table></div>
+    <details><summary>Show the other 45 departments and the total</summary><div class="scroll"><table class="stack"><thead><tr><th scope="col">Department</th><th scope="col" class="r">Signed ordinance</th><th scope="col" class="r">My report</th><th scope="col" class="r">Gap</th></tr></thead>
+<tbody>
+<tr><td data-l="Department">City Administrator</td><td class="r" data-l="Published">$596,531,211</td><td class="r" data-l="My report">$596,531,211</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Fire</td><td class="r" data-l="Published">$511,284,481</td><td class="r" data-l="My report">$511,284,481</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Public Works</td><td class="r" data-l="Published">$453,229,178</td><td class="r" data-l="My report">$453,229,178</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Early Childhood</td><td class="r" data-l="Published">$345,483,726</td><td class="r" data-l="My report">$345,483,726</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Children, Youth and Families</td><td class="r" data-l="Published">$342,170,691</td><td class="r" data-l="My report">$342,170,691</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Sheriff</td><td class="r" data-l="Published">$291,014,602</td><td class="r" data-l="My report">$291,014,602</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Recreation and Parks</td><td class="r" data-l="Published">$263,100,390</td><td class="r" data-l="My report">$263,100,390</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Mayor</td><td class="r" data-l="Published">$201,045,952</td><td class="r" data-l="My report">$201,045,952</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Public Library</td><td class="r" data-l="Published">$200,254,962</td><td class="r" data-l="My report">$200,254,962</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Technology</td><td class="r" data-l="Published">$166,313,253</td><td class="r" data-l="My report">$166,313,253</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Economic Development</td><td class="r" data-l="Published">$158,081,988</td><td class="r" data-l="My report">$158,081,988</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Human Resources</td><td class="r" data-l="Published">$150,759,857</td><td class="r" data-l="My report">$150,759,857</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Port</td><td class="r" data-l="Published">$150,125,276</td><td class="r" data-l="My report">$150,125,276</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Emergency Management</td><td class="r" data-l="Published">$138,774,182</td><td class="r" data-l="My report">$138,774,182</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">City Attorney</td><td class="r" data-l="Published">$108,739,568</td><td class="r" data-l="My report">$108,739,568</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">District Attorney</td><td class="r" data-l="Published">$89,560,041</td><td class="r" data-l="My report">$89,560,041</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Building Inspection</td><td class="r" data-l="Published">$86,103,574</td><td class="r" data-l="My report">$86,103,574</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Controller</td><td class="r" data-l="Published">$83,981,973</td><td class="r" data-l="My report">$83,981,973</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">City Planning</td><td class="r" data-l="Published">$58,697,834</td><td class="r" data-l="My report">$58,697,834</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Adult Probation</td><td class="r" data-l="Published">$58,116,740</td><td class="r" data-l="My report">$58,116,740</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Public Defender</td><td class="r" data-l="Published">$52,610,099</td><td class="r" data-l="My report">$52,610,099</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Retirement System</td><td class="r" data-l="Published">$51,469,503</td><td class="r" data-l="My report">$51,469,503</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Treasurer and Tax Collector</td><td class="r" data-l="Published">$50,557,260</td><td class="r" data-l="My report">$50,557,260</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Juvenile Probation</td><td class="r" data-l="Published">$48,967,777</td><td class="r" data-l="My report">$48,967,777</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Arts Commission</td><td class="r" data-l="Published">$42,741,948</td><td class="r" data-l="My report">$42,741,948</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">War Memorial</td><td class="r" data-l="Published">$37,645,417</td><td class="r" data-l="My report">$37,645,417</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Assessor and Recorder</td><td class="r" data-l="Published">$37,177,891</td><td class="r" data-l="My report">$37,177,891</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Superior Court</td><td class="r" data-l="Published">$32,781,944</td><td class="r" data-l="My report">$32,781,944</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Environment</td><td class="r" data-l="Published">$32,317,937</td><td class="r" data-l="My report">$32,317,937</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Board of Supervisors</td><td class="r" data-l="Published">$23,606,605</td><td class="r" data-l="My report">$23,606,605</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Fine Arts Museums</td><td class="r" data-l="Published">$23,247,361</td><td class="r" data-l="My report">$23,247,361</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Elections</td><td class="r" data-l="Published">$22,942,949</td><td class="r" data-l="My report">$22,942,949</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Human Rights Commission</td><td class="r" data-l="Published">$21,523,406</td><td class="r" data-l="My report">$21,523,406</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Rent Board</td><td class="r" data-l="Published">$17,725,223</td><td class="r" data-l="My report">$17,725,223</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Status of Women</td><td class="r" data-l="Published">$13,966,542</td><td class="r" data-l="My report">$13,966,542</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Health Service System</td><td class="r" data-l="Published">$13,862,082</td><td class="r" data-l="My report">$13,862,082</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Child Support Services</td><td class="r" data-l="Published">$13,666,530</td><td class="r" data-l="My report">$13,666,530</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Asian Art Museum</td><td class="r" data-l="Published">$11,412,118</td><td class="r" data-l="My report">$11,412,118</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Police Accountability</td><td class="r" data-l="Published">$9,970,353</td><td class="r" data-l="My report">$9,970,353</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Ethics Commission</td><td class="r" data-l="Published">$7,537,872</td><td class="r" data-l="My report">$7,537,872</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Academy of Sciences</td><td class="r" data-l="Published">$7,460,485</td><td class="r" data-l="My report">$7,460,485</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Law Library</td><td class="r" data-l="Published">$1,794,860</td><td class="r" data-l="My report">$1,794,860</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Sheriff, Inspector General</td><td class="r" data-l="Published">$1,756,728</td><td class="r" data-l="My report">$1,756,728</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Civil Service Commission</td><td class="r" data-l="Published">$1,511,609</td><td class="r" data-l="My report">$1,511,609</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Board of Appeals</td><td class="r" data-l="Published">$1,143,037</td><td class="r" data-l="My report">$1,143,037</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department">Money moved between departments, taken off once</td><td class="r" data-l="Published">−$2,667,357,802</td><td class="r" data-l="My report">−$2,667,357,802</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Department"><b>Whole city</b></td><td class="r" data-l="Published"><b>$14,631,715,548</b></td><td class="r" data-l="My report"><b>$14,631,715,548</b></td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr></tbody></table></div></details>
+    <div class="two" style="margin-top: 56px">
+      <div>
+        <h3>Police overtime, against the city’s audit</h3>
+        <p style="margin-top: 10px">The city’s budget analyst published these totals in December 2024. <a href="https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17">Exhibit i.2, PDF page 17</a>. The split by fund matches too: <a class="n" href="/evidence/#c-audits" data-r="c-audits">35</a> figures in all.</p>
+      </div>
+      <div class="scroll"><table class="stack"><thead><tr><th scope="col">Year</th><th scope="col" class="r">City audit</th><th scope="col" class="r">My report</th><th scope="col" class="r">Gap</th></tr></thead><tbody>
+<tr><td data-l="Year">2018-19</td><td class="r" data-l="Published">$52,872,460</td><td class="r" data-l="My report">$52,872,460</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Year">2019-20</td><td class="r" data-l="Published">$54,578,797</td><td class="r" data-l="My report">$54,578,797</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Year">2020-21</td><td class="r" data-l="Published">$40,894,360</td><td class="r" data-l="My report">$40,894,360</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Year">2021-22</td><td class="r" data-l="Published">$72,813,678</td><td class="r" data-l="My report">$72,813,678</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+<tr><td data-l="Year">2022-23</td><td class="r" data-l="Published">$108,373,261</td><td class="r" data-l="My report">$108,373,261</td><td class="r" data-l="Gap"><span class="pass">$0</span></td></tr>
+</tbody></table></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Traps in this data</h2>
+    <div class="traps">
+      <div><h3>The negative rows are there on purpose</h3><p>The budget table holds <a class="n" href="/evidence/#c-adj" data-r="c-adj">−$3.59B</a> of negative rows. They cancel money that moves from one department to another. Delete them as mistakes and the city’s budget grows by that much.</p></div>
+      <div><h3>Some of the spending is other people’s money</h3><p><a class="n" href="/evidence/#c-held" data-r="c-held">$3.67B</a> of the spending table is money the city holds for others, such as pension payments. The budget table has a column that should flag it too, but the column only repeats the word “Spending”. I used the fund types instead.</p></div>
+      <div><h3>An adopted budget is not the final one</h3><p>The city can add money during the year, and large projects spend money approved in earlier years. That is why the dashboard compares pay, where both tables mean the same thing. A gap here is a question to ask, not proof that a rule was broken.</p></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap two">
+    <div>
+      <h2 id="definition">One definition of pay</h2>
+      <p style="margin-top: 20px">Every chart reads from this view, so budget and actual always follow the same rules.</p>
+      <pre tabindex="0">CREATE OR ALTER VIEW dbo.CityPay AS
+WITH both_tables AS (
+    SELECT FiscalYear, DeptCode, Dept, FundType, Fund,
+           Kind, Item, Amount AS Budget,
+           CONVERT(decimal(18,2), 0) AS Spent
+    FROM dbo.CityBudget
+    WHERE Side = 'Spending'
+    UNION ALL
+    SELECT FiscalYear, DeptCode, Dept, FundType, Fund,
+           Kind, Item, 0, Amount
+    FROM dbo.CitySpending
+    WHERE Side = 'Spending'
+)
+SELECT FiscalYear, DeptCode, Dept, Fund,
+       CASE WHEN Item = 'Overtime' THEN 'Overtime'
+            WHEN Kind = 'Salaries' THEN 'Other salaries'
+            ELSE 'Benefits' END AS PayType,
+       Budget, Spent
+FROM both_tables
+WHERE Kind IN ('Salaries', 'Mandatory Fringe Benefits')
+  AND FundType NOT IN (
+      'Agency Funds',
+      'Component Units',
+      'Investment Trust Fund',
+      'Pension, Other Employee and Ot',
+      'Private Purpose Trust Fund');</pre>
+    </div>
+    <div>
+      <h2 id="checks">Checked before you saw it</h2>
+      <p style="margin-top: 20px">Run on SQL Server 2025. To test the checks themselves, I added $1 to one row out of 445,088. Four of the eight failed. <a href="/evidence/#broken">See everything I broke.</a></p>
+      <div class="scroll"><table class="stack">
+<thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col" class="r">Expected</th><th scope="col" class="r">Found</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td data-l="No." class="num">1</td><td data-l="Check">Budget rows loaded, against rows in the file</td><td class="r" data-l="Expected">229,961</td><td class="r" data-l="Found">229,961</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">2</td><td data-l="Check">Spending rows loaded, against rows in the file</td><td class="r" data-l="Expected">215,127</td><td class="r" data-l="Found">215,127</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">3</td><td data-l="Check">Budget 2023-24, against the signed ordinance</td><td class="r" data-l="Expected">14,631,715,548</td><td class="r" data-l="Found">14,631,715,548</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">4</td><td data-l="Check">Departments with a total that differs from the ordinance</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">5</td><td data-l="Check">Pay in the 2023-24 budget, against the ordinance</td><td class="r" data-l="Expected">6,723,929,669</td><td class="r" data-l="Found">6,723,929,669</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">6</td><td data-l="Check">Revenue in the 2023-24 budget, against its spending</td><td class="r" data-l="Expected">14,631,715,548</td><td class="r" data-l="Found">14,631,715,548</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">7</td><td data-l="Check">Police overtime figures more than $1 from the city's audit</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">8</td><td data-l="Check">Department codes in spending that the budget does not have</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+</tbody></table></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Take it apart yourself</h2>
+      <ul class="filelist">
+        <li><a href="/evidence/city-budget/download.sh">download.sh</a><span>Gets both tables from the city’s site</span></li>
+        <li><a href="/evidence/city-budget/01_load.sql">01_load.sql</a><span>Loads them into SQL Server</span></li>
+        <li><a href="/evidence/city-budget/02_views.sql">02_views.sql</a><span>What counts as a department’s budget, and what counts as pay</span></li>
+        <li><a href="/evidence/city-budget/03_checks.sql">03_checks.sql</a><span>The eight checks above</span></li>
+        <li><a href="/evidence/city-budget/04_dashboard.sql">04_dashboard.sql</a><span>The data behind this page</span></li>
+        <li><a href="/evidence/city-budget/05_figures.sql">05_figures.sql</a><span>One query for each highlighted number</span></li>
+        <li><a href="/evidence/city-budget/06_break.sql">06_break.sql</a><span>Damages the data on purpose to prove the checks work</span></li>
+        <li><a href="/evidence/city-budget/check.py">check.py</a><span>The same numbers again in Python, from the original files</span></li>
+        <li><a href="/evidence/city-budget/ordinance_2023-24.csv">ordinance_2023-24.csv</a><span>The 54 published lines, with their page</span></li>
+        <li><a href="/evidence/city-budget/police_overtime_audit.csv">police_overtime_audit.csv</a><span>The 35 published audit figures</span></li>
+        <li><a href="/work/city-budget/handover/">Handover document</a><span>What a client keeps at the end: definitions, refresh steps, and what to do when a check fails</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it cannot tell you</h2>
+      <ul style="margin-top: 20px">
+        <li>Only 2023-24 was compared with a signed ordinance. The other years come from the same tables but were not matched to a document.</li>
+        <li>The city can still correct recent years. I downloaded the tables on 27 December 2026.</li>
+        <li>Pay rises agreed after the budget was signed would show here as overspending.</li>
+        <li>The Controller’s <a href="https://media.api.sf.gov/documents/Six-Month_Report_FY24-25_FINAL.pdf#page=45">own overtime report</a> shows $371.3 million for 2023-24, not <a class="n" href="/evidence/#c-otact" data-r="c-otact">$424.7M</a>. It leaves out project and grant money in the largest departments. This page counts it.</li>
+        <li>The tables have no hours or headcount, so they cannot say why overtime was needed.</li>
+      </ul>
+      <p class="s">Data: City and County of San Francisco, <a href="https://data.sf.gov/City-Management-and-Ethics/Budget/xdgd-c79v">Budget</a> and <a href="https://data.sf.gov/City-Management-and-Ethics/Spending-and-Revenue/bpnb-jwfb">Spending and Revenue</a>, public domain (PDDL). The analysis is mine. The city did not order it or check it.</p>
+      <p style="margin-top: 28px"><a class="btn" href="/?need=build#contact">Get a budget report that matches</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Khaled Hasan, Cairo</span>
+  <a href="/work/city-budget/">City budget</a>
+  <a href="/work/hotel-bookings/">Hotel bookings</a>
+  <a href="/work/retail-sales/">Online shop</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
+  <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
+</footer>
+</body>
+</html>

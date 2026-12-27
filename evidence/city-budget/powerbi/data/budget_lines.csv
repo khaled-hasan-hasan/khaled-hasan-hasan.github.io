@@ -1,0 +1,449 @@
+Department Code,Kind,Amount
+AAM,Capital Outlay,722911.00
+AAM,Mandatory Fringe Benefits,2247643.00
+AAM,Non-Personnel Services,1041116.00
+AAM,Overhead and Allocations,30798.00
+AAM,Salaries,5586477.00
+AAM,Services Of Other Depts,1783173.00
+ADJ,Transfer Adjustment - Uses,-2667357802.00
+ADM,Capital Outlay,12851133.00
+ADM,City Grant Program,33884625.00
+ADM,Debt Service,61098724.00
+ADM,Intrafund Transfers Out,10600000.00
+ADM,Mandatory Fringe Benefits,47331621.00
+ADM,Materials & Supplies,18600467.00
+ADM,Non-Personnel Services,202490947.00
+ADM,Overhead and Allocations,8277344.00
+ADM,Programmatic Projects,1062997.00
+ADM,Salaries,125165040.00
+ADM,Services Of Other Depts,85768313.00
+ADM,Transfer Adjustment - Uses,-10600000.00
+ADP,City Grant Program,15191540.00
+ADP,Mandatory Fringe Benefits,10159231.00
+ADP,Materials & Supplies,176783.00
+ADP,Non-Personnel Services,6751102.00
+ADP,Programmatic Projects,3750000.00
+ADP,Salaries,18793976.00
+ADP,Services Of Other Depts,3294108.00
+AIR,Capital Outlay,55093005.00
+AIR,Debt Service,575029174.00
+AIR,Facilities Maintenance,15750000.00
+AIR,Intrafund Transfers Out,153625000.00
+AIR,Mandatory Fringe Benefits,93921103.00
+AIR,Materials & Supplies,16306528.00
+AIR,Non-Personnel Services,189685653.00
+AIR,Overhead and Allocations,-6306170.00
+AIR,Salaries,220078480.00
+AIR,Services Of Other Depts,94953334.00
+AIR,Transfer Adjustment - Uses,-153625000.00
+AIR,Transfers Out,50918463.00
+ART,Capital Outlay,12839707.00
+ART,City Grant Program,13426309.00
+ART,Mandatory Fringe Benefits,1537383.00
+ART,Materials & Supplies,25229.00
+ART,Non-Personnel Services,6833855.00
+ART,Overhead and Allocations,275721.00
+ART,Programmatic Projects,3060047.00
+ART,Salaries,3712457.00
+ART,Services Of Other Depts,1031240.00
+ASR,Mandatory Fringe Benefits,8103641.00
+ASR,Materials & Supplies,283670.00
+ASR,Non-Personnel Services,2842401.00
+ASR,Overhead and Allocations,139307.00
+ASR,Programmatic Projects,1500000.00
+ASR,Salaries,21072513.00
+ASR,Services Of Other Depts,3236359.00
+BOA,Mandatory Fringe Benefits,263608.00
+BOA,Materials & Supplies,3398.00
+BOA,Non-Personnel Services,19700.00
+BOA,Salaries,501705.00
+BOA,Services Of Other Depts,354626.00
+BOS,Mandatory Fringe Benefits,4672474.00
+BOS,Materials & Supplies,176916.00
+BOS,Non-Personnel Services,5297359.00
+BOS,Salaries,12866811.00
+BOS,Services Of Other Depts,593045.00
+CAT,Mandatory Fringe Benefits,22617235.00
+CAT,Materials & Supplies,155000.00
+CAT,Non-Personnel Services,17478423.00
+CAT,Salaries,64627798.00
+CAT,Services Of Other Depts,3861112.00
+CHF,City Grant Program,273215214.00
+CHF,Intrafund Transfers Out,6520000.00
+CHF,Mandatory Fringe Benefits,3564488.00
+CHF,Materials & Supplies,679058.00
+CHF,Non-Personnel Services,9414786.00
+CHF,Overhead and Allocations,375000.00
+CHF,Programmatic Projects,3152503.00
+CHF,Salaries,10057426.00
+CHF,Services Of Other Depts,41602216.00
+CHF,Transfer Adjustment - Uses,-6520000.00
+CHF,Unappropriated Rev-Designated,110000.00
+CON,Mandatory Fringe Benefits,14993775.00
+CON,Materials & Supplies,630011.00
+CON,Non-Personnel Services,16186581.00
+CON,Programmatic Projects,7266463.00
+CON,Salaries,41156987.00
+CON,Services Of Other Depts,3748156.00
+CPC,Mandatory Fringe Benefits,10759359.00
+CPC,Materials & Supplies,371470.00
+CPC,Non-Personnel Services,2741533.00
+CPC,Overhead and Allocations,458758.00
+CPC,Programmatic Projects,7705818.00
+CPC,Salaries,27174566.00
+CPC,Services Of Other Depts,9486330.00
+CRT,Mandatory Fringe Benefits,665000.00
+CRT,Non-Personnel Services,32095944.00
+CRT,Services Of Other Depts,21000.00
+CSC,Mandatory Fringe Benefits,330140.00
+CSC,Materials & Supplies,3395.00
+CSC,Non-Personnel Services,28795.00
+CSC,Salaries,902920.00
+CSC,Services Of Other Depts,246359.00
+CSS,Mandatory Fringe Benefits,3751258.00
+CSS,Materials & Supplies,166735.00
+CSS,Non-Personnel Services,358079.00
+CSS,Salaries,7712971.00
+CSS,Services Of Other Depts,1677487.00
+DAT,Capital Outlay,72004.00
+DAT,City Grant Program,1104186.00
+DAT,Mandatory Fringe Benefits,16686305.00
+DAT,Materials & Supplies,163905.00
+DAT,Non-Personnel Services,4420300.00
+DAT,Overhead and Allocations,-208544.00
+DAT,Programmatic Projects,3011304.00
+DAT,Salaries,51766339.00
+DAT,Services Of Other Depts,12544242.00
+DBI,City Grant Program,4800000.00
+DBI,Intrafund Transfers Out,22852067.00
+DBI,Mandatory Fringe Benefits,16798842.00
+DBI,Materials & Supplies,442000.00
+DBI,Non-Personnel Services,3761000.00
+DBI,Overhead and Allocations,1352456.00
+DBI,Salaries,41362210.00
+DBI,Services Of Other Depts,17587066.00
+DBI,Transfer Adjustment - Uses,-22852067.00
+DEC,Aid Assistance,272328.00
+DEC,City Grant Program,278799601.00
+DEC,Mandatory Fringe Benefits,3495040.00
+DEC,Materials & Supplies,345610.00
+DEC,Non-Personnel Services,4617268.00
+DEC,Salaries,8831881.00
+DEC,Services Of Other Depts,9011254.00
+DEC,Transfers Out,28350000.00
+DEC,Unappropriated Rev-Designated,11760744.00
+DEM,Capital Outlay,1023295.00
+DEM,City Grant Program,40000.00
+DEM,Debt Service,3922592.00
+DEM,Mandatory Fringe Benefits,16904528.00
+DEM,Materials & Supplies,2234185.00
+DEM,Non-Personnel Services,33969190.00
+DEM,Programmatic Projects,19300908.00
+DEM,Salaries,52495328.00
+DEM,Services Of Other Depts,8884156.00
+DPA,Mandatory Fringe Benefits,2081155.00
+DPA,Materials & Supplies,34918.00
+DPA,Non-Personnel Services,334336.00
+DPA,Programmatic Projects,500000.00
+DPA,Salaries,5915788.00
+DPA,Services Of Other Depts,1104156.00
+DPH,Capital Outlay,79251959.00
+DPH,City Grant Program,10949501.00
+DPH,Debt Service,17737015.00
+DPH,Facilities Maintenance,4301526.00
+DPH,Intrafund Transfers Out,12184544.00
+DPH,Mandatory Fringe Benefits,413688719.00
+DPH,Materials & Supplies,187027423.00
+DPH,Non-Personnel Services,1048601170.00
+DPH,Overhead and Allocations,5008220.00
+DPH,Programmatic Projects,84215305.00
+DPH,Salaries,1150953319.00
+DPH,Services Of Other Depts,187288780.00
+DPH,Transfer Adjustment - Uses,-118981348.00
+DPH,Transfers Out,106796804.00
+DPH,Unappropriated Rev Retained,1069065.00
+DPW,Capital Outlay,107573262.00
+DPW,City Grant Program,9234885.00
+DPW,Debt Service,10477000.00
+DPW,Facilities Maintenance,1040738.00
+DPW,Intrafund Transfers Out,1702399.00
+DPW,Mandatory Fringe Benefits,62843271.00
+DPW,Materials & Supplies,21074722.00
+DPW,Non-Personnel Services,24224748.00
+DPW,Overhead and Allocations,928053.00
+DPW,Programmatic Projects,9141865.00
+DPW,Salaries,153580638.00
+DPW,Services Of Other Depts,46910815.00
+DPW,Transfer Adjustment - Uses,-4000081.00
+DPW,Transfers Out,5396207.00
+DPW,Unappropriated Rev-Designated,3100656.00
+ECN,City Grant Program,100996189.00
+ECN,Mandatory Fringe Benefits,5930446.00
+ECN,Materials & Supplies,57485.00
+ECN,Non-Personnel Services,8634652.00
+ECN,Programmatic Projects,13414693.00
+ECN,Salaries,16914693.00
+ECN,Services Of Other Depts,12133830.00
+ENV,City Grant Program,683142.00
+ENV,Intrafund Transfers Out,4168084.00
+ENV,Mandatory Fringe Benefits,3988601.00
+ENV,Materials & Supplies,244896.00
+ENV,Non-Personnel Services,8116100.00
+ENV,Overhead and Allocations,1026629.00
+ENV,Programmatic Projects,859935.00
+ENV,Salaries,9887748.00
+ENV,Services Of Other Depts,7510886.00
+ENV,Transfer Adjustment - Uses,-4168084.00
+ETH,City Grant Program,446860.00
+ETH,Mandatory Fringe Benefits,1598439.00
+ETH,Materials & Supplies,66120.00
+ETH,Non-Personnel Services,270160.00
+ETH,Salaries,4490066.00
+ETH,Services Of Other Depts,666227.00
+FAM,Capital Outlay,1795956.00
+FAM,Mandatory Fringe Benefits,4468127.00
+FAM,Materials & Supplies,43250.00
+FAM,Non-Personnel Services,625489.00
+FAM,Overhead and Allocations,69291.00
+FAM,Salaries,10811764.00
+FAM,Services Of Other Depts,5433484.00
+FIR,Capital Outlay,6594338.00
+FIR,Intrafund Transfers Out,1801498.00
+FIR,Mandatory Fringe Benefits,91308107.00
+FIR,Materials & Supplies,9128447.00
+FIR,Non-Personnel Services,3101959.00
+FIR,Overhead and Allocations,193460.00
+FIR,Programmatic Projects,2475000.00
+FIR,Salaries,361097906.00
+FIR,Services Of Other Depts,37385264.00
+FIR,Transfer Adjustment - Uses,-3155811.00
+FIR,Transfers Out,1354313.00
+GEN,City Grant Program,7200000.00
+GEN,Debt Service,418147554.00
+GEN,Intrafund Transfers Out,884432147.00
+GEN,Mandatory Fringe Benefits,88692776.00
+GEN,Non-Personnel Services,20215790.00
+GEN,Programmatic Projects,15056919.00
+GEN,Services Of Other Depts,49113223.00
+GEN,Transfer Adjustment - Uses,-15700000.00
+GEN,Transfers Out,274475670.00
+GEN,Unappropriated Rev Retained,17800000.00
+GEN,Unappropriated Rev-Designated,70840000.00
+HOM,Aid Assistance,2754382.00
+HOM,Capital Outlay,1500000.00
+HOM,City Grant Program,485967886.00
+HOM,Mandatory Fringe Benefits,11997459.00
+HOM,Materials & Supplies,183165.00
+HOM,Non-Personnel Services,29705466.00
+HOM,Overhead and Allocations,240697.00
+HOM,Programmatic Projects,97739353.00
+HOM,Salaries,33095318.00
+HOM,Services Of Other Depts,50108855.00
+HRC,City Grant Program,1547416.00
+HRC,Mandatory Fringe Benefits,1529181.00
+HRC,Materials & Supplies,29437.00
+HRC,Non-Personnel Services,150616.00
+HRC,Programmatic Projects,13132205.00
+HRC,Salaries,4085332.00
+HRC,Services Of Other Depts,1049219.00
+HRD,Mandatory Fringe Benefits,10903470.00
+HRD,Materials & Supplies,440516.00
+HRD,Non-Personnel Services,94033154.00
+HRD,Programmatic Projects,5291126.00
+HRD,Salaries,30606987.00
+HRD,Services Of Other Depts,9484604.00
+HSA,Aid Assistance,16613495.00
+HSA,Aid Payments,454471475.00
+HSA,Capital Outlay,1451243.00
+HSA,City Grant Program,178132284.00
+HSA,Intrafund Transfers Out,22366301.00
+HSA,Mandatory Fringe Benefits,116161808.00
+HSA,Materials & Supplies,3914664.00
+HSA,Non-Personnel Services,45477413.00
+HSA,Other Support/Care of Persons,1010000.00
+HSA,Programmatic Projects,183500.00
+HSA,Salaries,257513770.00
+HSA,Services Of Other Depts,93752675.00
+HSS,Mandatory Fringe Benefits,2613811.00
+HSS,Materials & Supplies,44459.00
+HSS,Non-Personnel Services,2522965.00
+HSS,Salaries,6308915.00
+HSS,Services Of Other Depts,2371932.00
+JUV,Capital Outlay,3119742.00
+JUV,Mandatory Fringe Benefits,10480969.00
+JUV,Materials & Supplies,389347.00
+JUV,Non-Personnel Services,3946859.00
+JUV,Programmatic Projects,1236293.00
+JUV,Salaries,20372696.00
+JUV,Services Of Other Depts,9421871.00
+LIB,Capital Outlay,33758000.00
+LIB,City Grant Program,650000.00
+LIB,Intrafund Transfers Out,32780000.00
+LIB,Mandatory Fringe Benefits,38573292.00
+LIB,Materials & Supplies,26119071.00
+LIB,Non-Personnel Services,10614533.00
+LIB,Overhead and Allocations,485.00
+LIB,Salaries,74929839.00
+LIB,Services Of Other Depts,14784501.00
+LIB,Transfer Adjustment - Uses,-32780000.00
+LIB,Unappropriated Rev-Designated,825241.00
+LLB,Mandatory Fringe Benefits,178772.00
+LLB,Materials & Supplies,6000.00
+LLB,Salaries,428446.00
+LLB,Services Of Other Depts,1181642.00
+MTA,Capital Outlay,65210058.00
+MTA,Debt Service,27850760.00
+MTA,Intrafund Transfers Out,45387369.00
+MTA,Mandatory Fringe Benefits,345414521.00
+MTA,Materials & Supplies,74590552.00
+MTA,Non-Personnel Services,259520795.00
+MTA,Overhead and Allocations,-33952656.00
+MTA,Salaries,624015243.00
+MTA,Services Of Other Depts,109711028.00
+MTA,Transfer Adjustment - Uses,-210898856.00
+MTA,Transfers Out,165511487.00
+MTA,Unappropriated Rev-Designated,400000.00
+MYR,Aid Assistance,4200000.00
+MYR,City Grant Program,97104036.00
+MYR,Debt Service,5828541.00
+MYR,Mandatory Fringe Benefits,4144271.00
+MYR,Materials & Supplies,30000.00
+MYR,Non-Personnel Services,2625864.00
+MYR,Other Support/Care of Persons,56327920.00
+MYR,Overhead and Allocations,3978824.00
+MYR,Programmatic Projects,7172089.00
+MYR,Salaries,11645767.00
+MYR,Services Of Other Depts,5699766.00
+MYR,Transfers Out,2250000.00
+MYR,Unappropriated Rev-Designated,38874.00
+PDR,City Grant Program,414239.00
+PDR,Mandatory Fringe Benefits,11838294.00
+PDR,Materials & Supplies,131809.00
+PDR,Non-Personnel Services,1342751.00
+PDR,Programmatic Projects,333212.00
+PDR,Salaries,36100458.00
+PDR,Services Of Other Depts,2449336.00
+POL,Capital Outlay,4253366.00
+POL,Carry-Forward Budgets Only,494805.00
+POL,City Grant Program,166122.00
+POL,Debt Service,550000.00
+POL,Mandatory Fringe Benefits,133896688.00
+POL,Materials & Supplies,6811207.00
+POL,Non-Personnel Services,18509488.00
+POL,Programmatic Projects,17059353.00
+POL,Salaries,520225129.00
+POL,Services Of Other Depts,72945553.00
+PRT,Capital Outlay,33740034.00
+PRT,Debt Service,6135955.00
+PRT,Intrafund Transfers Out,47106318.00
+PRT,Mandatory Fringe Benefits,15307798.00
+PRT,Materials & Supplies,1333905.00
+PRT,Non-Personnel Services,15248943.00
+PRT,Programmatic Projects,4551589.00
+PRT,Salaries,35827687.00
+PRT,Services Of Other Depts,36777968.00
+PRT,Transfer Adjustment - Uses,-47106318.00
+PRT,Transfers Out,31713.00
+PRT,Unappropriated Rev Retained,1167414.00
+PRT,Unappropriated Rev-Designated,2270.00
+PUC,Capital Outlay,15581607.00
+PUC,City Grant Program,2831524.00
+PUC,Debt Service,435545028.00
+PUC,Facilities Maintenance,46886510.00
+PUC,Intrafund Transfers Out,214138146.00
+PUC,Mandatory Fringe Benefits,126852172.00
+PUC,Materials & Supplies,39875564.00
+PUC,Non-Personnel Services,583597873.00
+PUC,Overhead and Allocations,-92597355.00
+PUC,Programmatic Projects,2851014.00
+PUC,Salaries,316251021.00
+PUC,Services Of Other Depts,111600913.00
+PUC,Transfer Adjustment - Uses,-260657494.00
+PUC,Transfers Out,46614485.00
+PUC,Unappropriated Rev Retained,132691774.00
+PUC,Unappropriated Rev-Designated,66434681.00
+REC,Capital Outlay,39508959.00
+REC,Carry-Forward Budgets Only,-100000.00
+REC,City Grant Program,2263831.00
+REC,Debt Service,1458020.00
+REC,Facilities Maintenance,2153000.00
+REC,Intrafund Transfers Out,8160836.00
+REC,Mandatory Fringe Benefits,41871501.00
+REC,Materials & Supplies,6205446.00
+REC,Non-Personnel Services,25639466.00
+REC,Overhead and Allocations,-1373795.00
+REC,Programmatic Projects,8295406.00
+REC,Salaries,101853163.00
+REC,Services Of Other Depts,35325393.00
+REC,Transfer Adjustment - Uses,-32229869.00
+REC,Transfers Out,24069033.00
+REG,Capital Outlay,21726.00
+REG,City Grant Program,100000.00
+REG,Mandatory Fringe Benefits,1816882.00
+REG,Materials & Supplies,423931.00
+REG,Non-Personnel Services,11198828.00
+REG,Salaries,7351336.00
+REG,Services Of Other Depts,2030246.00
+RET,Capital Outlay,37049.00
+RET,Mandatory Fringe Benefits,9382028.00
+RET,Materials & Supplies,215000.00
+RET,Non-Personnel Services,5329173.00
+RET,Overhead and Allocations,547081.00
+RET,Programmatic Projects,50000.00
+RET,Salaries,27792434.00
+RET,Services Of Other Depts,7627628.00
+RET,Unappropriated Rev-Designated,489110.00
+RNT,Mandatory Fringe Benefits,2965934.00
+RNT,Materials & Supplies,40250.00
+RNT,Non-Personnel Services,4087558.00
+RNT,Overhead and Allocations,334171.00
+RNT,Salaries,7747722.00
+RNT,Services Of Other Depts,2549588.00
+SCI,Capital Outlay,919021.00
+SCI,Mandatory Fringe Benefits,679209.00
+SCI,Non-Personnel Services,1215448.00
+SCI,Salaries,1839159.00
+SCI,Services Of Other Depts,2807648.00
+SDA,Mandatory Fringe Benefits,250391.00
+SDA,Materials & Supplies,4821.00
+SDA,Non-Personnel Services,334336.00
+SDA,Salaries,820893.00
+SDA,Services Of Other Depts,346287.00
+SHF,Capital Outlay,349457.00
+SHF,City Grant Program,12198047.00
+SHF,Mandatory Fringe Benefits,73221065.00
+SHF,Materials & Supplies,7564112.00
+SHF,Non-Personnel Services,15711272.00
+SHF,Programmatic Projects,1740235.00
+SHF,Salaries,157224548.00
+SHF,Services Of Other Depts,23005866.00
+TIS,Capital Outlay,1805000.00
+TIS,Intrafund Transfers Out,3626847.00
+TIS,Mandatory Fringe Benefits,15940825.00
+TIS,Materials & Supplies,3225657.00
+TIS,Non-Personnel Services,74863063.00
+TIS,Overhead and Allocations,1446221.00
+TIS,Programmatic Projects,6544376.00
+TIS,Salaries,43348253.00
+TIS,Services Of Other Depts,19139858.00
+TIS,Transfer Adjustment - Uses,-3626847.00
+TTX,Mandatory Fringe Benefits,9445424.00
+TTX,Materials & Supplies,115343.00
+TTX,Non-Personnel Services,7029435.00
+TTX,Overhead and Allocations,-697.00
+TTX,Programmatic Projects,3111000.00
+TTX,Salaries,24766455.00
+TTX,Services Of Other Depts,6090300.00
+WAR,Capital Outlay,7639740.00
+WAR,Debt Service,9079743.00
+WAR,Mandatory Fringe Benefits,3491587.00
+WAR,Materials & Supplies,292017.00
+WAR,Non-Personnel Services,1135920.00
+WAR,Salaries,8047852.00
+WAR,Services Of Other Depts,7958558.00
+WOM,City Grant Program,11823828.00
+WOM,Mandatory Fringe Benefits,506973.00
+WOM,Materials & Supplies,31684.00
+WOM,Non-Personnel Services,71864.00
+WOM,Salaries,1346799.00
+WOM,Services Of Other Depts,185394.00

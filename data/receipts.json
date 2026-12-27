@@ -1,0 +1,737 @@
+{
+ "cases": {
+  "hotel-bookings": {
+   "source": "Hotel booking demand datasets, Data in Brief 22, 2019",
+   "url": "https://doi.org/10.1016/j.dib.2018.11.126"
+  },
+  "retail-sales": {
+   "source": "Online Retail, UCI Machine Learning Repository, 2015",
+   "url": "https://archive.ics.uci.edu/dataset/352/online+retail"
+  },
+  "city-budget": {
+   "source": "Budget and Spending datasets, City and County of San Francisco",
+   "url": "https://data.sf.gov/City-Management-and-Ethics/Budget/xdgd-c79v"
+  }
+ },
+ "numbers": {
+  "h-rows": {
+   "case": "hotel-bookings",
+   "title": "Bookings in the file",
+   "show": "119,390",
+   "sql": "119,390",
+   "py": "119,390",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.HotelBooking"
+  },
+  "h-booked": {
+   "case": "hotel-bookings",
+   "title": "Value of all bookings, both hotels",
+   "show": "€42,723,498",
+   "sql": "42,723,497.53",
+   "py": "42,723,497.53",
+   "gap": "0.00",
+   "q": "SELECT SUM(BookedValue) FROM dbo.Booking"
+  },
+  "h-stayed": {
+   "case": "hotel-bookings",
+   "title": "Value of the stays that happened",
+   "show": "€25,996,260",
+   "sql": "25,996,260.41",
+   "py": "25,996,260.41",
+   "gap": "0.00",
+   "q": "SELECT SUM(StayedValue) FROM dbo.Booking"
+  },
+  "h-lost": {
+   "case": "hotel-bookings",
+   "title": "Booked value that never arrived",
+   "show": "€16,727,237",
+   "sql": "16,727,237.12",
+   "py": "16,727,237.12",
+   "gap": "0.00",
+   "q": "SELECT SUM(BookedValue) - SUM(StayedValue) FROM dbo.Booking"
+  },
+  "h-lostpct": {
+   "case": "hotel-bookings",
+   "title": "Share of booked value that never arrived",
+   "show": "39.2%",
+   "sql": "39.15%",
+   "py": "39.15%",
+   "gap": "0.00%",
+   "q": "SELECT 1 - SUM(StayedValue) / SUM(BookedValue) FROM dbo.Booking"
+  },
+  "h-totgap": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, whole period: arrival date minus night slept",
+   "show": "€0",
+   "sql": "0.00",
+   "py": "0.00",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(StayedValue) FROM dbo.Booking WHERE Hotel = 'Resort Hotel')\n     - (SELECT SUM(Revenue) FROM dbo.StayNight WHERE Hotel = 'Resort Hotel')",
+   "ar": "فندق المنتجع، الفترة كلها: بتاريخ الوصول ناقص ليالي المبيت"
+  },
+  "h-janarr": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, January 2016, by arrival date",
+   "show": "€89,289",
+   "sql": "89,289.31",
+   "py": "89,289.31",
+   "gap": "0.00",
+   "q": "SELECT SUM(StayedValue)\nFROM dbo.Booking\nWHERE Hotel = 'Resort Hotel'\n  AND ArrivalDate >= '20160101' AND ArrivalDate < '20160201'"
+  },
+  "h-jannight": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, January 2016, by night slept",
+   "show": "€120,315",
+   "sql": "120,315.21",
+   "py": "120,315.21",
+   "gap": "0.00",
+   "q": "SELECT SUM(Revenue)\nFROM dbo.StayNight\nWHERE Hotel = 'Resort Hotel'\n  AND NightDate >= '20160101' AND NightDate < '20160201'"
+  },
+  "h-jangap": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, January 2016: night slept minus arrival date",
+   "show": "€31,026",
+   "sql": "31,025.90",
+   "py": "31,025.90",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(Revenue) FROM dbo.StayNight\n        WHERE Hotel = 'Resort Hotel'\n          AND NightDate >= '20160101' AND NightDate < '20160201')\n     - (SELECT SUM(StayedValue) FROM dbo.Booking\n        WHERE Hotel = 'Resort Hotel'\n          AND ArrivalDate >= '20160101' AND ArrivalDate < '20160201')",
+   "ar": "فندق المنتجع، يناير 2016: بليالي المبيت ناقص تاريخ الوصول"
+  },
+  "h-janpct": {
+   "case": "hotel-bookings",
+   "title": "How far short the arrival report is, January 2016",
+   "show": "26%",
+   "sql": "25.79%",
+   "py": "25.79%",
+   "gap": "0.00%",
+   "q": "SELECT 1 - (SELECT SUM(StayedValue) FROM dbo.Booking\n            WHERE Hotel = 'Resort Hotel'\n              AND ArrivalDate >= '20160101' AND ArrivalDate < '20160201')\n         / (SELECT SUM(Revenue) FROM dbo.StayNight\n            WHERE Hotel = 'Resort Hotel'\n              AND NightDate >= '20160101' AND NightDate < '20160201')"
+  },
+  "h-decgap": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, December 2015: arrival date minus night slept",
+   "show": "€31,593",
+   "sql": "31,592.86",
+   "py": "31,592.86",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(StayedValue) FROM dbo.Booking\n        WHERE Hotel = 'Resort Hotel'\n          AND ArrivalDate >= '20151201' AND ArrivalDate < '20160101')\n     - (SELECT SUM(Revenue) FROM dbo.StayNight\n        WHERE Hotel = 'Resort Hotel'\n          AND NightDate >= '20151201' AND NightDate < '20160101')"
+  },
+  "h-last7": {
+   "case": "hotel-bookings",
+   "title": "Value cancelled with a week or less to go",
+   "show": "€1,533,487",
+   "sql": "1,533,486.66",
+   "py": "1,533,486.66",
+   "gap": "0.00",
+   "q": "SELECT SUM(BookedValue) FROM dbo.Booking WHERE NoticeDays <= 7"
+  },
+  "h-nonref": {
+   "case": "hotel-bookings",
+   "title": "Bookings marked non-refundable",
+   "show": "14,587",
+   "sql": "14,587",
+   "py": "14,587",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.Booking WHERE DepositType = 'Non Refund'"
+  },
+  "h-nonrefpct": {
+   "case": "hotel-bookings",
+   "title": "Share of non-refundable bookings that were cancelled",
+   "show": "99.4%",
+   "sql": "99.36%",
+   "py": "99.36%",
+   "gap": "0.00%",
+   "q": "SELECT AVG(CASE WHEN Status = 'Canceled' OR Status = 'No-Show'\n                THEN 1.0 ELSE 0 END)\nFROM dbo.Booking\nWHERE DepositType = 'Non Refund'"
+  },
+  "h-groupkeep": {
+   "case": "hotel-bookings",
+   "title": "City hotel, groups: share of booked value that stayed",
+   "show": "31%",
+   "sql": "31.42%",
+   "py": "31.42%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(StayedValue) / SUM(BookedValue)\nFROM dbo.Booking\nWHERE Hotel = 'City Hotel' AND Channel = 'Groups'"
+  },
+  "h-directkeep": {
+   "case": "hotel-bookings",
+   "title": "City hotel, direct bookings: share of booked value that stayed",
+   "show": "78%",
+   "sql": "78.10%",
+   "py": "78.10%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(StayedValue) / SUM(BookedValue)\nFROM dbo.Booking\nWHERE Hotel = 'City Hotel' AND Channel = 'Direct'"
+  },
+  "h-augnaive": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, August: plain average of the rate column",
+   "show": "€186.79",
+   "sql": "186.79",
+   "py": "186.79",
+   "gap": "0.00",
+   "q": "SELECT AVG(DailyRate)\nFROM dbo.Booking\nWHERE Hotel = 'Resort Hotel' AND MONTH(ArrivalDate) = 8"
+  },
+  "h-augrate": {
+   "case": "hotel-bookings",
+   "title": "Resort hotel, August: revenue divided by nights slept",
+   "show": "€174.47",
+   "sql": "174.47",
+   "py": "174.47",
+   "gap": "0.00",
+   "q": "SELECT SUM(StayedValue) / SUM(Nights)\nFROM dbo.Booking\nWHERE Hotel = 'Resort Hotel' AND MONTH(ArrivalDate) = 8\n  AND Status = 'Check-Out'"
+  },
+  "h-nights": {
+   "case": "hotel-bookings",
+   "title": "Nights slept, both hotels",
+   "show": "255,040",
+   "sql": "255,040",
+   "py": "255,040",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.StayNight"
+  },
+  "h-copies": {
+   "case": "hotel-bookings",
+   "title": "Rows that are an exact copy of an earlier row",
+   "show": "31,994",
+   "sql": "31,994",
+   "py": "31,994",
+   "gap": "0",
+   "q": "SELECT COUNT(*) - (SELECT COUNT(*) FROM (\n    SELECT DISTINCT * FROM dbo.HotelBooking_raw) AS d)\nFROM dbo.HotelBooking_raw"
+  },
+  "h-maxrate": {
+   "case": "hotel-bookings",
+   "title": "Highest daily rate in the file, on a cancelled booking",
+   "show": "€5,400",
+   "sql": "5,400.00",
+   "py": "5,400.00",
+   "gap": "0.00",
+   "q": "SELECT MAX(DailyRate) FROM dbo.Booking WHERE Status = 'Canceled'"
+  },
+  "r-rows": {
+   "case": "retail-sales",
+   "title": "Rows in the file",
+   "show": "541,909",
+   "sql": "541,909",
+   "py": "541,909",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.OnlineRetail"
+  },
+  "r-raw": {
+   "case": "retail-sales",
+   "title": "Plain sum of the table",
+   "show": "£9,747,748",
+   "sql": "9,747,747.93",
+   "py": "9,747,747.93",
+   "gap": "0.00",
+   "q": "SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail"
+  },
+  "r-net": {
+   "case": "retail-sales",
+   "title": "Product sales after cancelled orders",
+   "show": "£9,772,004",
+   "sql": "9,772,003.97",
+   "py": "9,772,003.97",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales"
+  },
+  "r-gappct": {
+   "case": "retail-sales",
+   "title": "Gap between the plain sum and the checked figure",
+   "show": "0.2%",
+   "sql": "0.25%",
+   "py": "0.25%",
+   "gap": "0.00%",
+   "q": "SELECT ABS((SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail)\n         / (SELECT SUM(Amount) FROM dbo.ProductSales) - 1)",
+   "ar": "الفرق بين الجمع المباشر والرقم المراجع"
+  },
+  "r-june": {
+   "case": "retail-sales",
+   "title": "June 2011: how far the plain sum is too low",
+   "show": "£32,847",
+   "sql": "32,847.03",
+   "py": "32,847.03",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20110601' AND SaleDate < '20110701')\n     - (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail\n        WHERE InvoiceDate >= '20110601' AND InvoiceDate < '20110701')",
+   "ar": "يونيو 2011: كم ينقص الجمع المباشر عن الصحيح"
+  },
+  "r-nov": {
+   "case": "retail-sales",
+   "title": "November 2011: how far the plain sum is too high",
+   "show": "£34,632",
+   "sql": "34,631.71",
+   "py": "34,631.71",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(Quantity * UnitPrice) FROM dbo.OnlineRetail\n        WHERE InvoiceDate >= '20111101' AND InvoiceDate < '20111201')\n     - (SELECT SUM(Amount) FROM dbo.ProductSales\n        WHERE SaleDate >= '20111101' AND SaleDate < '20111201')"
+  },
+  "r-birds": {
+   "case": "retail-sales",
+   "title": "The largest order, cancelled 12 minutes later",
+   "show": "£168,470",
+   "sql": "168,469.60",
+   "py": "168,469.60",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.ProductSales WHERE InvoiceNo = '581483'"
+  },
+  "r-minutes": {
+   "case": "retail-sales",
+   "title": "Minutes between that order and its cancellation",
+   "show": "12",
+   "sql": "12",
+   "py": "12",
+   "gap": "0",
+   "q": "SELECT DATEDIFF(minute,\n         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = '581483'),\n         (SELECT MIN(InvoiceDate) FROM dbo.OnlineRetail WHERE InvoiceNo = 'C581484'))"
+  },
+  "r-orders": {
+   "case": "retail-sales",
+   "title": "Orders with at least one sale",
+   "show": "19,773",
+   "sql": "19,773",
+   "py": "19,773",
+   "gap": "0",
+   "q": "SELECT COUNT(DISTINCT InvoiceNo) FROM dbo.ProductSales WHERE Amount > 0"
+  },
+  "r-cancel": {
+   "case": "retail-sales",
+   "title": "Cancelled share of everything sold",
+   "show": "4.6%",
+   "sql": "4.64%",
+   "py": "4.64%",
+   "gap": "0.00%",
+   "q": "SELECT -SUM(CASE WHEN Amount < 0 THEN Amount END)\n      / SUM(CASE WHEN Amount > 0 THEN Amount END)\nFROM dbo.ProductSales"
+  },
+  "r-top10": {
+   "case": "retail-sales",
+   "title": "Share of sales from the top 10% of customers",
+   "show": "60%",
+   "sql": "60.32%",
+   "py": "60.32%",
+   "gap": "0.00%",
+   "q": "WITH c AS (\n    SELECT CustomerID, SUM(Amount) AS v FROM dbo.ProductSales\n    WHERE CustomerID IS NOT NULL GROUP BY CustomerID\n), r AS (\n    SELECT v, ROW_NUMBER() OVER (ORDER BY v DESC) AS n,\n           COUNT(*) OVER () AS k FROM c\n)\nSELECT SUM(CASE WHEN n <= ROUND(k * 0.1, 0) THEN v END) / SUM(v) FROM r"
+  },
+  "r-buyers": {
+   "case": "retail-sales",
+   "title": "Customers with a customer number who bought",
+   "show": "4,334",
+   "sql": "4,334",
+   "py": "4,334",
+   "gap": "0",
+   "q": "SELECT COUNT(DISTINCT CustomerID) FROM dbo.ProductSales WHERE Amount > 0"
+  },
+  "r-repeat": {
+   "case": "retail-sales",
+   "title": "Customers who ordered more than once",
+   "show": "2,829",
+   "sql": "2,829",
+   "py": "2,829",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM (\n    SELECT CustomerID FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL\n    GROUP BY CustomerID\n    HAVING COUNT(DISTINCT InvoiceNo) > 1) AS x"
+  },
+  "r-repeatpct": {
+   "case": "retail-sales",
+   "title": "Share of customers who ordered more than once",
+   "show": "65%",
+   "sql": "65.27%",
+   "py": "65.27%",
+   "gap": "0.00%",
+   "q": "WITH c AS (\n    SELECT COUNT(DISTINCT InvoiceNo) AS n FROM dbo.ProductSales\n    WHERE Amount > 0 AND CustomerID IS NOT NULL\n    GROUP BY CustomerID\n)\nSELECT AVG(CASE WHEN n > 1 THEN 1.0 ELSE 0 END) FROM c"
+  },
+  "r-nocust": {
+   "case": "retail-sales",
+   "title": "Share of net sales with no customer number",
+   "show": "15%",
+   "sql": "15.42%",
+   "py": "15.42%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(CASE WHEN CustomerID IS NULL THEN Amount END)\n     / SUM(Amount)\nFROM dbo.ProductSales"
+  },
+  "r-dupval": {
+   "case": "retail-sales",
+   "title": "Value of the repeated rows",
+   "show": "£21,741",
+   "sql": "21,740.98",
+   "py": "21,740.98",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Repeated row'"
+  },
+  "r-post": {
+   "case": "retail-sales",
+   "title": "Postage charged to customers",
+   "show": "£279,462",
+   "sql": "279,462.12",
+   "py": "279,462.12",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Postage'"
+  },
+  "r-amazon": {
+   "case": "retail-sales",
+   "title": "Amazon fees stored as sales",
+   "show": "−£221,520",
+   "sql": "-221,520.50",
+   "py": "-221,520.50",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Amazon fee'"
+  },
+  "r-other": {
+   "case": "retail-sales",
+   "title": "Bad debt, manual entries, bank charges and other rows",
+   "show": "−£103,939",
+   "sql": "-103,938.64",
+   "py": "-103,938.64",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount) FROM dbo.RowKind WHERE Kind = 'Other'"
+  },
+  "r-duprows": {
+   "case": "retail-sales",
+   "title": "Repeated rows removed",
+   "show": "5,268",
+   "sql": "5,268",
+   "py": "5,268",
+   "gap": "0",
+   "q": "SELECT COUNT(*) - (SELECT COUNT(*) FROM (\n    SELECT DISTINCT * FROM dbo.OnlineRetail) AS d)\nFROM dbo.OnlineRetail"
+  },
+  "c-total": {
+   "case": "city-budget",
+   "title": "San Francisco budget, 2023-24",
+   "show": "$14,631,715,548",
+   "sql": "14,631,715,548.00",
+   "py": "14,631,715,548.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CityBudget\nWHERE Side = 'Spending' AND FiscalYear = 2024",
+   "ar": "ميزانية سان فرانسيسكو، 2023-24",
+   "pub": {
+    "v": "14,631,715,548.00",
+    "label": "Signed ordinance No. 144-23, PDF page 15",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15"
+   }
+  },
+  "c-dph": {
+   "case": "city-budget",
+   "title": "Public Health, budget 2023-24",
+   "show": "$3,190,092,002",
+   "sql": "3,190,092,002.00",
+   "py": "3,190,092,002.00",
+   "gap": "0.00",
+   "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'DPH'",
+   "ar": "الصحة العامة، ميزانية 2023-24",
+   "pub": {
+    "v": "3,190,092,002.00",
+    "label": "Signed ordinance No. 144-23, PDF page 14",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+   }
+  },
+  "c-air": {
+   "case": "city-budget",
+   "title": "Airport, budget 2023-24",
+   "show": "$1,305,429,570",
+   "sql": "1,305,429,570.00",
+   "py": "1,305,429,570.00",
+   "gap": "0.00",
+   "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'AIR'",
+   "ar": "المطار، ميزانية 2023-24",
+   "pub": {
+    "v": "1,305,429,570.00",
+    "label": "Signed ordinance No. 144-23, PDF page 14",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+   }
+  },
+  "c-pol": {
+   "case": "city-budget",
+   "title": "Police, budget 2023-24",
+   "show": "$774,911,711",
+   "sql": "774,911,711.00",
+   "py": "774,911,711.00",
+   "gap": "0.00",
+   "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'POL'",
+   "ar": "الشرطة، ميزانية 2023-24",
+   "pub": {
+    "v": "774,911,711.00",
+    "label": "Signed ordinance No. 144-23, PDF page 14",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+   }
+  },
+  "c-fir": {
+   "case": "city-budget",
+   "title": "Fire Department, budget 2023-24",
+   "show": "$511,284,481",
+   "sql": "511,284,481.00",
+   "py": "511,284,481.00",
+   "gap": "0.00",
+   "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'FIR'",
+   "ar": "الإطفاء، ميزانية 2023-24",
+   "pub": {
+    "v": "511,284,481.00",
+    "label": "Signed ordinance No. 144-23, PDF page 14",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=14"
+   }
+  },
+  "c-lib": {
+   "case": "city-budget",
+   "title": "Public Library, budget 2023-24",
+   "show": "$200,254,962",
+   "sql": "200,254,962.00",
+   "py": "200,254,962.00",
+   "gap": "0.00",
+   "q": "SELECT Budget\nFROM dbo.CityDepartmentBudget\nWHERE FiscalYear = 2024 AND DeptCode = 'LIB'",
+   "pub": {
+    "v": "200,254,962.00",
+    "label": "Signed ordinance No. 144-23, PDF page 15",
+    "url": "https://media.api.sf.gov/documents/AAO20FY2023-24202620FY2024-2520-20FINAL2020230731_u1yC7cr.pdf#page=15"
+   }
+  },
+  "c-ot23": {
+   "case": "city-budget",
+   "title": "Police overtime, 2022-23",
+   "show": "$108,373,261",
+   "sql": "108,373,260.90",
+   "py": "108,373,260.90",
+   "gap": "less than $1",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CitySpending\nWHERE DeptCode = 'POL' AND Item = 'Overtime'\n  AND FiscalYear = 2023",
+   "ar": "العمل الإضافي للشرطة، 2022-23",
+   "pub": {
+    "v": "108,373,261.00",
+    "label": "City audit of police overtime, PDF page 17",
+    "url": "https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17"
+   }
+  },
+  "c-ot19": {
+   "case": "city-budget",
+   "title": "Police overtime, 2018-19",
+   "show": "$52,872,460",
+   "sql": "52,872,459.72",
+   "py": "52,872,459.72",
+   "gap": "less than $1",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CitySpending\nWHERE DeptCode = 'POL' AND Item = 'Overtime'\n  AND FiscalYear = 2019",
+   "pub": {
+    "v": "52,872,460.00",
+    "label": "City audit of police overtime, PDF page 17",
+    "url": "https://sfbos.archive.sf.gov/sites/default/files/121224_Performance_Audit_of_Police_Dept_Overtime.pdf#page=17"
+   }
+  },
+  "c-depts": {
+   "case": "city-budget",
+   "title": "Departments compared with the signed ordinance",
+   "show": "53",
+   "sql": "53",
+   "py": "53",
+   "gap": "0",
+   "q": "SELECT COUNT(DISTINCT DeptCode) FROM dbo.CityOrdinance"
+  },
+  "c-diffs": {
+   "case": "city-budget",
+   "title": "Departments that differ from the signed ordinance",
+   "show": "0",
+   "sql": "0",
+   "py": "0",
+   "gap": "0",
+   "q": "SELECT COUNT(*)\nFROM (SELECT DeptCode, SUM(Published) AS Published\n      FROM dbo.CityOrdinance GROUP BY DeptCode) AS o\nLEFT JOIN dbo.CityDepartmentBudget AS b\n       ON b.DeptCode = o.DeptCode AND b.FiscalYear = 2024\nWHERE b.Budget IS NULL OR b.Budget <> o.Published"
+  },
+  "c-pubs": {
+   "case": "city-budget",
+   "title": "Published figures compared: department totals, the city total and police overtime",
+   "show": "89",
+   "sql": "89",
+   "py": "89",
+   "gap": "0",
+   "q": "SELECT (SELECT COUNT(DISTINCT DeptCode) FROM dbo.CityOrdinance)\n     + 1\n     + (SELECT COUNT(*) FROM dbo.CityOvertimeAudit)",
+   "ar": "الأرقام المنشورة التي قارنتها: إجماليات الإدارات، وإجمالي المدينة، والعمل الإضافي للشرطة"
+  },
+  "c-audits": {
+   "case": "city-budget",
+   "title": "Police overtime figures in the city audit",
+   "show": "35",
+   "sql": "35",
+   "py": "35",
+   "gap": "0",
+   "q": "SELECT COUNT(*) FROM dbo.CityOvertimeAudit"
+  },
+  "c-rows": {
+   "case": "city-budget",
+   "title": "Rows in the two public tables, 2018-19 to 2025-26",
+   "show": "445,088",
+   "sql": "445,088",
+   "py": "445,088",
+   "gap": "0",
+   "q": "SELECT (SELECT COUNT(*) FROM dbo.CityBudget)\n     + (SELECT COUNT(*) FROM dbo.CitySpending)"
+  },
+  "c-plain": {
+   "case": "city-budget",
+   "title": "Everything in the spending table, 2023-24",
+   "show": "$21,161,657,066",
+   "sql": "21,161,657,066.09",
+   "py": "21,161,657,066.09",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CitySpending\nWHERE Side = 'Spending' AND FiscalYear = 2024"
+  },
+  "c-plaingap": {
+   "case": "city-budget",
+   "title": "Spending table minus the budget, 2023-24",
+   "show": "$6,529,941,518",
+   "sql": "6,529,941,518.09",
+   "py": "6,529,941,518.09",
+   "gap": "0.00",
+   "q": "SELECT (SELECT SUM(Amount) FROM dbo.CitySpending\n        WHERE Side = 'Spending' AND FiscalYear = 2024)\n     - (SELECT SUM(Amount) FROM dbo.CityBudget\n        WHERE Side = 'Spending' AND FiscalYear = 2024)"
+  },
+  "c-plainpct": {
+   "case": "city-budget",
+   "title": "How far over budget the plain comparison looks, 2023-24",
+   "show": "45%",
+   "sql": "44.63%",
+   "py": "44.63%",
+   "gap": "0.00%",
+   "q": "SELECT (SELECT SUM(Amount) FROM dbo.CitySpending\n        WHERE Side = 'Spending' AND FiscalYear = 2024)\n     / (SELECT SUM(Amount) FROM dbo.CityBudget\n        WHERE Side = 'Spending' AND FiscalYear = 2024) - 1"
+  },
+  "c-held": {
+   "case": "city-budget",
+   "title": "Spending of money the city holds for others, 2023-24",
+   "show": "$3,668,128,894",
+   "sql": "3,668,128,893.82",
+   "py": "3,668,128,893.82",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CitySpending\nWHERE Side = 'Spending' AND FiscalYear = 2024\n  AND HeldForOthers = 'YES'"
+  },
+  "c-adj": {
+   "case": "city-budget",
+   "title": "Negative rows for money moved between departments, 2023-24",
+   "show": "−$3,594,259,577",
+   "sql": "-3,594,259,577.00",
+   "py": "-3,594,259,577.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Amount)\nFROM dbo.CityBudget\nWHERE Side = 'Spending' AND FiscalYear = 2024\n  AND Kind = 'Transfer Adjustment - Uses'"
+  },
+  "c-paybud": {
+   "case": "city-budget",
+   "title": "Pay and benefits, budget 2023-24",
+   "show": "$6,684,633,220",
+   "sql": "6,684,633,220.00",
+   "py": "6,684,633,220.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Budget)\nFROM dbo.CityPay\nWHERE FiscalYear = 2024"
+  },
+  "c-payact": {
+   "case": "city-budget",
+   "title": "Pay and benefits, spent 2023-24",
+   "show": "$6,730,119,401",
+   "sql": "6,730,119,400.68",
+   "py": "6,730,119,400.68",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent)\nFROM dbo.CityPay\nWHERE FiscalYear = 2024"
+  },
+  "c-paypct": {
+   "case": "city-budget",
+   "title": "Pay and benefits over budget, 2023-24",
+   "show": "0.7%",
+   "sql": "0.68%",
+   "py": "0.68%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(Spent) / SUM(Budget) - 1\nFROM dbo.CityPay\nWHERE FiscalYear = 2024",
+   "ar": "تجاوز الأجور والمزايا للميزانية، 2023-24"
+  },
+  "c-otbud": {
+   "case": "city-budget",
+   "title": "Overtime, budget 2023-24",
+   "show": "$252,586,812",
+   "sql": "252,586,812.00",
+   "py": "252,586,812.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024"
+  },
+  "c-otact": {
+   "case": "city-budget",
+   "title": "Overtime, spent 2023-24",
+   "show": "$424,720,639",
+   "sql": "424,720,638.51",
+   "py": "424,720,638.51",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024"
+  },
+  "c-otgap": {
+   "case": "city-budget",
+   "title": "Overtime over budget, 2023-24, in dollars",
+   "show": "$172,133,827",
+   "sql": "172,133,826.51",
+   "py": "172,133,826.51",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent) - SUM(Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024"
+  },
+  "c-otpct": {
+   "case": "city-budget",
+   "title": "Overtime over budget, 2023-24, as a share of the budget",
+   "show": "68%",
+   "sql": "68.15%",
+   "py": "68.15%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(Spent) / SUM(Budget) - 1\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024",
+   "ar": "تجاوز العمل الإضافي للميزانية، 2023-24"
+  },
+  "c-otherpay": {
+   "case": "city-budget",
+   "title": "Salaries and benefits under budget, 2023-24",
+   "show": "$126,647,646",
+   "sql": "126,647,645.83",
+   "py": "126,647,645.83",
+   "gap": "0.00",
+   "q": "SELECT SUM(Budget) - SUM(Spent)\nFROM dbo.CityPay\nWHERE PayType <> 'Overtime' AND FiscalYear = 2024"
+  },
+  "c-top4": {
+   "case": "city-budget",
+   "title": "Share of the overtime gap from Police, Sheriff, Public Health and Transportation, 2023-24",
+   "show": "81%",
+   "sql": "81.49%",
+   "py": "81.49%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(CASE WHEN DeptCode IN ('POL','SHF','DPH','MTA')\n                THEN Spent - Budget ELSE 0 END)\n     / SUM(Spent - Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024"
+  },
+  "c-ot8": {
+   "case": "city-budget",
+   "title": "Overtime over budget, 2018-19 to 2025-26, in dollars",
+   "show": "$961,671,625",
+   "sql": "961,671,625.45",
+   "py": "961,671,625.45",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent) - SUM(Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime'"
+  },
+  "c-ot26": {
+   "case": "city-budget",
+   "title": "Overtime over budget, 2025-26, as a share of the budget",
+   "show": "27%",
+   "sql": "27.33%",
+   "py": "27.33%",
+   "gap": "0.00%",
+   "q": "SELECT SUM(Spent) / SUM(Budget) - 1\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2026"
+  },
+  "c-polbud": {
+   "case": "city-budget",
+   "title": "Police overtime, budget 2023-24",
+   "show": "$56,409,702",
+   "sql": "56,409,702.00",
+   "py": "56,409,702.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024\n  AND DeptCode = 'POL'"
+  },
+  "c-polact": {
+   "case": "city-budget",
+   "title": "Police overtime, spent 2023-24",
+   "show": "$132,102,799",
+   "sql": "132,102,799.33",
+   "py": "132,102,799.33",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024\n  AND DeptCode = 'POL'"
+  },
+  "c-evbud": {
+   "case": "city-budget",
+   "title": "Budget for police overtime at private events, 2023-24",
+   "show": "$2,678,030",
+   "sql": "2,678,030.00",
+   "py": "2,678,030.00",
+   "gap": "0.00",
+   "q": "SELECT SUM(Budget)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024\n  AND DeptCode = 'POL'\n  AND Fund = 'SR Police Law Enforcement Svcs'"
+  },
+  "c-polevents": {
+   "case": "city-budget",
+   "title": "Police overtime for private events, 2023-24",
+   "show": "$20,910,457",
+   "sql": "20,910,456.71",
+   "py": "20,910,456.71",
+   "gap": "0.00",
+   "q": "SELECT SUM(Spent)\nFROM dbo.CityPay\nWHERE PayType = 'Overtime' AND FiscalYear = 2024\n  AND DeptCode = 'POL'\n  AND Fund = 'SR Police Law Enforcement Svcs'"
+  }
+ }
+}

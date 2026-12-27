@@ -1,0 +1,55 @@
+department_code,department,pdf_page,published_total
+ADP,Adult Probation,14,58116740
+CRT,Superior Court,14,32781944
+DAT,District Attorney,14,89560041
+DEM,Emergency Management,14,138774182
+DPA,Department Of Police Accountability,14,9970353
+FIR,Fire Department,14,511284481
+JUV,Juvenile Probation,14,48967777
+PDR,Public Defender,14,52610099
+POL,Police,14,774911711
+SDA,Sheriff's Department Office of Inspector General,14,1756728
+SHF,Sheriff,14,291014602
+AIR,Airport Commission,14,1305429570
+BOA,Board Of Appeals,14,1143037
+DBI,Building Inspection,14,86103574
+DPW,Public Works,14,453229178
+ECN,Economic And Workforce Development,14,158081988
+MTA,Municipal Transportation Agency,14,1472760301
+PRT,Port,14,150125276
+PUC,Public Utilities Commission,14,1788497463
+CHF,Children; Youth & Their Families,14,342170691
+CSS,Child Support Services,14,13666530
+DEC,Dept of Early Childhood,14,345483726
+ENV,Environment,14,32317937
+HOM,Homelessness And Supportive Housing,14,713292581
+HRC,Human Rights Commission,14,21523406
+HSA,Human Services,14,1191048628
+MYR,Mayor,14,190323317
+RNT,Rent Arbitration Board,14,17725223
+WOM,Status Of Women,14,13966542
+DPH,Public Health,14,3190092002
+AAM,Asian Art Museum,15,11412118
+ART,Arts Commission,15,42741948
+FAM,Fine Arts Museum,15,23247361
+LIB,Public Library,15,200254962
+LLB,Law Library,15,1794860
+REC,Recreation And Park Commission,15,263100390
+SCI,Academy Of Sciences,15,7460485
+WAR,War Memorial,15,37645417
+ADM,General Services Agency - City Admin,15,596531211
+ASR,Assessor / Recorder,15,37177891
+BOS,Board Of Supervisors,15,23606605
+CAT,City Attorney,15,108739568
+CON,Controller,15,83981973
+CPC,City Planning,15,58697834
+CSC,Civil Service Commission,15,1511609
+ETH,Ethics Commission,15,7537872
+HRD,Human Resources,15,150759857
+HSS,Health Service System,15,13862082
+MYR,Mayor,15,10722635
+REG,Elections,15,22942949
+RET,Retirement System,15,51469503
+TIS,General Services Agency - Technology,15,166313253
+TTX,Treasurer/Tax Collector,15,50557260
+GEN,General City Responsibility,15,1830274079

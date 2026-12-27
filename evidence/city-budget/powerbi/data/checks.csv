@@ -1,0 +1,10 @@
+No,Check,Expected,Compared With
+1,"Pay rows loaded, against rows in the file",1180,File
+2,"Whole budget, 2023-24",14631715548.00,"Signed ordinance, page 15"
+3,Departments that differ from the ordinance,0,"Signed ordinance, pages 14 and 15"
+4,"Pay and benefits, budget 2023-24",6684633220.00,SQL Server
+5,"Pay and benefits, spent 2023-24",6730119400.68,SQL Server
+6,"Overtime, budget 2023-24",252586812.00,SQL Server
+7,"Overtime, spent 2023-24",424720638.51,SQL Server
+8,"Overtime over budget, all years",961671625.45,SQL Server
+9,"Police overtime, spent 2022-23",108373261.00,"City audit, page 17"

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why the hotel’s January was €31,026 short | Khaled Hasan</title>
+  <meta name="description" content="A live dashboard on 119,390 real hotel bookings. Two correct reports, one month, and a €31,026 gap between them, explained with the SQL and the checks.">
+  <link rel="canonical" href="https://smartdatavisions.online/work/hotel-bookings/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartdatavisions.online/work/hotel-bookings/">
+  <meta property="og:site_name" content="Khaled Hasan">
+  <meta property="og:title" content="Why the hotel’s January was €31,026 short | Khaled Hasan">
+  <meta property="og:description" content="A live dashboard on 119,390 real hotel bookings. Two correct reports, one month, and a €31,026 gap between them, explained with the SQL and the checks.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og-hotel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/hotel.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Khaled Hasan</a>
+  <a href="/#work">Work</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="/#services">Services</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/#about">About</a>
+  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="talk" href="/#contact">Contact</a>
+</nav>
+<main id="main">
+<section style="padding-bottom: 40px">
+  <div class="wrap">
+    <h1>January was <a class="n" href="/evidence/#h-jangap" data-r="h-jangap">€31,026</a> short, and both reports were right</h1>
+    <div class="two" style="margin-top: 32px">
+      <p class="lead">A resort hotel in Portugal took <a class="n" href="/evidence/#h-janarr" data-r="h-janarr">€89,289</a> in January 2016 if you count guests by the day they arrived. Count the nights they slept there and January is <a class="n" href="/evidence/#h-jannight" data-r="h-jannight">€120,315</a>.</p>
+      <p>New Year guests arrived in December, so the first report puts all their money in December. The two reports agree over the whole period and disagree every single month. Switch between them below. I would settle this question with a hotel before drawing any chart.</p>
+    </div>
+  </div>
+</section>
+<section class="dash">
+  <div class="wrap">
+    <p id="load" role="status">Loading 119,390 bookings…</p>
+    <div id="board" hidden>
+      <div class="filters">
+        <div class="grp">Count revenue by<div class="seg" id="f-by" role="group" aria-label="Count revenue by"><button type="button" data-v="arrival" aria-pressed="true">Arrival date</button><button type="button" data-v="night" aria-pressed="false">Night slept</button></div></div>
+        <div class="grp">Hotel<div class="seg" id="f-hotel" role="group" aria-label="Hotel"><button type="button" data-v="1" aria-pressed="true">Resort</button><button type="button" data-v="0" aria-pressed="false">City</button><button type="button" data-v="-1" aria-pressed="false">Both</button></div></div>
+        <label>From<select id="f-from"></select></label>
+        <label>To<select id="f-to"></select></label>
+        <label>Channel<select id="f-ch"></select></label>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="cards">
+        <figure class="card wide">
+          <figcaption><h2>Revenue by month</h2><div class="key"><span><i style="--c: var(--blue)"></i>The method you picked</span><span><i class="ln" style="--c: var(--ink)"></i>The other method</span></div></figcaption>
+          <svg class="plot" id="c-month" role="group" aria-label="Revenue by month, two methods"></svg>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>How much of the booked money stayed</h2><div class="key"><span><i style="--c: var(--blue)"></i>Stayed</span><span><i style="--c: var(--red)"></i>Cancelled</span><span><i style="--c: var(--ink)"></i>No-show</span></div></figcaption>
+          <div class="rows" id="c-fate"></div>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>Notice given before cancelling</h2><p class="s">Value of cancelled bookings. A week or less is in red.</p></figcaption>
+          <div class="rows" id="c-notice"></div>
+        </figure>
+        <figure class="card wide">
+          <figcaption><h2>Rooms occupied every night</h2><p class="s">One square per night. Darker means fuller. Only the hotel filter changes it.</p></figcaption>
+          <div id="c-days"></div>
+        </figure>
+      </div>
+      <details><summary>See both methods month by month</summary><div class="scroll"><table id="t-month"></table></div></details>
+    </div>
+    <p class="s" style="margin-top: 16px">This dashboard is a web page, so it opens without a Power BI account. For clients I build in Power BI.</p>
+    <noscript><p>The dashboard needs JavaScript. Everything below works without it.</p></noscript>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What I would tell the owner</h2>
+    <div class="finds">
+      <div><a class="n" href="/evidence/#h-lostpct" data-r="h-lostpct">39.2%</a><p>of booked value never arrived. <a class="n" href="/evidence/#h-lost" data-r="h-lost">€16.7M</a> of <a class="n" href="/evidence/#h-booked" data-r="h-booked">€42.7M</a> was cancelled or a no-show.</p></div>
+      <div><a class="n" href="/evidence/#h-last7" data-r="h-last7">€1.53M</a><p>was cancelled with a week or less to go, when the room is hardest to sell again.</p></div>
+      <div><a class="n" href="/evidence/#h-groupkeep" data-r="h-groupkeep">31%</a><p>is all that stayed of the value groups booked at the city hotel. Direct bookings there kept <a class="n" href="/evidence/#h-directkeep" data-r="h-directkeep">78%</a>.</p></div>
+      <div><a class="n" href="/evidence/#h-augrate" data-r="h-augrate">€174.47</a><p>is the resort’s real August rate per night. Average the rate column instead and you get <a class="n" href="/evidence/#h-augnaive" data-r="h-augnaive">€186.79</a>.</p></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap">
+    <h2>Traps in this data</h2>
+    <div class="traps">
+      <div><h3>“Non-refundable” bookings that were nearly all cancelled</h3><p><a class="n" href="/evidence/#h-nonref" data-r="h-nonref">14,587</a> bookings carry that label, and <a class="n" href="/evidence/#h-nonrefpct" data-r="h-nonrefpct">99.4%</a> of them were cancelled or never came. A field that behaves like this does not mean what its name says. I kept it out of every chart, and the hotel would have to explain it first.</p></div>
+      <div><h3>Copies that must stay</h3><p><a class="n" href="/evidence/#h-copies" data-r="h-copies">31,994</a> rows are exact copies of an earlier row. In the <a href="/work/retail-sales/">shop data</a> I removed copies. Here I kept them: the file has no booking number, groups book many identical rooms, and the published paper counts every row.</p></div>
+      <div><h3>One night at €5,400</h3><p>The highest daily rate in the file is <a class="n" href="/evidence/#h-maxrate" data-r="h-maxrate">€5,400</a>, on a booking that was cancelled. It never touches revenue, but it lifts any average that forgets to leave cancelled bookings out.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap two">
+    <div>
+      <h2 id="definition">The query that settles it</h2>
+      <p style="margin-top: 20px">One row per night slept, so a stay from 30 December to 3 January gives two nights to each month.</p>
+      <pre tabindex="0">CREATE OR ALTER VIEW dbo.StayNight AS
+SELECT b.BookingKey, b.Hotel, b.Channel,
+       DATEADD(day, n.value, b.ArrivalDate) AS NightDate,
+       b.DailyRate AS Revenue
+FROM dbo.HotelBooking AS b
+CROSS APPLY GENERATE_SERIES(0, b.Nights - 1) AS n
+WHERE b.Status = 'Check-Out'
+  AND b.Nights &gt; 0;</pre>
+    </div>
+    <div>
+      <h2 id="checks">Checked before you saw it</h2>
+      <p style="margin-top: 20px">Run on SQL Server 2025. I also broke it in six ways to make sure these checks can fail. <a href="/evidence/#broken">See everything I broke.</a></p>
+      <div class="scroll"><table class="stack">
+<thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col" class="r">Expected</th><th scope="col" class="r">Found</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td data-l="No." class="num">1</td><td data-l="Check">Rows loaded, against rows in the file</td><td class="r" data-l="Expected">119,390</td><td class="r" data-l="Found">119,390</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">2</td><td data-l="Check">Resort hotel rows, against the published paper</td><td class="r" data-l="Expected">40,060</td><td class="r" data-l="Found">40,060</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">3</td><td data-l="Check">City hotel rows, against the published paper</td><td class="r" data-l="Expected">79,330</td><td class="r" data-l="Found">79,330</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">4</td><td data-l="Check">Stayed + cancelled + no-show, against all booked value</td><td class="r" data-l="Expected">42,723,497.53</td><td class="r" data-l="Found">42,723,497.53</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">5</td><td data-l="Check">Revenue by night, against revenue by arrival date</td><td class="r" data-l="Expected">25,996,260.41</td><td class="r" data-l="Found">25,996,260.41</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">6</td><td data-l="Check">Night rows, against the nights on each stay</td><td class="r" data-l="Expected">255,040</td><td class="r" data-l="Found">255,040</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">7</td><td data-l="Check">Cancellations dated after the arrival date</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+<tr><td data-l="No." class="num">8</td><td data-l="Check">Bookings without a hotel, channel or status</td><td class="r" data-l="Expected">0</td><td class="r" data-l="Found">0</td><td data-l="Result"><span class="pass">Pass</span></td></tr>
+</tbody></table></div>
+    </div>
+  </div>
+</section>
+<section class="paper">
+  <div class="wrap two">
+    <div>
+      <h2>Take it apart yourself</h2>
+      <ul class="filelist">
+        <li><a href="/evidence/hotel-bookings/01_load.sql">01_load.sql</a><span>Loads the original file</span></li>
+        <li><a href="/evidence/hotel-bookings/02_views.sql">02_views.sql</a><span>The two definitions of revenue</span></li>
+        <li><a href="/evidence/hotel-bookings/03_checks.sql">03_checks.sql</a><span>The eight checks above</span></li>
+        <li><a href="/evidence/hotel-bookings/04_dashboard.sql">04_dashboard.sql</a><span>The data behind this page</span></li>
+        <li><a href="/evidence/hotel-bookings/05_figures.sql">05_figures.sql</a><span>One query for each highlighted number</span></li>
+        <li><a href="/evidence/hotel-bookings/06_break.sql">06_break.sql</a><span>Damages the data on purpose to prove the checks work</span></li>
+        <li><a href="/evidence/hotel-bookings/check.py">check.py</a><span>The same numbers again in Python, from the original file</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it cannot tell you</h2>
+      <ul style="margin-top: 20px">
+        <li>Revenue here is nights times the daily rate. Food, spa and other sales are not in the file.</li>
+        <li>The file does not name a currency. The hotels are in Portugal, so I show euros.</li>
+        <li>It covers arrivals from July 2015 to August 2017. Guests who were already in the hotel on 1 July 2015 are missing, so the first month is short in the night view.</li>
+        <li>The two hotels are real. Their names were removed before the data was published.</li>
+      </ul>
+      <p class="s">Data: Antonio, de Almeida and Nunes, <a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand datasets</a>, Data in Brief 22, 2019, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I summarised it as described above. The analysis is mine and nobody at the hotels ordered it.</p>
+      <p style="margin-top: 28px"><a class="btn" href="/?need=fix#contact">Two of your reports disagree?</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Khaled Hasan, Cairo</span>
+  <a href="/work/city-budget/">City budget</a>
+  <a href="/work/hotel-bookings/">Hotel bookings</a>
+  <a href="/work/retail-sales/">Online shop</a>
+  <a href="/tools/compare/">Free checker</a>
+  <a href="/zoho-analytics-to-power-bi/">Zoho to Power BI</a>
+  <a href="/evidence/">Evidence</a>
+  <a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a>
+  <a href="https://github.com/khaled-hasan-hasan">GitHub</a>
+</footer>
+</body>
+</html>
