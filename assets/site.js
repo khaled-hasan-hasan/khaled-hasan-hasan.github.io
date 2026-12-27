@@ -93,6 +93,14 @@
     show(paper, '');
   }
 
+  /* The AI section: the receipt is already in the page. */
+  function slip(t) {
+    const paper = el('div', null, 'rc');
+    paper.append(shut(), t.content.cloneNode(true));
+    paper.querySelector('h2').id = 'rc-h';
+    show(paper, '');
+  }
+
   async function file(a) {
     const text = await fetch(a.href).then(r => {
       if (!r.ok) throw r.status;
@@ -117,9 +125,11 @@
   document.addEventListener('click', async e => {
     const a = e.target.closest?.('a[href]');
     if (!a || a.download || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const code = a.origin === location.origin && /^\/evidence\/.+\.(sql|py|sh|csv)$/.test(a.pathname);
-    if (!code && !a.dataset.r) return;
+    const code = a.origin === location.origin && /^\/evidence\/.+\.(sql|py|sh|csv)$/.test(a.pathname),
+      ready = a.dataset.slip && document.getElementById(a.dataset.slip);
+    if (!code && !a.dataset.r && !ready) return;
     e.preventDefault();
+    if (ready) return slip(ready);
     try {
       if (code) return await file(a);
       data ??= await fetch('/data/receipts.json').then(r => {
