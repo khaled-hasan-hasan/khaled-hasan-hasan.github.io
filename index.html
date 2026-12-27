@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khaled Hasan</title>
-<meta name="description" content="Khaled Hasan is a data analyst in Cairo who builds Power BI reports on SQL Server and moves dashboards from Zoho Analytics to Power BI.">
+<title>Khaled Hasan | Power BI reports and Zoho Analytics migration</title>
+<meta name="description" content="Khaled Hasan, a data analyst in Cairo, builds Power BI reports on SQL Server and moves dashboards from Zoho Analytics to Power BI.">
+<link rel="canonical" href="https://smartdatavisions.online/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://smartdatavisions.online/"><meta property="og:site_name" content="Khaled Hasan">
+<meta property="og:title" content="Power BI reports on SQL Server, checked against the source"><meta property="og:description" content="Khaled Hasan, a data analyst in Cairo, builds Power BI reports on SQL Server and moves dashboards from Zoho Analytics to Power BI.">
+<meta property="og:image" content="https://smartdatavisions.online/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Khaled Hasan. Power BI reports on SQL Server, checked against the source.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Khaled Hasan","url":"https://smartdatavisions.online/","jobTitle":"Data Analyst","email":"mailto:khaled.habdo@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"knowsLanguage":["ar","en"],"knowsAbout":["Power BI","DAX","SQL Server","Zoho Analytics","Microsoft Fabric"],"sameAs":["https://www.linkedin.com/in/khaled-hasan-abdo","https://github.com/khaled-hasan-hasan"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#5a606c,#a5acb9);--line:light-dark(#d5d8de,#323844);--red:light-dark(#c1121f,#ff6b73);--blue:light-dark(#0b4f8a,#7db8ee)}
@@ -10,36 +18,48 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Literata,Georgia,serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
 h1,h2,h3{font-weight:600;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(33px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;line-height:1.25}
-p{margin:0 0 14px;max-width:66ch}a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,.shots:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.shots:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 small,.s{font-size:15px;color:var(--soft)}
+.btn{display:inline-block;font:inherit;font-weight:600;min-height:48px;padding:11px 20px;border:1px solid var(--red);background:var(--red);color:light-dark(#fff,#0f1217);text-decoration:none;cursor:pointer}.nw{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 
 <style>
 nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-nav b{margin-right:auto;font-weight:600;font-size:19px}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
+nav b{margin-right:auto;font-weight:600;font-size:19px}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}nav .talk{border:1px solid var(--ink);padding:9px 16px}
 #top{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(36px,5vw,64px)}
 .hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
-.hero header{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}.hero header p{font-size:19px;margin:0}
+.hero header{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start}.hero header p{font-size:19px;margin:0}.hero .act{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
 #chart{width:100%;height:clamp(300px,36vw,420px);display:block}#chart text{font:400 14px Literata,Georgia,serif;fill:var(--ink)}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:10px}
 .seg{display:flex;border:1px solid var(--ink)}.seg button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ctl label{flex:1 1 240px;font-size:16px}.ctl input{display:block;width:100%;height:28px;margin:4px 0 0;accent-color:var(--red)}
 .read{border-top:3px solid var(--ink);padding-top:16px}.read div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 .read b{display:block;font-weight:600;font-size:clamp(40px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums}.read #full{color:var(--soft)}.read p{margin:8px 0 0;font-size:16px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero header{gap:14px}.hero header p{font-size:18px}nav b{flex-basis:100%}nav{gap:0 22px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero header{gap:14px}.hero header p{font-size:18px}nav b,nav .talk{order:-1}nav{gap:4px 12px}nav a:not(.talk){font-size:16px}nav::after{content:"";order:-1;flex-basis:100%}}
 </style>
-<nav aria-label="Main"><b>Khaled Hasan</b><a href="#migration">Migration</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><b>Khaled Hasan</b><a href="#services">Services</a><a href="#migration">Migration</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="talk" href="#contact">Contact</a></nav>
 <main>
 <section class="band" id="top"><div class="hero">
 <header><h1>Power BI reports on SQL Server, checked against the source</h1>
-<p>I’m Khaled Hasan, a data analyst in Cairo. I work remotely for a US company, moving its dashboards from Zoho Analytics to Power BI.</p></header>
+<div><p>I’m Khaled Hasan, a data analyst in Cairo. I work remotely for a US company, moving its dashboards from Zoho Analytics to Power BI.</p><div class="act"><a class="btn" href="#contact">Tell me about your dashboard</a><a href="#projects">See my projects</a></div></div></header>
 <figure style="margin:0"><svg id="chart" role="img" aria-label="Sales this year and last year, by period"></svg>
 <div class="ctl"><div class="seg" id="seg" role="group" aria-label="Period"><button id="p-m" data-p="m" aria-pressed="true">Month</button><button id="p-q" data-p="q" aria-pressed="false">Quarter</button><button id="p-y" data-p="y" aria-pressed="false">Year</button></div>
 <label for="day">Data up to <strong id="date"></strong><input id="day" type="range" min="20" max="365" value="227"></label></div></figure>
 <div class="read"><div><b id="same"></b><p>This year against last year, both cut at the same day. This is the number to report.</p></div>
 <div><b id="full"></b><p>What the card says if last year is left whole. Drag the date to see how far off it gets.</p></div><small>Sample data</small></div>
 </div></section>
+
+<style>
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,52px);margin-top:36px}
+.offers article{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:0;border-top:3px solid var(--ink);padding-top:16px}.offers h3{font-size:23px;margin-bottom:12px}.offers p{font-size:16px}
+#services{border-top:1px solid var(--line)}
+@media(max-width:900px){.offers{grid-template-columns:minmax(0,1fr)}.offers article{display:block}}
+</style>
+<section class="band" id="services"><h2>What I can do for you</h2>
+<div class="offers"><article><h3>Move your dashboards to Power BI</h3><p>For teams leaving Zoho Analytics. I rebuild each page in Power BI and keep the logic behind every number.</p><p><strong>You get</strong> the Power BI report, the SQL views under it, and a table comparing old and new figures.</p><p><a href="#contact" data-need="Move dashboards to Power BI">Ask about a move</a></p></article>
+<article><h3>Build a report on your SQL Server data</h3><p>For teams still pulling numbers by hand. We agree on the questions first, then I build the model and the pages.</p><p><strong>You get</strong> a Power BI report your team can filter, with measures written so someone else can maintain them.</p><p><a href="#contact" data-need="Build a new Power BI report">Ask about a new report</a></p></article>
+<article><h3>Find out why the numbers don’t match</h3><p>For reports that disagree with the system they came from. I trace each figure back through the DAX and SQL.</p><p><strong>You get</strong> the cause of each difference in plain words, and the corrected measure or query.</p><p><a href="#contact" data-need="Fix numbers that don’t match">Ask about a fix</a></p></article></div></section>
 
 <style>
 #migration{background:light-dark(#0b4f8a,#0c2c4a);color:#fff}#migration .s{color:#d3e3f2}
@@ -76,9 +96,9 @@ RETURN
 <section class="band" id="projects"><h2>Projects you can open</h2>
 <article class="proj"><div><h3>Examination management system</h3><p class="s" style="margin-top:8px">ITI team project, 2025</p><p>A SQL Server exam database of 24 tables, a galaxy-schema warehouse beside it, and Power BI dashboards on top.</p>
 <ul><li>SSIS packages load the warehouse</li><li>SSRS reports run from stored procedures</li><li>A Flask web app runs and grades the exams</li></ul><p><a href="https://github.com/khaled-hasan-hasan/ITI-Examination-System">See the code on GitHub</a></p><small>The dashboards show generated sample data.</small></div>
-<div><div class="shots" id="shots" tabindex="0" aria-label="Dashboard screenshots"></div><div class="go"><button id="prev">Previous</button><button id="next">Next</button></div></div></article>
+<div><div class="shots" id="shots" tabindex="0" aria-label="Dashboard screenshots"><figure><img src="img/summary.webp" width="1400" height="679" alt="Power BI dashboard. Summary page: students, instructors and branches" loading="lazy"><figcaption>Summary page: students, instructors and branches</figcaption></figure><figure><img src="img/questions.webp" width="1400" height="679" alt="Power BI dashboard. Question accuracy by difficulty and department" loading="lazy"><figcaption>Question accuracy by difficulty and department</figcaption></figure><figure><img src="img/attendance.webp" width="1400" height="679" alt="Power BI dashboard. Attendance rate by track, city and date" loading="lazy"><figcaption>Attendance rate by track, city and date</figcaption></figure><figure><img src="img/courses.webp" width="1400" height="679" alt="Power BI dashboard. Course portfolio by department and difficulty" loading="lazy"><figcaption>Course portfolio by department and difficulty</figcaption></figure><figure><img src="img/operations.webp" width="1400" height="679" alt="Power BI dashboard. Class use and branch workload" loading="lazy"><figcaption>Class use and branch workload</figcaption></figure><figure><img src="img/students.webp" width="1400" height="679" alt="Power BI dashboard. Student numbers, cities and graduation over time" loading="lazy"><figcaption>Student numbers, cities and graduation over time</figcaption></figure></div><div class="go"><button id="prev">Previous</button><button id="next">Next</button></div></div></article>
 <article class="proj"><div><h3>Credit card fraud detection</h3><p class="s" style="margin-top:8px">Python and scikit-learn, 2025</p><p>Fraud is rare, so accuracy says little. I compared four model types on how well they find the fraud cases themselves.</p><p>A small neural network did best on data none of the models had seen.</p><p><a href="https://github.com/khaled-hasan-hasan/Credit_Card_Fraud_Detection">See the code on GitHub</a></p></div>
-<div><p><strong>F1 score on the fraud class, test data</strong></p><div class="bars" id="bars"></div>
+<div><p><strong>F1 score on the fraud class, test data</strong></p><div class="bars"><div><span>Neural network</span><i class="hi" style="width:85%">0.85</i></div><div><span>Random forest</span><i style="width:83%">0.83</i></div><div><span>Logistic regression</span><i style="width:81%">0.81</i></div><div><span>Linear discriminant</span><i style="width:79%">0.79</i></div></div>
 <div class="trade"><div><b>80 of 97</b><p>Frauds the neural network caught in the test data.</p></div><div><b>11</b><p>False alarms it raised, across about 57,000 transactions.</p></div></div></div></article></section>
 
 <style>
@@ -87,15 +107,25 @@ RETURN
 dl{margin:0;border-top:3px solid var(--ink)}dl div{padding:13px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:2px 0 0;font-size:16px}
 @media(max-width:760px){.cols,.job{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="experience"><h2>Experience and certifications</h2><div class="cols"><div id="jobs"></div>
-<dl><div><dt>Fabric Analytics Engineer Associate (DP-600)</dt><dd><a href="https://learn.microsoft.com/en-gb/users/07371517/credentials/cbedc39900d7587c">Microsoft, 2026</a></dd></div><div><dt>Power BI Data Analyst Associate (PL-300)</dt><dd>Microsoft, 2025</dd></div><div><dt>Associate Data Analyst in SQL</dt><dd><a href="https://www.datacamp.com/statement-of-accomplishment/track/86b8751d25529b137fec68df1faca6491e0706c1?raw=1">DataCamp, 2025</a></dd></div><div><dt>Google Data Analytics Professional Certificate</dt><dd><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/5XBHN76GQQFR">Coursera, 2024</a></dd></div>
+<section class="band" id="experience"><h2>Experience and certifications</h2><div class="cols"><div><div class="job"><span class="s">Feb 2026 to now</span><div><h3>Jr. Data Analyst, contract</h3><p>Pulse, Ohio, USA (remote)</p><p>Power BI migration, SQL Server views, DAX measures, and a daily Python load of client sales files.</p></div></div><div class="job"><span class="s">Jan 2026</span><div><h3>BI Analyst</h3><p>Ibnsina Pharma, Cairo</p></div></div><div class="job"><span class="s">2025</span><div><h3>Power BI Developer Track</h3><p>Information Technology Institute (ITI), 4 months</p><p>BI development, ETL design, data warehousing and DAX.</p></div></div><div class="job"><span class="s">In progress</span><div><h3>MSc in Data Science</h3><p>Cairo University</p></div></div><div class="job"><span class="s">2023</span><div><h3>BSc in Computer Science</h3><p>Tanta University, grade: Very Good</p></div></div></div>
+<dl><div><dt>Fabric Analytics Engineer Associate <span class="nw">(DP-600)</span></dt><dd><a href="https://learn.microsoft.com/en-gb/users/07371517/credentials/cbedc39900d7587c">Microsoft, 2026</a></dd></div><div><dt>Power BI Data Analyst Associate <span class="nw">(PL-300)</span></dt><dd>Microsoft, 2025</dd></div><div><dt>Associate Data Analyst in SQL</dt><dd><a href="https://www.datacamp.com/statement-of-accomplishment/track/86b8751d25529b137fec68df1faca6491e0706c1?raw=1">DataCamp, 2025</a></dd></div><div><dt>Google Data Analytics Professional Certificate</dt><dd><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/5XBHN76GQQFR">Coursera, 2024</a></dd></div>
 <div><dt>Tools I use</dt><dd>Power BI, DAX, TMDL, Power Query, Microsoft Fabric, SQL Server, SSIS, SSRS, Zoho Analytics, Python, Azure DevOps, Git</dd></div></dl></div></section>
 
 <style>
 #contact{background:light-dark(#c1121f,#7d0f18);color:#fff}#contact a{color:#fff}.mail{display:inline-block;font-size:clamp(23px,4.2vw,46px);font-weight:600;line-height:1.2;margin:18px 0 22px;overflow-wrap:anywhere}
+.ask{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:30px;align-items:start}.ask .mail{font-size:clamp(20px,2.3vw,29px);margin:0 0 12px}
+#contact form{display:grid;gap:16px}#contact label{font-weight:600}#contact input,#contact select,#contact textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-weight:400;min-height:48px;color:#10131a;background:#fff;border:1px solid #fff;border-radius:0;color-scheme:light}#contact textarea{min-height:132px;resize:vertical}
+#contact :focus-visible{outline:3px solid #fff;outline-offset:3px}#contact .btn{background:#fff;color:#8f0c16;border-color:#fff}#contact .alt{background:none;color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px}#contact [role=status]{margin:0;min-height:1.55em}
+@media(max-width:760px){.ask{grid-template-columns:minmax(0,1fr)}.row .btn{flex:1 1 100%}}
 .links{display:flex;flex-wrap:wrap;gap:4px 30px}.links a{padding:10px 0}
 </style>
-<section class="band" id="contact"><h2>Have a dashboard to build or move?</h2><div><a class="mail" href="mailto:khaled.habdo@gmail.com">khaled.habdo@gmail.com</a></div><div class="links"><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a><span style="padding:10px 0">Arabic and English</span></div></section>
+<section class="band" id="contact"><h2>Have a dashboard to build or move?</h2>
+<div class="ask"><form id="ask"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+<label>What do you need?<select name="need"><option>Move dashboards to Power BI</option><option>Build a new Power BI report</option><option>Fix numbers that don’t match</option><option>Something else</option></select></label>
+<label>Tell me about it<textarea name="msg" required maxlength="1200" placeholder="Which tool you use now, where the data lives, and when you need it"></textarea></label>
+<div class="row"><button class="btn" data-via="gmail">Write it in Gmail</button><button class="btn alt" data-via="app">Use my email app</button></div>
+<p role="status" id="sent">Your message opens as an email, ready for you to send.</p></form>
+<div><p>Or write to me directly, in Arabic or English:</p><a class="mail" href="mailto:khaled.habdo@gmail.com">khaled.habdo@gmail.com</a><div><button class="btn alt" id="copy" type="button">Copy address</button></div><div class="links" style="margin-top:14px"><a href="https://www.linkedin.com/in/khaled-hasan-abdo">LinkedIn</a><a href="https://github.com/khaled-hasan-hasan">GitHub</a></div></div></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],len=[31,28,31,30,31,30,31,31,30,31,30,31];
@@ -120,11 +150,15 @@ function draw(){const day=+$('day').value,sv=$('chart'),W=sv.clientWidth,H=sv.cl
  sv.innerHTML=o;sv.setAttribute('aria-label',`Sales up to ${$('date').textContent}: ${pct(same)} against the same days last year.`)}
 $('day').addEventListener('input',draw);$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;for(const x of $('seg').children)x.setAttribute('aria-pressed',x==b);draw()});
 new ResizeObserver(draw).observe($('chart'));document.fonts?.ready.then(draw);
-const shots=[['summary','Summary page: students, instructors and branches'],['questions','Question accuracy by difficulty and department'],['attendance','Attendance rate by track, city and date'],['courses','Course portfolio by department and difficulty'],['operations','Class use and branch workload'],['students','Student numbers, cities and graduation over time']];
-$('shots').innerHTML=shots.map(([f,t],i)=>`<figure><img src="img/${f}.webp" width="1400" height="679" alt="Power BI dashboard. ${t}"${i?' loading="lazy"':''}><figcaption>${t}</figcaption></figure>`).join('');
 const step=d=>{const s=$('shots');s.scrollTo({left:Math.round(s.scrollLeft/(s.clientWidth+14)+d)*(s.clientWidth+14),behavior:'smooth'})};
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));$('shots').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();step(e.key=='ArrowRight'?1:-1)}});
-$('bars').innerHTML=[['Neural network',.85,1],['Random forest',.83],['Logistic regression',.81],['Linear discriminant',.79]].map(([n,v,h])=>`<div><span>${n}</span><i class="${h?'hi':''}" style="width:${v*100}%">${v.toFixed(2)}</i></div>`).join('');
-$('jobs').innerHTML=[['Feb 2026 to now','Jr. Data Analyst, contract','Pulse, Ohio, USA (remote)','Power BI migration, SQL Server views, DAX measures, and a daily Python load of client sales files.'],['Jan 2026','BI Analyst','Ibnsina Pharma, Cairo',''],['2025','Power BI Developer Track','Information Technology Institute (ITI), 4 months','BI development, ETL design, data warehousing and DAX.'],['In progress','MSc in Data Science','Cairo University',''],['2023','BSc in Computer Science','Tanta University, grade: Very Good','']].map(([d,t,w,x])=>`<div class="job"><span class="s">${d}</span><div><h3>${t}</h3><p>${w}</p>${x?`<p>${x}</p>`:''}</div></div>`).join('');
+const mail='khaled.habdo@gmail.com',ask=$('ask'),say=t=>$('sent').textContent=t;
+for(const a of document.querySelectorAll('[data-need]'))a.addEventListener('click',()=>{ask.need.value=a.dataset.need});
+ask.addEventListener('submit',e=>{e.preventDefault();const app=e.submitter?.dataset.via=='app',f=k=>ask.elements[k].value.trim();
+ for(const k of['name','msg'])if(!f(k)){ask.elements[k].value='';ask.reportValidity();return}
+ const q=encodeURIComponent,su=q(f('need')+' - '+f('name')),body=q((f('msg')+'\n\n'+f('name')).replace(/\r?\n/g,'\r\n'));
+ if(app){location.href=`mailto:${mail}?subject=${su}&body=${body}`;say(`Press Send in your email app. If nothing opened, write to ${mail}.`)}
+ else{window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${mail}&su=${su}&body=${body}`,'_blank','noopener');say(`Press Send in the Gmail tab. If no tab opened, write to ${mail}.`)}});
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(mail)}catch{ok=false}$('copy').textContent=ok?'Address copied':'Select the address to copy it'});
 }</script>
 </body></html>
