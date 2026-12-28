@@ -141,7 +141,7 @@ export function engine({ t, p, name }, lang, opt = {}) {
 
   /* The small charts of the cards. Every number gets a question of its own and keeps it whatever the filters say: when was it highest, which group leads,
      which weekday, which hour, how do its values spread. The mark in full colour is the one the sentence under it names. */
-  const weekly = timed && !D.size && hi - lo >= 27, onWeek = weekly ? Int32Array.from(day, x => (x < lo ? -1 : (x + W0) % 7)) : null, sample = Int32Array.from({ length: Math.ceil(n / Math.ceil(n / 1e5)) }, (_, i) => i * Math.ceil(n / 1e5)), COUNT = { id: 'rows', how: 'rows', adds: true };
+  const weekly = timed && !D.size && hi - lo >= 27, onWeek = weekly ? Int32Array.from(day, x => (x < lo ? -1 : (x + W0) % 7)) : null, sample = Int32Array.from({ length: Math.ceil(n / Math.ceil(n / 1e5)) }, (_, i) => i * Math.ceil(n / 1e5)), COUNT = { id: 'rows', how: 'rows', adds: true, zero: true };
   /** The bars of a histogram, from all rows of the file: they stay where they are when a filter changes. */
   const frames = {}, frame = c => (frames[c] ??= (() => {
     const o = C[c].data.filter(z => !Number.isNaN(z)).sort(), q = f => o[Math.min(o.length - 1, Math.floor(f * o.length))]; let a = q(0.02), b = q(0.98); if (a === b || (C[c].whole && o[o.length - 1] - o[0] < 12)) [a, b] = [o[0], o[o.length - 1]]; if (o.length < 20 || a === b) return null;
