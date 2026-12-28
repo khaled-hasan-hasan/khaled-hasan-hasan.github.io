@@ -54,12 +54,17 @@
 .bi .tc .col .bar b { bottom: auto; margin-bottom: 4px; pointer-events: none; }
 .bi .tc .col .bar u { left: 50%; width: min(96%, 50px); translate: -50% 50%; margin: 0; }
 .bi .tc:has(.now) .peak:not(.now) .bar b { opacity: 0; }
-.bi .tc .col .mo { visibility: hidden; }
-.bi .tc .col .a { visibility: visible; }
+.bi .card:has(> .tc) { container-type: inline-size; }
 .bi .tc .col .yr { left: 50%; translate: -50% 0; white-space: nowrap; }
 .bi .tc .col .yr.f { left: 0; translate: 0; }
-@container bi (min-width: 620px) { .bi .tc .col .mo { visibility: hidden; } .bi .tc .col .b { visibility: visible; } }
-@container bi (min-width: 1180px) { .bi .tc .col .mo { visibility: hidden; } .bi .tc .col .c { visibility: visible; } }
+.bi .tc .col .yr.z { left: auto; right: 0; translate: 0; }
+/* Which of the names under the bars are shown at this width of the chart: words.js, feet() */
+.bi .tc .col :is(.mo, .yr) { visibility: hidden; }
+.bi .tc .col .a { visibility: visible; }
+@container (min-width: 400px) { .bi .tc .col .a { visibility: hidden; } .bi .tc .col .b { visibility: visible; } }
+@container (min-width: 560px) { .bi .tc .col .b { visibility: hidden; } .bi .tc .col .c { visibility: visible; } }
+@container (min-width: 735px) { .bi .tc .col .c { visibility: hidden; } .bi .tc .col .d { visibility: visible; } }
+@container (min-width: 900px) { .bi .tc .col .d { visibility: hidden; } .bi .tc .col .e { visibility: visible; } }
 .bi .key i.pt { background: repeating-linear-gradient(-45deg, var(--blue) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1.500px var(--blue); }
 .bi .c-time { --h: 300px; }
 

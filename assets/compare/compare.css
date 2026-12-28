@@ -55,8 +55,8 @@
 .bi .c-gap .dv .rest { color: var(--soft); } .bi .c-gap .dv .rest u { opacity: .45; }
 .bi .cm-tl { --h: 240px; max-height: 460px; margin-top: 20px; }
 .bi .cm-tl.no { padding-inline-start: 0; } .bi .cm-tl.no .g { inset-inline: 0; }
-.bi .cm-tl .col .bar b { left: 50%; right: auto; font-size: 15px; translate: -50% 0; }
-.bi .cm-tl .plot + .col .bar b { left: 0; translate: 0; } .bi .cm-tl .col:last-child .bar b { left: auto; right: 0; translate: 0; }
+.bi .cm-tl .col .bar b { left: 50%; right: auto; margin-block: 2px 4px; background: none; font-size: 15px; line-height: 1.3; translate: -50% 0; opacity: 1; } :where(.bi .cm-tl .bar b) { visibility: hidden; }
+.bi .cm-tl .col .bar b.l { left: 0; translate: 0; } .bi .cm-tl .col .bar b.r { left: auto; right: 0; translate: 0; }
 .bi .cm-tl .none { cursor: default; } .bi .cm-tl .none:hover { background: none; }
 .bi .cm-tl [aria-pressed=true] { background: color-mix(in oklab, var(--ink) 12%, transparent); box-shadow: inset 0 3px var(--ink); }
 .bi .c-gap .key { margin-top: 14px; }

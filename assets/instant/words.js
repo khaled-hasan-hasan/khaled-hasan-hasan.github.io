@@ -111,3 +111,32 @@ const AR = {
 };
 
 export const WORDS = { en: EN, ar: AR };
+
+/** The least room for the bars when a chart is as wide as the classes a to e say in instant.css. */
+const ROOM = [225, 350, 510, 685, 850];
+const EVERY = { day: [1, 2, 7, 14, 28], week: [1, 2, 4, 8, 13, 26], month: [1, 2, 3, 6, 12, 24], quarter: [1, 2, 4, 8, 12, 24], year: [1, 2, 5, 10, 20, 50] };
+/** The words under the bars of a chart over time: a name for each bar and, on a second line, the year or month that starts there. The classes a to e say at which widths of the chart there is room for a word, so that no two of them touch. `k0` is the number of the first bar and from(i) the year, month and day on which bar i starts. */
+export function feet(step, k0, n, from, lang, noYear) {
+  const { months } = WORDS[lang], ar = lang === 'ar', days = step === 'day' || step === 'week', at = Array.from({ length: n }, (_, i) => from(i)), name = ([y, m, d]) => (days ? d : step === 'month' ? (ar ? m + 1 : months[m]) : step === 'quarter' ? `${ar ? '' : 'Q'}${m / 3 + 1}` : y);
+  const wide = { month: ar ? 20 : 27.4, quarter: ar ? 16 : 22, year: 36 }[step] ?? 20, size = s => s.length * (ar && /^\D+$/.test(s) ? 11.6 : ar && days ? 9.4 : 8.500), cls = at.map(() => ['', '']);
+  // A second line only where something new starts. The first bar gets one too, if the next one leaves it room
+  const turns = step === 'year' || (noYear && !days) ? [] : at.flatMap(([y, m, d], i) => { const real = days ? (i ? at[i - 1][1] !== m : d === 1) : step === 'month' ? m === 0 : m < 3; return real || !i ? [{ i, real, key: days ? y * 12 + m : y, text: days ? `${months[m]}${noYear || (i && m) ? '' : ` ${y}`}` : String(y) }] : []; }); for (const x of turns) x.end = x.i > 0 && ((x.i + 0.5) * ROOM[0]) / n + size(x.text) / 2 > ROOM[0] + 8;
+  ROOM.forEach((room, q) => {
+    const one = room / n, e = EVERY[step].find(x => x * one >= wide) ?? EVERY[step].at(-1); at.forEach((_, i) => { if ((step === 'day' ? i : k0 + i) % e === 0) cls[i][0] += ` ${'abcde'[q]}`; });
+    const box = ({ i, text, end }) => { const w = size(text), mid = (i + 0.5) * one; return i === 0 && days ? [0, w] : end ? [(i + 1) * one - w, (i + 1) * one] : [mid - w / 2, mid + w / 2]; }, free = l => l.every((t, j) => !j || box(t)[0] - box(l[j - 1])[1] >= 6), some = x => turns.filter(t => t.real && t.key % x === 0);
+    let l = some((days ? EVERY.month : EVERY.year).find(x => free(some(x))) ?? 1e9); if (turns.length && l[0] !== turns[0] && free([turns[0], ...l])) l = [turns[0], ...l]; for (const x of l) cls[x.i][1] += ` ${'abcde'[q]}`;
+  });
+  const second = new Map(turns.map(t => [t.i, t])); return i => `<span class="mo${cls[i][0]}">${name(at[i])}</span>${cls[i][1] ? ` <span class="yr${i === 0 && days ? ' f' : second.get(i).end ? ' z' : ''}${cls[i][1]}">${second.get(i).text}</span>` : ''}`;
+}
+/** The numbers that stand on the bars, for `list` from the most important on: [place, text]. A number is left out at the widths where it would touch another one or cover a bar that is longer than its own. `v` has the value of every bar. Gives the classes for each place. */
+export function tops(v, list) {
+  const n = v.length, bars = list.map(([i, text]) => { const w = text.length * 9.6 + 10, mid = ((i + 0.5) * ROOM[0]) / n; return { i, w, side: mid + w / 2 > ROOM[0] + 6 ? 'r' : mid < w / 2 ? 'l' : '', cls: '' }; });
+  ROOM.forEach((room, q) => {
+    const one = room / n, half = Math.min(one * 0.37, 21) - 3, set = []; bars.forEach((x, k) => {
+      const from = x.side === 'r' ? (x.i + 1) * one - x.w : x.side === 'l' ? x.i * one : (x.i + 0.5) * one - x.w / 2, meets = (a, b) => a < from + x.w + 3 && b > from - 3;
+      if (set.some(([a, b]) => meets(a, b)) || (k && v.some((y, j) => (v[x.i] < 0 ? y < v[x.i] : y > v[x.i]) && meets((j + 0.5) * one - half, (j + 0.5) * one + half)))) return;
+      set.push([from, from + x.w]); x.cls += ` ${'abcde'[q]}`;
+    });
+  });
+  return new Map(bars.map(x => [x.i, x.cls && x.side + x.cls]));
+}

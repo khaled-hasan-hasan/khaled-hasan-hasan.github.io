@@ -129,7 +129,7 @@
 :where(.bi) .col .yr { position: absolute; bottom: 0; font-size: 13px; line-height: 18px; font-weight: 650; }
 :where(.bi) .col { padding-bottom: 18px !important; }
 .bi-hint { display: none; }
-:where(.bi) .c-months { container-type: inline-size; }
+:where(.bi) .card:has(> .cols) { container-type: inline-size; }
 :where(.bi) .c-months .cols { --th: min(32px, calc((100cqi - 50px) / 25 - 3px)); }
 
 /* Best seller */
@@ -309,7 +309,8 @@
 @container bi (min-width: 620px) { .bi-k { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-k.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } :where(.bi) .geo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
 @container bi (min-width: 1000px) { .bi-k { grid-template-columns: repeat(6, minmax(0, 1fr)); } .bi-k.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bi-main { grid-template-columns: minmax(0, 2.75fr) minmax(290px, 1fr); } .bi-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bi-side { grid-template-columns: minmax(0, 2.7fr) minmax(290px, 1fr); align-items: start; } .bi-hint { display: inline; } .bi:not(:fullscreen, .big) .c-months { --h: 424px; } }
 @container bi (min-width: 1160px) { .bi-duo { grid-template-columns: minmax(0, 5fr) minmax(0, 6.500fr); } }
-@container bi (max-width: 1399px) { :where(.bi) .col:first-of-type .yr { display: none; } }
+@container bi (max-width: 1459px) { :where(.bi) .cols:not(.tc) .col:first-of-type .yr { display: none; } }
+@container (max-width: 734px) { :where(.bi:not(:lang(ar))) .cols:not(.tc) .col:nth-of-type(odd) .mo { visibility: hidden; } }
 @container bi (max-width: 1159px) { .bi-act > span { display: none; } }
 @container bi (min-width: 1000px) and (max-width: 1199px) { .bi .k p { flex-direction: column; } }
 @container bi (max-width: 999px) { :where(.bi) .c-best .shot { aspect-ratio: 2.200; } }
