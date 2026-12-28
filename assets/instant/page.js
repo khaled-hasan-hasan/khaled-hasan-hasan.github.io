@@ -82,7 +82,7 @@ function save(state) {
   const box = document.createElement('dialog'); box.id = 'rc'; box.className = 'live'; box.setAttribute('aria-labelledby', 'sv-h');
   box.innerHTML = `<div class="rc"><button type="button" class="x" aria-label="${T.close}">×</button><h2 id="sv-h">${T.saveH}</h2>${T.saveP.map(p => `<p class="why">${p}</p>`).join('')}${now.t.n > 100000 ? `<p class="why">${T.large(full(now.t.n))}</p>` : ''}<p class="sv"><button type="button" class="copy">${T.save}</button> <button type="button" class="copy">${T.print}</button></p><p class="bad" role="status"></p></div>`;
   const [write, print] = box.querySelectorAll('.copy'), note = box.querySelector('[role=status]');
-  box.querySelector('.x').addEventListener('click', () => box.close()); box.addEventListener('click', e => { if (e.target === box) box.close(); }); box.addEventListener('close', () => box.remove());
+  box.querySelector('.x').addEventListener('click', () => box.close()); const opened = performance.now(); box.addEventListener('click', e => { if (e.target === box && performance.now() - opened > 500) box.close(); }); box.addEventListener('close', () => box.remove());
   print.addEventListener('click', () => { box.close(); requestAnimationFrame(() => window.print()); });
   write.addEventListener('click', async () => {
     write.disabled = true; write.textContent = T.saving;

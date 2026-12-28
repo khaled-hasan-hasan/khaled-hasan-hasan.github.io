@@ -175,7 +175,8 @@ for (const [name, on] of [['dragover', true], ['dragleave', false], ['drop', fal
   });
 
 /* ---- the report ---- */
-let box;
+let box,
+  opened = 0;
 function choose(i, open) {
   const html = slipHtml(answers[i], ar);
   for (const b of report.querySelectorAll('[data-a]')) b.setAttribute('aria-pressed', b.dataset.a === String(i));
@@ -185,10 +186,12 @@ function choose(i, open) {
     box = document.createElement('dialog');
     box.id = 'rc';
     box.setAttribute('aria-label', T.receipt);
-    box.addEventListener('click', e => (e.target === box || e.target.closest('.x')) && box.close());
+    box.addEventListener('click', e => ((e.target === box && performance.now() - opened > 500) || e.target.closest('.x')) && box.close());
     document.body.append(box);
   }
   box.innerHTML = `<div class="rc"><button type="button" class="x" aria-label="${T.close}">×</button>${html}</div>`;
+  if (box.open) return;
+  opened = performance.now();
   box.showModal();
 }
 const worst = () => Math.max(0, ['no', 'may', 'ok'].reduce((i, m) => (i < 0 ? answers.findIndex(a => mood(a) === m) : i), -1));

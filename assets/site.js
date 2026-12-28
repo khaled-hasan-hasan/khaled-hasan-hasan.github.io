@@ -149,7 +149,9 @@ function whole(f) {
         close: 'Close',
         save: 'Download',
       };
-  let data, box;
+  let data,
+    box,
+    opened = 0;
   const el = (tag, text, cls) => {
     const e = document.createElement(tag);
     if (text != null) e.textContent = text;
@@ -174,12 +176,15 @@ function whole(f) {
       box = el('dialog');
       box.id = 'rc';
       box.addEventListener('click', e => {
-        if (e.target === box) box.close();
+        // The second press of a double click lands beside the window that the first one opened
+        if (e.target === box && performance.now() - opened > 500) box.close();
       });
     }
     box.className = cls;
     box.setAttribute('aria-labelledby', 'rc-h');
     box.replaceChildren(paper);
+    if (box.open) box.close();
+    opened = performance.now();
     (document.fullscreenElement ?? document.body).append(box);
     box.showModal();
   }
