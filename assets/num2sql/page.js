@@ -278,4 +278,8 @@ for (const box of [$('own'), $('gap')])
 const kept = () => paste({ target: $('paste') }); // cells that are in the box without an event: the browser puts them back after a reload or a return
 kept();
 addEventListener('pageshow', () => setTimeout(kept));
-window.ready(document.querySelector('main'));
+if (window.ready) window.ready($('main'));
+else {
+  $('main').removeAttribute('data-wait');
+  document.head.append(Object.assign(document.createElement('script'), { src: '/assets/site.js?2' })); // the shared script did not arrive: ask again
+}

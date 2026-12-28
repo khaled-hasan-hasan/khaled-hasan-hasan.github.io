@@ -3,15 +3,25 @@
 import { open } from './engine.js';
 
 let shop, key = '', last;
+/** The rows, unpacked. If the line breaks it tries three times. */
+async function rows(url, left = 2) {
+  try {
+    const r = await fetch(url), all = Number(r.headers.get('content-length')); let got = 0;
+    if (!r.ok) throw new Error(r.status);
+    const count = new TransformStream({ transform(part, to) { got += part.length; if (all) postMessage({ share: got / all }); to.enqueue(part); } });
+    return await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  } catch (e) {
+    if (!left || !navigator.onLine) throw e;
+    await new Promise(f => setTimeout(f, 500));
+    return rows(url, left - 1);
+  }
+}
 const FILTERS = ['from', 'to', 'country', 'group', 'who', 'size', 'price', 'week', 'hour', 'product', 'customer', 'with'];
 const look = s => { const k = JSON.stringify(FILTERS.map(f => s[f] ?? null)); if (k !== key) { last = shop.look(s); key = k; } return last; };
 
 const jobs = {
   async open({ url }) {
-    const r = await fetch(url), all = Number(r.headers.get('content-length')); let got = 0;
-    if (!r.ok) throw new Error(r.status);
-    const count = new TransformStream({ transform(part, to) { got += part.length; if (all) postMessage({ share: got / all }); to.enqueue(part); } });
-    shop = open(await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    shop = open(await rows(url));
     return { names: { countries: shop.countries, products: shop.products, groupNames: shop.groupNames, custNo: Array.from(shop.custNo) } };
   },
   ask({ s }) {

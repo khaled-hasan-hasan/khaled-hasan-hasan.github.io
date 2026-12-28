@@ -10,8 +10,12 @@ const setOf = v => v !== undefined && v !== null && v !== '';
 let state = { ...START }, D, names, V, prev = null, timer = 0;
 const have = new Set([...defs.querySelectorAll('symbol')].map(s => +s.id.slice(1)));
 
-/* The first picture is already in the page. Its numbers come from a small file, the rest when it is wanted. */
-const first = await fetch(new URL('./start.json', here)).then(r => { if (!r.ok) throw r.status; return r.json(); });
+if (!window.ready) document.head.append(Object.assign(document.createElement('script'), { src: '/assets/site.js?2' })); // the shared script did not arrive: ask again
+const open = box => (window.ready ? window.ready(box) : box.removeAttribute('data-wait'));
+
+/* The first picture is already in the page. Its numbers come from a small file, the rest when it is wanted. A file that did not arrive is asked for three times. */
+const get = (url, left = 2) => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(async e => { if (!left || !navigator.onLine) throw e; await new Promise(f => setTimeout(f, 500)); return get(url, left - 1); });
+const first = await get(new URL('./start.json', here));
 names = first.names; D = { r: first.r, view: 'overview', at: { ...START } };
 V = view(lang, names, { home, checks: first.checks });
 for (const c of app.querySelectorAll('.cal-s')) c.scrollLeft = c.scrollWidth;
@@ -20,17 +24,17 @@ for (const c of app.querySelectorAll('.cal-s')) c.scrollLeft = c.scrollWidth;
 let worker, ready, busy = false, waiting = null, count = 0, hush = 0;
 const calls = new Map();
 const ask = (job, more = {}) => new Promise((yes, no) => { calls.set(++count, [yes, no]); worker.postMessage({ id: count, job, ...more }); });
-function start() {
-  return (ready ??= (async () => {
-    if (typeof DecompressionStream === 'undefined') throw new Error('old');
-    worker = new Worker(new URL('./worker.js', here), { type: 'module' });
-    worker.addEventListener('message', ({ data }) => { if (data.share) return share(data.share); const [yes, no] = calls.get(data.id); calls.delete(data.id); data.error === undefined ? yes(data.ok) : no(new Error(data.error)); });
-    const fail = new Promise((_, no) => worker.addEventListener('error', () => no(new Error('worker')), { once: true }));
-    const { names: all } = await Promise.race([ask('open', { url: new URL('./shop.bin', here).href }), fail]);
-    Object.assign(names, all);
-    root.classList.add('live');
-  })().catch(e => { ready = undefined; worker?.terminate(); throw e; }));
+async function hire() {
+  if (typeof DecompressionStream === 'undefined') throw new Error('old');
+  worker = new Worker(new URL('./worker.js', here), { type: 'module' });
+  worker.addEventListener('message', ({ data }) => { if (data.share) return share(data.share); const [yes, no] = calls.get(data.id); calls.delete(data.id); data.error === undefined ? yes(data.ok) : no(new Error(data.error)); });
+  const fail = new Promise((_, no) => worker.addEventListener('error', () => no(new Error('worker')), { once: true }));
+  const { names: all } = await Promise.race([ask('open', { url: new URL('./shop.bin', here).href }), fail]);
+  Object.assign(names, all);
+  root.classList.add('live');
 }
+/** Starts the worker, a second time if its script did not arrive. */
+const start = () => (ready ??= hire().catch(e => { worker?.terminate(); if (e.message !== 'worker' || !navigator.onLine) throw e; return hire(); }).catch(e => { ready = undefined; worker?.terminate(); throw e; }));
 let part = ''; // how much of the file has arrived
 const share = x => { part = ` ${Math.floor(x * 10) * 10}%`; if (note.textContent.startsWith(V.T.loading)) note.textContent = V.T.loading + part; };
 /** The same for a visitor who waits for an answer: the note says what is going on. */
@@ -221,14 +225,14 @@ if (home) {
   for (const t of ['pointerenter', 'focusin', 'touchstart']) root.addEventListener(t, wake, { once: true, passive: true });
   const soon = () => (window.requestIdleCallback ?? (f => setTimeout(f, 300)))(wake);
   if (!saveData && effectiveType === '4g') document.readyState === 'complete' ? soon() : addEventListener('load', soon);
-  window.ready(root);
+  open(root);
 } else {
   // A link to a view, in the text of the page or typed in the address: open it and bring the dashboard into sight
   const jump = async hash => { stop(); root.tabIndex = -1; root.focus({ preventScroll: true }); root.scrollIntoView(); await live(); go({ ...START, ...read(hash) }); };
   addEventListener('hashchange', () => { if (location.hash.includes('=')) jump(location.hash); });
   document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a?.hash.includes('=') || root.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); jump(a.hash); });
   const named = location.hash.includes('=');
-  if (!named) window.ready(root);
+  if (!named) open(root);
   await live();
-  if (named) { go(read(location.hash)); window.ready(root); }
+  if (named) { go(read(location.hash)); open(root); }
 }

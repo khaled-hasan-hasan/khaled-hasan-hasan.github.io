@@ -1,6 +1,20 @@
 /* Small chart helpers shared by the dashboards on this site. No library, no tracking. */
 
+if (!window.ready) document.head.append(Object.assign(document.createElement('script'), { src: '/assets/site.js?2' })); // the shared script did not arrive: ask again
+
 export const $ = id => document.getElementById(id);
+/** A data file. If it does not arrive it is asked for three times. */
+export const json = async (url, left = 2) => {
+  try {
+    const r = await fetch(url);
+    if (r.ok) return await r.json();
+    throw new Error(r.status);
+  } catch (e) {
+    if (!left || !navigator.onLine) throw e;
+    await new Promise(f => setTimeout(f, 500));
+    return json(url, left - 1);
+  }
+};
 export const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const month = m => `${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
 export const pct = (x, d = 0) => (x * 100).toFixed(d) + '%';

@@ -1,4 +1,4 @@
-import { $, el, kpis, month, MN, pct, int, money, columns, shares, bars, calendar, table, onResize, hide } from './charts.js';
+import { $, json, el, kpis, month, MN, pct, int, money, columns, shares, bars, calendar, table, onResize, hide } from './charts.js';
 
 const { full, exact, short, axis } = money('€');
 const NAME = {
@@ -176,11 +176,7 @@ function press(group, value) {
   for (const b of $(group).children) b.setAttribute('aria-pressed', String(b.dataset.v === value));
 }
 
-fetch('/data/hotel.json')
-  .then(r => {
-    if (!r.ok) throw r.status;
-    return r.json();
-  })
+json('/data/hotel.json')
   .then(j => {
     D = j;
     N = j.months.length;

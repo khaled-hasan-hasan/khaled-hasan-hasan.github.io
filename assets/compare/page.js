@@ -26,6 +26,11 @@ function start() {
 const ask = (m, step) => new Promise(ok => { if (!worker) start(); waiting.set(++turn, { ok, step }); if (m.put) for (const s of SIDES) if (m.put[s]) { wanted[s] = turn; sent.set(`${turn}${s}`, m.put[s]); } worker.postMessage({ id: turn, lang, ...m }); });
 const load = on => { busy += on ? 1 : -1; busy ? root.setAttribute('aria-busy', 'true') : root.removeAttribute('aria-busy'); };
 
+if (!window.ready) document.head.append(Object.assign(document.createElement('script'), { src: '/assets/site.js?2' })); // the shared script did not arrive: ask again
+const ready = (box, keep) => (window.ready ? window.ready(box, keep) : box.removeAttribute('data-wait'));
+/** The bytes of a file on this site, or null. A file that did not arrive is asked for three times. As bytes: Chromium can't give a file that is still being preloaded as a blob. */
+const bytes = async (url, left = 2) => { const b = await fetch(url).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null); if (b || !left || !navigator.onLine) return b; await new Promise(f => setTimeout(f, 500)); return bytes(url, left - 1); };
+
 /** Changes the page only where the new text is different, so a list stays open and a bar grows from its old length. */
 function morph(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return void a.replaceWith(b);
@@ -63,7 +68,7 @@ async function open(put) {
   asked++; tries++; reading++; tell(slow ? `${T.reading} ${T.slow}` : T.reading); zone.classList.add('busy'); load(true);
   const at = turn + 1, m = await ask({ put }, s => { if (slow && SIDES.every(q => !put[q] || wanted[q] === at)) tell(`${T.step[s]} ${T.slow}`); }), newest = SIDES.every(s => !put[s] || wanted[s] === at); load(false); if (!--reading) zone.classList.remove('busy');
   if (m.stale) return;
-  if (m.html !== undefined) { draw(m); window.ready(root, false); }
+  if (m.html !== undefined) { draw(m); ready(root, false); }
   for (const s of SIDES) if (put[s] && wanted[s] === at) taken[s] = !!mine[s];
   if (newest) { if (m.html === undefined || m.bad) wrong(m.bad ?? m, (m.bad ?? m).side); else { tell(m.both ? T.done(m.head, m.a.name, m.b.name) : T.half[m.a ? 'a' : 'b']); show(); } }
   if (m.lost) await revive(); else if (!now) first(true); // the first file could not be read: the example comes alive after all
@@ -128,10 +133,9 @@ document.addEventListener('scroll', () => { const x = document.activeElement, q 
 /* The example is already drawn in the page, so it only has to come alive */
 async function first(quiet) {
   const at = ++tries, urls = [root.dataset.a, root.dataset.b], late = () => at !== tries || (quiet && (asked || own())); if (!quiet) { tell(T.opening); load(true); } else asked = 0;
-  // As bytes: Chromium can't give a file that is still being preloaded as a blob
-  const got = await Promise.all(urls.map(u => fetch(u).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null))); if (!quiet) load(false);
+  const got = await Promise.all(urls.map(u => bytes(u))); if (!quiet) load(false);
   if (late()) return; if (got.some(b => !b)) { if (!quiet || root.querySelector('.held')) tell(T.net, true); return; }
   const [a, b] = got.map((x, i) => new File([x], decodeURIComponent(urls[i].split('/').pop()))); taken.a = taken.b = false; const m = await ask({ put: { a: { file: a }, b: { file: b } }, example: true }); if (m.stale || late()) return; if (m.html === undefined || m.bad) return wrong(m.bad ?? m);
-  draw(m); window.ready(root); if (!quiet) { tell(T.example); show(); }
+  draw(m); ready(root); if (!quiet) { tell(T.example); show(); }
 }
-start(); first(true); window.ready(zone);
+start(); first(true); ready(zone);

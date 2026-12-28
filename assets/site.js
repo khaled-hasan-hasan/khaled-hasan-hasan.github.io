@@ -1,3 +1,12 @@
+/* Runs f when the whole page has been read, also if this file came late. */
+function whole(f) {
+  let done = false;
+  const go = () => done || ((done = true), f());
+  if (document.readyState === 'complete') return go();
+  document.addEventListener('DOMContentLoaded', go);
+  addEventListener('load', go);
+}
+
 /* This file is read before the page is drawn, so the page answers from its first second.
 
    A part that needs a script of its own has the attribute data-wait until that script calls ready().
@@ -60,10 +69,18 @@
     if (again) for (const k of now) k.again();
   };
 
-  /* A script that did not arrive leaves buttons that do nothing, so the page says it. */
+  /* A script that did not arrive leaves buttons that do nothing. A page nobody has touched yet loads itself again, once. Otherwise it says so. */
+  let touched = false,
+    going = false;
+  for (const type of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(type, () => (touched = true), { capture: true, passive: true, once: true });
   const late = () => {
+    if (going || document.getElementById('late')) return;
+    const visit = performance.getEntriesByType('navigation')[0];
+    if (!touched && visit && visit.type !== 'reload') {
+      going = true;
+      return location.reload();
+    }
     if (!document.body) return addEventListener('DOMContentLoaded', late);
-    if (document.getElementById('late')) return;
     const ar = document.documentElement.lang === 'ar',
       p = document.createElement('p'),
       b = document.createElement('button');
@@ -75,9 +92,34 @@
     p.append(ar ? 'جزء من الصفحة لم يُحمَّل. ' : 'Part of this page did not load. ', b);
     document.body.append(p);
   };
-  const lost = () => document.querySelector('[data-wait]') && late(); // it arrived, but something it needs did not
-  addEventListener('error', e => (e.target === window ? lost() : e.target.localName === 'script' && late()), true);
+  // It arrived, but something it needs did not. Browser extensions and virus scanners put scripts of their own into pages, and their errors are not ours.
+  const lost = e => {
+    const from = e.filename || (e.error ?? e.reason)?.stack || '';
+    if (document.querySelector('[data-wait]') && e.message !== 'Script error.' && (!from || from.includes('/assets/'))) late();
+  };
+  const missing = e => {
+    const x = e.target;
+    if (x === window) return lost(e);
+    if (x.localName === 'script') return x.src.startsWith(location.origin) && late();
+    if (x.localName !== 'img' || 'again' in x.dataset) return;
+    x.dataset.again = ''; // a picture is asked for once more
+    x.src += '?2';
+  };
+  addEventListener('error', missing, true);
   addEventListener('unhandledrejection', lost);
+
+  /* A style sheet that did not arrive is asked for once more, before the page is drawn. */
+  for (const old of document.querySelectorAll('link[rel=stylesheet][href^="/"]')) {
+    let rules = 0;
+    try {
+      rules = old.sheet.cssRules.length;
+    } catch {} // the line broke
+    if (rules) continue;
+    const link = old.cloneNode();
+    link.href += '?2';
+    link.setAttribute('blocking', 'render');
+    old.after(link);
+  }
 }
 
 /* Receipts: every highlighted number opens the query and the two results behind it.
@@ -284,7 +326,7 @@
 }
 
 /* The menu marks the part of the page you are reading. Pressing the name goes back to the top. */
-document.addEventListener('DOMContentLoaded', () => {
+whole(() => {
   const here = location.pathname,
     row = document.querySelector('.top .links'),
     links = [...document.querySelectorAll('.top a')].filter(a => a.hash && a.pathname === here),
@@ -324,11 +366,11 @@ document.addEventListener('click', e => {
     if (d?.tagName === 'DETAILS') d.open = true;
   };
   addEventListener('hashchange', show);
-  document.addEventListener('DOMContentLoaded', show);
+  whole(show);
 }
 
 /* Tables that scroll sideways can be reached with the keyboard. */
-document.addEventListener('DOMContentLoaded', () => {
+whole(() => {
   const reach = new ResizeObserver(list => {
     for (const { target } of list) {
       const t = target.closest('.scroll');
@@ -360,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const o = need && document.querySelector(`#ask option[data-k="${CSS.escape(need)}"]`);
     if (o) o.selected = true;
   };
-  document.addEventListener('DOMContentLoaded', pick);
+  whole(pick);
   document.addEventListener('click', async e => {
     const to = e.target.closest?.('[data-need], #copy');
     if (!to) return;

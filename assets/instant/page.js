@@ -29,6 +29,11 @@ function start() {
 }
 const ask = m => new Promise((ok, no) => { if (!worker) start(); waiting.set(++turn, { ok, no }); worker.postMessage({ id: turn, monthFirst: navigator.language === 'en-US', ...m }); });
 
+if (!window.ready) document.head.append(Object.assign(document.createElement('script'), { src: '/assets/site.js?2' })); // the shared script did not arrive: ask again
+const ready = (box, keep) => (window.ready ? window.ready(box, keep) : box.removeAttribute('data-wait'));
+/** The bytes of a file on this site, or null. A file that did not arrive is asked for three times. As bytes: Chromium can't give a file that is still being preloaded as a blob. */
+const bytes = async (url, left = 2) => { const b = await fetch(url).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null); if (b || !left || !navigator.onLine) return b; await new Promise(f => setTimeout(f, 500)); return bytes(url, left - 1); };
+
 /** Draws what the worker found. `keep` holds the choices of the dashboard that was there. */
 function draw(keep) {
   view?.stop();
@@ -41,7 +46,7 @@ async function open(source, { example = '', quiet = false, slow = false, mine = 
     const r = await ask(source); if (mine !== open.count) return;
     // The next file with the same columns keeps the choices made for this one
     const alike = now && !example && now.want && JSON.stringify(now.t.cols.map(c => c.name)) === JSON.stringify(r.t.cols.map(c => c.name)), want = alike ? now.want : {};
-    now = { key: mine, t: r.t, p: alike ? plan(r.t, want) : r.p, name: source.name, want, example }; draw(); window.ready(root, !!example);
+    now = { key: mine, t: r.t, p: alike ? plan(r.t, want) : r.p, name: source.name, want, example }; draw(); ready(root, !!example);
     if (!quiet) { tell(example ? T.example : T.done(source.name)); $('dash').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); root.querySelector('h2')?.setAttribute('tabindex', '-1'); root.querySelector('h2')?.focus({ preventScroll: true }); }
     cap.hidden = !example; if (example) cap.lastElementChild.textContent = example;
     document.body.dataset.file = example ? 'example' : 'own'; document.body.dataset.ready = String(mine); import('./save.js').then(m => m.ready()).then(() => Promise.all(['400 16px "Plex Mono"', '600 16px "Plex Mono"', '400 16px Alexandria'].map(f => document.fonts.load(f, 'a1ع')))).catch(() => {});
@@ -103,8 +108,7 @@ addEventListener('drop', e => { if (!holds(e)) return; e.preventDefault(); depth
 /* Examples: the first one is already drawn in the page, so it only has to come alive. The newest choice wins, also while one is on its way. */
 async function example(url, say, quiet) {
   const mine = ++open.count, name = decodeURIComponent(url.split('/').pop()); if (!quiet) tell(T.opening);
-  // As bytes: Chromium can't give a file that is still being preloaded as a blob
-  const file = await fetch(url).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const file = await bytes(url);
   if (mine !== open.count) return;
   if (file) return open({ files: [new File([file], name)], name }, { example: say, quiet, mine });
   busy(false); if (!quiet || root.querySelector('.held')) tell(T.net, true);
@@ -112,4 +116,4 @@ async function example(url, say, quiet) {
 for (const b of document.querySelectorAll('[data-example]')) b.addEventListener('click', () => example(b.dataset.example, b.dataset.cap));
 function wake() { if (!view) example(root.dataset.first, cap.lastElementChild.textContent, true); }
 start(); wake();
-for (const box of document.querySelectorAll('[data-wait]')) if (box !== root) window.ready(box);
+for (const box of document.querySelectorAll('[data-wait]')) if (box !== root) ready(box);

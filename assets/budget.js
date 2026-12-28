@@ -1,4 +1,4 @@
-import { $, el, kpis, pct, money, columns, bars, table, onResize, hide } from './charts.js';
+import { $, json, el, kpis, pct, money, columns, bars, table, onResize, hide } from './charts.js';
 
 const { full, short, axis } = money('$');
 const fy = y => `${y - 1}-${String(y).slice(2)}`;
@@ -131,11 +131,7 @@ function heat(ids) {
   $('c-heat').replaceChildren(el('thead', {}, head), body);
 }
 
-fetch('/data/budget.json')
-  .then(r => {
-    if (!r.ok) throw r.status;
-    return r.json();
-  })
+json('/data/budget.json')
   .then(j => {
     D = j;
     st.year = j.years.indexOf(2024);
