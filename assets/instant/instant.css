@@ -1,0 +1,170 @@
+/* What the dashboard for a visitor's own file adds to dash.css. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bi-name h2:focus { outline: none; }
+.bi-name h2 { overflow: hidden; max-width: 26em; text-overflow: ellipsis; white-space: nowrap; }
+.bi-tabs i, .bi .tool i { min-width: 22px; margin-inline-start: 8px; padding: 1px 6px; background: #ffe04a; color: #14161a; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; }
+.bi .tool i { margin: 0; }
+.bi .cap { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: flex-start; justify-content: space-between; }
+.bi .cap h3 { flex: 1 1 7em; overflow-wrap: anywhere; }
+.bi .card .cap .seg { flex: none; margin: 0; }
+.bi .cap .seg button { min-height: 38px; padding: 0 11px; font-size: 14px; }
+.bi .pk { flex: 0 1 auto; }
+.bi .pk select { max-width: 15em; min-height: 38px; padding: 4px 8px; border: 1px solid var(--soft); border-radius: 0; background: var(--card); font-size: 15px; }
+.bi .ib { flex: none; display: grid; place-items: center; width: 40px; height: 38px; margin: -7px -10px -7px 0; border: 1px solid transparent; background: none; color: var(--soft); }
+.bi .ttl { flex: 1 1 auto; margin: -6px 0 -4px; }
+.bi .ttl select { max-width: 100%; margin-inline-start: -10px; padding: 3px 5px; border-color: transparent; color: var(--ink); font-size: 19px; font-weight: 700; font-stretch: 112%; letter-spacing: -.015em; cursor: pointer; }
+.bi .ttl select:hover { border-color: var(--soft); }
+.bi .ttl select { field-sizing: content; }
+.bi select { text-overflow: ellipsis; }
+[dir=rtl] .bi .ib { margin: -7px 0 -7px -10px; }
+.bi .ib:hover { border-color: var(--ink); color: var(--ink); }
+.bi .tool.more { align-self: flex-start; min-height: 38px; margin-top: 10px; }
+.bi-chips bdi { overflow: hidden; max-width: min(22em, 100cqi - 90px); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Settings */
+.bi-set { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: end; padding: 16px var(--pad); border-bottom: 1px solid var(--line); background: var(--paper); }
+.bi-set label { font-size: 14px; color: var(--soft); }
+.bi-set :is(select, input:not([type])) { display: block; max-width: 17em; min-height: 44px; margin-top: 3px; padding: 6px 10px; border: 1px solid var(--soft); border-radius: 0; background: var(--card); color: var(--ink); }
+.bi-set fieldset { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; border: 0; }
+.bi-set legend { margin-bottom: 4px; padding: 0; font-size: 14px; color: var(--soft); }
+.bi-set legend small { display: inline; margin-inline-start: 6px; }
+.bi-set .tick { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--ink); font-size: 16px; }
+.bi-set .tick input { width: 20px; height: 20px; margin: 0; accent-color: var(--blue); }
+
+/* Cards: the grid follows how many there are */
+@container bi (min-width: 1000px) { .bi-k.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .bi-k.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bi-k.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-k.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container bi (max-width: 999px) { .bi-k:is(.n2, .n4) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bi-k:is(.n1, .n3, .n5) > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@container bi (min-width: 620px) and (max-width: 999px) { .bi-k.n3 > :last-child { grid-column: auto !important; } }
+.bi .k-t { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.bi-two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* With few numbers, the row also names the latest, the highest and the lowest */
+.bi .ex p { color: var(--ink); }
+.bi .ex .k-n { font-size: clamp(23px, 2.1cqi, 32px); }
+.bi .all { justify-self: center; margin-top: 12px; }
+.bi .sd { display: flex; flex-direction: column; gap: var(--gap2); }
+.bi .sd > :last-child { flex: 1; }
+
+/* Timeline with bars above and below zero */
+:where(.bi) .tc { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); --foot: 40px; }
+.bi .tc .col .bar { display: block; border: 0; }
+.bi .tc .col .bar i { position: absolute; inset-inline: 0; width: min(74%, 42px); margin-inline: auto; transition: height .35s cubic-bezier(.2, .8, .3, 1), bottom .35s cubic-bezier(.2, .8, .3, 1), background .2s; }
+.bi .tc .g.z { border-color: var(--soft); }
+.bi .tc .col.in .bar i.m { background: var(--red); }
+.bi .tc .col .bar b { bottom: auto; margin-bottom: 4px; pointer-events: none; }
+.bi .tc .col .bar u { left: 50%; width: min(96%, 50px); translate: -50% 50%; margin: 0; }
+.bi .tc:has(.now) .peak:not(.now) .bar b { opacity: 0; }
+.bi .tc .col .mo { visibility: hidden; }
+.bi .tc .col .a { visibility: visible; }
+.bi .tc .col .yr { left: 50%; translate: -50% 0; white-space: nowrap; }
+.bi .tc .col .yr.f { left: 0; translate: 0; }
+@container bi (min-width: 620px) { .bi .tc .col .mo { visibility: hidden; } .bi .tc .col .b { visibility: visible; } }
+@container bi (min-width: 1180px) { .bi .tc .col .mo { visibility: hidden; } .bi .tc .col .c { visibility: visible; } }
+.bi .key i.pt { background: repeating-linear-gradient(-45deg, var(--blue) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1.500px var(--blue); }
+.bi .c-time { --h: 300px; }
+
+/* Rankings */
+.bi .c-rank .rk, .bi .c-change .dv { flex: 1; display: flex; flex-direction: column; }
+.bi .c-rank .rk button, .bi .c-change .dv button { flex: 1 1 38px; max-height: 54px; }
+.bi .rk u { background: var(--blue); }
+@container bi (min-width: 1160px) { .bi .c-rank .rk button { grid-template-columns: minmax(0, 14em) minmax(40px, 1fr) 4.2em 4.6em; } }
+/* A bar that changes side grows and moves at the same time: it must not leave its line on the way */
+.bi :is(.rk, .dv) i { overflow-x: clip; }
+.bi :is(.rk, .dv) .m { background: var(--red); }
+.bi .rk span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A long name loses its end, also when its direction is not the page's */
+.bi :is(.rk, .dv) span[dir=auto], .bi .gr .coh tbody th[dir=auto] { text-align: left; }
+[dir=rtl] .bi :is(.rk, .dv) span[dir=auto], [dir=rtl] .bi .gr .coh:not([dir=ltr]) tbody th[dir=auto] { text-align: right; }
+.bi .dv .bad.p u { background: var(--red); } .bi .dv .bad.n u { background: var(--green); }
+.bi .dv button { grid-template-columns: minmax(0, 11.5em) minmax(40px, 1fr) 5.4em; }
+.bi [aria-pressed=true]:is(.dv button) { background: var(--paper); box-shadow: inset 4px 0 var(--ink); }
+
+/* Colour tables */
+/* Positioned, so that the words for screen readers inside it can't make the page wider */
+.bi .gr { position: relative; flex: 1; display: grid; overflow-x: auto; }
+.bi .gr .coh { width: 100%; font-size: 14px; }
+.bi .gr .coh :is(th, td) { padding: 0; }
+.bi .gr .coh thead th { padding: 0 4px 5px; vertical-align: bottom; }
+.bi .gr .coh thead span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 8em; margin: auto; line-height: 1.2; white-space: normal; text-align: center; }
+.bi .gr .coh tbody th { max-width: 12em; padding-inline-end: 10px; overflow: hidden; text-overflow: ellipsis; }
+.bi .gr .coh td { height: 38px; min-width: 52px; --l: #000; --d: #fff; }
+.bi .gr.hrs .coh td { min-width: 22px; height: 34px; }
+.bi .gr td button { width: 100%; height: 100%; min-height: 38px; padding: 0 4px; border: 0; background: none; color: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bi .gr td:hover { outline: 2px solid var(--ink); outline-offset: -1px; }
+.bi .gr .no { background: var(--paper); }
+
+/* Spread */
+.bi .hi { display: flex; flex: 1; gap: 2px; min-height: 190px; border-bottom: 1px solid var(--soft); }
+.bi .hi i { display: flex; flex: 1; align-items: flex-end; }
+.bi .hi i:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+.bi .hi u { width: 100%; min-height: 1px; background: var(--blue); }
+.bi .hx { position: relative; height: 24px; margin-top: 6px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+.bi .hx span { position: absolute; translate: -50% 0; white-space: nowrap; }
+.bi .hx span:first-child { translate: 0 0; } .bi .hx .z { translate: -100% 0; }
+
+/* Small timelines */
+.bi .mb { display: flex; flex: 1; gap: 2px; min-height: 130px; border-bottom: 1px solid var(--soft); }
+.bi .mb i { position: relative; flex: 1; }
+.bi .mb i:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+.bi .mb u { position: absolute; inset-inline: 0; max-width: 42px; margin-inline: auto; background: var(--off); }
+.bi .mb .in u { background: var(--blue); }
+.bi .mb .in u.m { background: var(--red); }
+.bi .mx { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; color: var(--soft); }
+
+/* Sentences */
+.bi .say { display: grid; margin-bottom: 16px; font-size: 16px; line-height: 1.45; }
+.bi .say li { padding: 11px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.bi .say li:first-child { padding-top: 0; border: 0; }
+.bi .say b { font-variant-numeric: tabular-nums; }
+.bi .nw { white-space: nowrap; }
+
+/* The file */
+.bi .file .card { justify-content: flex-start; }
+.bi .look { display: grid; margin-top: 12px; }
+.bi .look li { padding: 16px 0; border-top: 1px solid var(--line); }
+.bi .look h4 { font-size: 17px; font-weight: 650; line-height: 1.4; }
+.bi .look p { margin-top: 3px; color: var(--soft); overflow-wrap: anywhere; }
+.bi .look .at { font-size: 14px; }
+.bi .look .off h4 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.bi .row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.bi .row2 .mo-b { min-height: 40px; }
+.bi .row2 .mo-b[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+.bi .row2 .st { color: var(--soft); font-size: 14px; }
+.bi .did { margin: 10px 0 0; padding: 0; list-style: none; }
+.bi .did li { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+
+/* What each column was read as */
+.bi .cl { width: 100%; margin-top: 14px; }
+.bi .cl :is(th, td) { padding-block: 9px; }
+.bi .cl tbody th { min-width: 7.5em; overflow-wrap: anywhere; } .bi .cl thead th { white-space: normal; vertical-align: bottom; }
+.bi .cl :last-child { padding-inline-end: 0; }
+
+/* Rows */
+.bi .rowsof .ln { color: var(--soft); font-variant-numeric: tabular-nums; }
+.bi .rowsof td { max-width: 26em; overflow: hidden; text-overflow: ellipsis; }
+.bi .rowsof .ln small { display: inline; font-size: inherit; }
+.bi .rowsof :is(td, th):first-child { display: table-cell; width: auto; min-width: 0; padding-inline-end: 18px; }
+
+@container bi (max-width: 700px) {
+  .bi .c-rank .rk button, .bi .c-change .dv button { flex: 0 0 auto; max-height: none; }
+  .bi .card .cap .seg { flex: 1 1 100%; } .bi .card .cap .seg button { flex: 1; padding: 0 4px; white-space: nowrap; }
+  .bi .pk, .bi .pk select { flex: 1 1 100%; max-width: none; width: 100%; }
+  .bi .dv button { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; } .bi .dv i { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+  @supports (grid-template-columns: subgrid) { .bi .c-rank .rk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 10px; } .bi .c-rank .rk button { grid-column: 1 / -1; grid-template-columns: subgrid; } }
+  .bi-set > label { flex: 1 1 calc(50% - 8px); } .bi-set > label:first-child { flex-basis: 100%; } .bi-set :is(select, input:not([type])) { width: 100%; max-width: none; }
+  .bi .c-time { --h: 230px; } .bi .ttl select { font-size: 17px; }
+}
+@container bi (max-width: 350px) { .bi .ttl select { font-size: 16px; letter-spacing: -.02em; } .bi .k-n { font-size: 23px; } }
+@container bi (max-width: 860px) { .bi-file .bi-act { display: none; } }
+@page { size: A4 landscape; margin: 9mm; }
+@media print {
+  .bi-f, .bi-set, .bi .ib, .bi .pk:not(.ttl) { display: none !important; }
+  .bi .ttl select { appearance: none; padding: 0; margin: 0; }
+  /* a wide table gets smaller letters, and the widest a row of its own */
+  .bi .gr { overflow: visible; }
+  .bi :is(.bi-duo, .bi-two) { grid-auto-flow: dense; } .bi .card:has(.hrs, .yrs) { grid-column: 1 / -1; }
+  .bi .gr :is(.coh, td button) { font-size: 11.5px; }
+  .bi .gr .coh :is(td, thead th) { min-width: 0; padding-inline: 1px; }
+  .bi .gr .coh tbody th { max-width: 11em; }
+}

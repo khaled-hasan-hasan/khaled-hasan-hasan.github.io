@@ -99,6 +99,7 @@ export function columns(svg, o) {
     H = svg.clientHeight,
     N = o.v.length;
   if (!W || !N) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); // on paper the drawing shrinks as a whole
   const L = 56,
     T = 30,
     B = H - 28;
@@ -183,6 +184,7 @@ export function gaps(svg, o) {
     H = svg.clientHeight,
     N = o.v.length;
   if (!W || !N) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); // on paper the drawing shrinks as a whole
   const L = 56,
     T = 24,
     B = H - 46,
@@ -285,6 +287,7 @@ export function calendar(svg, { start, v, hi, unit }) {
     c = (W - L) / weeks;
   svg.setAttribute('width', W);
   svg.setAttribute('height', T + c * 7 + 2);
+  svg.setAttribute('viewBox', `0 0 ${W} ${T + c * 7 + 2}`);
   svg.replaceChildren(
     ...[
       ['Mon', 0],

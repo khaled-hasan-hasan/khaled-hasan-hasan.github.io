@@ -163,7 +163,8 @@
 :where(.bi) .rk .ch, :where(.bi) .lands .ch { text-align: end; }
 .bi [aria-pressed=true]:is(.rk button, .lands button) { background: var(--paper); box-shadow: inset 4px 0 var(--ink); }
 [dir=rtl] .bi [aria-pressed=true]:is(.rk button, .lands button) { box-shadow: inset -4px 0 var(--ink); }
-:where(.bi) .rk .dim { opacity: .5; }
+:where(.bi) .rk .dim :is(span, b) { color: var(--soft); }
+:where(.bi) .rk .dim :is(u, s) { opacity: .4; }
 :where(.bi) .geo { display: grid; gap: 18px; }
 :where(.bi) .map { display: block; width: 100%; max-height: 430px; }
 :where(.bi) .map path { fill: none; stroke-width: .8; stroke-linecap: round; stroke-dasharray: 0 1; transition: stroke .3s; }
@@ -347,4 +348,19 @@
   .bi .raw button, .bi .card .seg button { padding: 0 6px; font-size: 13px; } .bi-act > button { width: 38px; }
   :where(.bi) .play .go { font-size: 14px; } :where(.bi) .ht .hh { margin-inline: -4px; font-size: 11px; }
   :where(.bi) .rk button { gap: 4px 6px; font-size: 14px; } :where(.bi) .lands button { grid-template-columns: 12px minmax(0, 1fr) auto 4em; gap: 7px; padding-inline: 2px; font-size: 14px; }
+}
+
+/* On paper: no buttons, the choices written out, the colours kept, and nothing that would have to scroll */
+@media print {
+  .bi { print-color-adjust: exact; -webkit-print-color-adjust: exact; zoom: .82; border: 0; }
+  .bi :is(.bi-tabs, .bi-act, .bi-hint, .bi-note, .bi-f.more, .seg, .mo, .mo-b, .play, .tool), .bi-chips :is(.plain, svg) { display: none !important; }
+  .bi-f { gap: 4px 30px; padding-block: 10px; }
+  .bi-f:not(.more) label { flex: none !important; }
+  .bi-f select { appearance: none; width: auto !important; min-height: 0; margin: 0; padding: 0; border: 0; font-weight: 650; }
+  .bi :is(.card, .k) { break-inside: avoid; }
+  .bi-body { padding-bottom: 0; }
+  .bi .cal-s { overflow: visible; }
+  .bi .cal { min-width: 0; }
+  .bi .cal-m { font-size: 10px; }
+  .bi .coh th:first-child { position: static; }
 }

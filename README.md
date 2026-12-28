@@ -10,10 +10,12 @@ Source of [smartdatavisions.online](https://smartdatavisions.online), served by 
 | `work/city-budget/handover/` | Sample handover document, as a page and a PDF |
 | `work/hotel-bookings/` | Two hotel revenue reports that agree in total and differ every month |
 | `evidence/` | Every number on the site with its query, plus the SQL, the Python and the checks |
+| `excel-to-dashboard/` | Free tool that turns a visitor's Excel or CSV file into a dashboard inside the browser, also in `ar/excel-to-dashboard/` |
 | `num2sql/` | Free checker for the numbers in an AI-written report, also in `ar/num2sql/` |
 | `tools/compare/` | Free checker that compares two CSV exports in the browser |
 | `zoho-analytics-to-power-bi/` | Migration guide |
 | `assets/dash/` | The shop dashboard: its data file, the calculations, the drawing code and the SQL it shows |
+| `assets/instant/` | The Excel to dashboard tool: reading the file, finding the table, choosing the charts, drawing them |
 | `assets/`, `data/` | Styles, scripts, fonts and the summarised data behind the other pages |
 
 ## Run the checks yourself
@@ -27,6 +29,16 @@ Each report has a folder in `evidence/` with the same files. Run them in order o
 5. `06_break.sql` damages the data on purpose and shows which checks notice
 
 `check.py` works out the same numbers in Python, from the original files.
+
+## Check the Excel to dashboard tool
+
+In `evidence/excel-to-dashboard/`, with Node 22 and Python 3 (pandas, openpyxl, python-calamine):
+
+1. `get.sh` downloads the public files listed in `files.csv` and compares their SHA-256 fingerprints
+2. `node show.mjs files shown` writes down every number the dashboard shows for 20 random choices in each file
+3. `python check.py files shown` works the numbers out again with pandas
+4. `python break.py files shown` changes results on purpose and counts how many `check.py` catches
+5. `python formulas.py files shown` tries the tool's Excel formulas in the original workbooks with LibreOffice
 
 ## Data
 

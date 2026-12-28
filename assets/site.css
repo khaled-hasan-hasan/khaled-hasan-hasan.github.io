@@ -540,6 +540,10 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
   body { font-size: 10.5pt; }
   .top, footer, .btn, .noprint, .skip { display: none !important; }
   section { padding-block: 0 !important; }
+  main > section + section { margin-top: 24pt; }
+  .dark, .dark :is(a, .s, small), pre { background: none; color: inherit; }
+  :is(h2, h3) { break-after: avoid; }
+  #ask, #copy, #own, #gap { display: none; }
   .wrap { width: 100%; }
   .doc { display: block; }
   .doc h2 { margin: 22pt 0 8pt; padding-top: 8pt; border-top-width: 2pt; font-size: 15pt; break-after: avoid; }
@@ -553,5 +557,7 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
   .doc th, .doc td { padding-block: 4.5pt; }
   .doc :is(table, ul) { break-inside: avoid; }
   .doc p { break-after: avoid; }
-  .n, .pass { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .n, .pass, .tag, .dash, .strip, .pic { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .card { break-inside: avoid; }
+  .card svg, .card svg.plot { max-width: 100%; height: auto; }
 }

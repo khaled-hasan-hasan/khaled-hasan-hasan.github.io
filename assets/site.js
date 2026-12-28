@@ -206,15 +206,11 @@
   const here = location.pathname,
     row = document.querySelector('.top .links'),
     links = [...document.querySelectorAll('.top a')].filter(a => a.hash && a.pathname === here),
-    parts = links.map(a => document.getElementById(a.hash.slice(1)));
+    parts = [...document.querySelectorAll('main > section')];
   let now;
   const mark = () => {
-    let on = null,
-      best = -Infinity;
-    parts.forEach((p, i) => {
-      const y = p ? p.getBoundingClientRect().top : Infinity;
-      if (y <= innerHeight * 0.4 && y > best) [on, best] = [links[i], y];
-    });
+    const part = parts.findLast(p => p.getBoundingClientRect().top <= innerHeight * 0.4);
+    const on = links.find(a => part?.id && a.hash === '#' + part.id); // a part without a link in the menu marks nothing
     if (on === now) return;
     now?.removeAttribute('aria-current');
     now = on;
