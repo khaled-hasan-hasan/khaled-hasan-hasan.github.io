@@ -20,10 +20,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
-  <link rel="modulepreload" href="/assets/num2sql/view.js">
+  <script src="/assets/site.js"></script>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/num2sql/view.js" fetchpriority="low">
   <script src="/assets/num2sql/page.js" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "num2sql", "url": "https://smartdatavisions.online/num2sql/", "description": "Paste a report and the data behind it. Every number gets the query that gives it, or a mark that no match was found. Free, in English and Arabic, and your files stay in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": ["en", "ar"], "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Khaled Hasan", "url": "https://smartdatavisions.online/"}}</script>
 </head>
@@ -83,7 +83,7 @@
         <h3>The data</h3>
         <p><b id="data-name" dir="ltr">orders-abroad.csv</b><br><span class="s" id="data-rows" data-first="2,406 rows, 8 columns">2,406 rows, 8 columns</span></p>
         <label class="btn alt">Choose a CSV or Excel file<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls"></label>
-        <label class="field" hidden>Sheet<select id="sheet"></select></label>
+        <label class="field" hidden>Sheet<select id="sheet" autocomplete="off"></select></label>
         <details><summary>Or paste a table from Excel</summary><textarea id="paste" aria-label="Paste the table here, with its column names" spellcheck="false" dir="auto"></textarea></details>
         <p id="data-say" role="status"></p>
       </div>

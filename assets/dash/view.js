@@ -72,7 +72,7 @@ export function view(lang, names, opt = {}) {
   const top = s => `<header class="bi-top"><div class="bi-name"><h2>${T.name}</h2><span>${T.about}</span></div>
 <nav class="bi-tabs" aria-label="${T.name}">${Object.entries(T.tabs).map(([k, t]) => (opt.home ? (k === 'overview' ? `<a href="${opt.home}" aria-current="true">${t}</a>` : `<a href="${opt.home}#view=${k}">${t}</a>`) : button(`go:${k}`, t, s.view === k ? ' aria-current="true"' : ''))).join('')}</nav>
 <div class="bi-act"><span>${T.through}</span><div class="seg raw" role="group" aria-label="${T.raw}">${button('with:0', T.checked, ` aria-pressed="${!s.with}"`)}${button('with:15', T.asis, ` aria-pressed="${s.with === 15}"`)}</div>${button('link', icon('link'), say(T.link))}${button('full', icon(s.wide ? 'less' : 'full'), say(s.wide ? T.full_off : T.full_on))}</div></header>`;
-  const pick = (k, t, first, list, v) => `<label>${t}<select data-set="${k}" data-v="${v ?? ''}">${first ? `<option value="">${first}</option>` : ''}${list.map(([x, n]) => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const pick = (k, t, first, list, v) => `<label>${t}<select autocomplete="off" data-set="${k}" data-v="${v ?? ''}">${first ? `<option value="">${first}</option>` : ''}${list.map(([x, n]) => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
   const filters = s => {
     const ms = Array.from({ length: MONTHS }, (_, m) => [m, mon(m)]), on = (a, b) => ` aria-pressed="${s.from === a && s.to === b}"`, n = MORE.filter(k => set(s[k])).length, chips = active(s);
     const lands = names.countries.map((_, k) => [k, land(k)]).sort((a, b) => (a[0] === 0 ? -1 : b[0] === 0 ? 1 : a[1].localeCompare(b[1], lang)));

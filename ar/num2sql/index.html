@@ -20,11 +20,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js"></script>
   <link rel="preload" href="/assets/fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alexandria-la.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/site.js"></script>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="modulepreload" href="/assets/num2sql/view.js">
+  <link rel="modulepreload" href="/assets/num2sql/view.js" fetchpriority="low">
   <script src="/assets/num2sql/page.js" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "num2sql", "url": "https://smartdatavisions.online/ar/num2sql/", "description": "الصق التقرير وضع البيانات التي كُتب منها. كل رقم يظهر معه الاستعلام الذي يعطيه، أو علامة بأن الأداة لم تجد ما يطابقه. مجانًا، بالعربية والإنجليزية، وملفاتك تبقى داخل متصفحك.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": ["en", "ar"], "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Khaled Hasan", "url": "https://smartdatavisions.online/"}}</script>
 </head>
@@ -84,7 +84,7 @@
         <h3>البيانات</h3>
         <p><b id="data-name" dir="ltr">orders-abroad.csv</b><br><span class="s" id="data-rows" data-first="عدد الصفوف: 2,406، وعدد الأعمدة: 8">عدد الصفوف: 2,406، وعدد الأعمدة: 8</span></p>
         <label class="btn alt">اختر ملف CSV أو Excel<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls"></label>
-        <label class="field" hidden>الورقة<select id="sheet"></select></label>
+        <label class="field" hidden>الورقة<select id="sheet" autocomplete="off"></select></label>
         <details><summary>أو الصق جدولًا من Excel</summary><textarea id="paste" aria-label="الصق الجدول هنا مع أسماء الأعمدة" spellcheck="false" dir="auto"></textarea></details>
         <p id="data-say" role="status"></p>
       </div>

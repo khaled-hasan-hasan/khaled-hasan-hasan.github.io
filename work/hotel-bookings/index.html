@@ -17,11 +17,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
-  <link rel="modulepreload" href="/assets/charts.js">
-  <link rel="preload" href="/data/hotel.json" as="fetch" crossorigin>
+  <script src="/assets/site.js"></script>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/charts.js" fetchpriority="low">
+  <link rel="preload" href="/data/hotel.json" as="fetch" crossorigin fetchpriority="low">
   <script src="/assets/hotel.js" type="module"></script>
 </head>
 <body>
@@ -49,9 +49,9 @@
       <div class="filters">
         <div class="grp">Count revenue by<div class="seg" id="f-by" role="group" aria-label="Count revenue by"><button type="button" data-v="arrival" aria-pressed="true">Arrival date</button><button type="button" data-v="night" aria-pressed="false">Night slept</button></div></div>
         <div class="grp">Hotel<div class="seg" id="f-hotel" role="group" aria-label="Hotel"><button type="button" data-v="1" aria-pressed="true">Resort</button><button type="button" data-v="0" aria-pressed="false">City</button><button type="button" data-v="-1" aria-pressed="false">Both</button></div></div>
-        <label>From<select id="f-from"></select></label>
-        <label>To<select id="f-to"></select></label>
-        <label>Channel<select id="f-ch"></select></label>
+        <label>From<select id="f-from" autocomplete="off"></select></label>
+        <label>To<select id="f-to" autocomplete="off"></select></label>
+        <label>Channel<select id="f-ch" autocomplete="off"></select></label>
       </div>
       <div class="kpis" id="kpis"></div>
       <div class="cards">

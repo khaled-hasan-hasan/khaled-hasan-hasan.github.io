@@ -13,7 +13,7 @@ const report = $('report'),
   say = $('say'),
   bar = $('bar'),
   sheet = $('sheet');
-const first = { text: text.value, answers: JSON.parse($('first').textContent), report: report.innerHTML, sum: $('sum').innerHTML, note: $('note').innerHTML };
+const first = { text: text.defaultValue, answers: JSON.parse($('first').textContent), report: report.innerHTML, sum: $('sum').innerHTML, note: $('note').innerHTML };
 let answers = first.answers;
 
 /* ---- the worker ---- */
@@ -275,4 +275,7 @@ $('gap').addEventListener('submit', async e => {
 /* The words come ahead, as soon as a visitor turns to the tool. */
 for (const box of [$('own'), $('gap')])
   for (const type of ['pointerenter', 'focusin', 'touchstart']) box.addEventListener(type, () => worker || navigator.connection?.saveData || ask({ do: 'words' }).catch(() => {}), { once: true, passive: true });
+const kept = () => paste({ target: $('paste') }); // cells that are in the box without an event: the browser puts them back after a reload or a return
+kept();
+addEventListener('pageshow', () => setTimeout(kept));
 window.ready(document.querySelector('main'));
