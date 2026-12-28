@@ -107,10 +107,11 @@ export function engine({ t, p, name }, lang, opt = {}) {
   const pairName = q => (q.len > 1 ? [T.lastN(q.len, q.st), T.beforeN(q.len)] : [span(q.a, q.b), span(q.was.a, q.was.b)]);
 
   /* Small pieces */
+  const times = q => `×${q < 99.95 ? q.toFixed(1) : q < 9999.5 ? G.format(q) : short(q)}`;
   const change = (a, b, m) => {
     if (b === null || Number.isNaN(a) || Number.isNaN(b)) return '';
     const d = a === b ? 0 : m.part ? (a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? (a / b - 1) * 100 : null; if (d === null) return '';
-    const flat = Math.abs(d) < 0.05, x = m.part ? `${Math.abs(d).toFixed(1)} ${T.points}` : d > 999 ? `×${(a / b).toFixed(1)}` : `${Math.abs(d).toFixed(Math.abs(d) < 9.95 ? 1 : 0)}%`;
+    const flat = Math.abs(d) < 0.05, x = m.part ? `${Math.abs(d).toFixed(1)} ${T.points}` : d > 999 ? times(a / b) : `${Math.abs(d).toFixed(Math.abs(d) < 9.95 ? 1 : 0)}%`;
     return `<span class="ch ${flat ? '' : (m.bad ? d < 0 : d > 0) ? 'up' : 'dn'}">${flat ? T.same : ar && m.part ? `${x} ${d > 0 ? '▲' : '▼'}` : bdi(`${d > 0 ? '▲' : '▼'} ${x}`)}</span>`;
   };
   const inside = s => { const x = slots(stepOf(s)), st = stepOf(s); return s.from === null ? [0, x.size - 1] : [Math.max(0, slot[st](s.from) - x.k0), Math.min(x.size - 1, slot[st](s.to - 1) - x.k0)]; };
@@ -192,7 +193,7 @@ export function engine({ t, p, name }, lang, opt = {}) {
   /** One value next to the average: "86% above the average month". */
   const against = (v, avg, m, st) => {
     const d = m.part ? (v - avg) * (m.unit === '%' ? 100 : 1) : avg > 0 ? (v / avg - 1) * 100 : NaN, a = Math.abs(d), w = m.adds || m.how === 'kinds' ? st : ''; if (Number.isNaN(d)) return ''; if (!m.part && v <= 0) return v < 0 ? T.minus : w ? T.nil(w) : '';
-    return a < 0.05 ? T.usual(w) : !m.part && d >= 200 ? T.timesAvg(bdi((v / avg).toFixed(v / avg < 9.95 ? 1 : 0)), w) : (d > 0 ? T.above : T.below)(bdi(m.part ? `${a.toFixed(1)} ${T.points}` : `${a.toFixed(a < 9.95 ? 1 : 0)}%`), w);
+    return a < 0.05 ? T.usual(w) : !m.part && d >= 200 ? T.timesAvg(bdi(v / avg < 9.95 ? (v / avg).toFixed(1) : G.format(v / avg)), w) : (d > 0 ? T.above : T.below)(bdi(m.part ? `${a.toFixed(1)} ${T.points}` : `${a.toFixed(a < 9.95 ? 1 : 0)}%`), w);
   };
   /** Bars from one line, also when some are below zero. `mark` holds a second value for each bar, drawn as a line across it. */
   const bars = (v, cls, each, mark = []) => {
@@ -344,8 +345,8 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
   const cap = x => x.charAt(0).toUpperCase() + x.slice(1), strong = x => `<b>${x}</b>`, val = (v, m) => strong(bdi(esc(short(v, m)))), who = (d, x) => strong(auto(label(d, x)));
   const facts = (s, m) => {
     const out = [], q = pair(s), st = timed ? stepOf(s) : null, inc = m.adds && m.how !== 'last';
-    if (q) { const a = total(m, q.a, q.b), b = total(m, q.was.a, q.was.b), [A, B] = pairName(q), d = m.part ? Math.abs(a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? Math.abs(a / b - 1) * 100 : 0; if (d >= 0.5 && !Number.isNaN(d)) out.push((a > b ? T.sUp : T.sDown)(esc(m.title), strong(bdi(m.part ? `${d.toFixed(1)} ${T.points}` : d > 999 ? `×${(a / b).toFixed(1)}` : `${d.toFixed(d < 9.95 ? 1 : 0)}%`)), A, B, bdi(esc(short(b, m))), val(a, m))); }
-    if (timed && (inc || m.how === 'kinds')) { const x = slots(st), v = series(m, st), l = wholes(s, m); if (l.length > 3) { const top = l.reduce((i, j) => (v[j] > v[i] ? j : i)), avg = l.reduce((k, i) => k + v[i], 0) / l.length; if (avg > 0 && v[top] > avg * 1.1) out.push(T.sBest(strong(cap(slotName(st, x.k0 + top))), val(v[top], m), strong(bdi(v[top] / avg > 10 ? `×${(v[top] / avg).toFixed(0)}` : pct(v[top] / avg - 1, 0))))); } }
+    if (q) { const a = total(m, q.a, q.b), b = total(m, q.was.a, q.was.b), [A, B] = pairName(q), d = m.part ? Math.abs(a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? Math.abs(a / b - 1) * 100 : 0; if (d >= 0.5 && !Number.isNaN(d)) out.push((a > b ? T.sUp : T.sDown)(esc(m.title), strong(bdi(m.part ? `${d.toFixed(1)} ${T.points}` : d > 999 ? times(a / b) : `${d.toFixed(d < 9.95 ? 1 : 0)}%`)), A, B, bdi(esc(short(b, m))), val(a, m))); }
+    if (timed && (inc || m.how === 'kinds')) { const x = slots(st), v = series(m, st), l = wholes(s, m); if (l.length > 3) { const top = l.reduce((i, j) => (v[j] > v[i] ? j : i)), avg = l.reduce((k, i) => k + v[i], 0) / l.length; if (avg > 0 && v[top] > avg * 1.1) out.push(T.sBest(strong(cap(slotName(st, x.k0 + top))), val(v[top], m), strong(bdi(v[top] / avg > 10 ? times(Math.round(v[top] / avg)).replace('.0', '') : pct(v[top] / avg - 1, 0))))); } }
     const lose = M.find(x => x.lose) ?? m; let minus = null;
     for (const d of p.dims.slice(0, 5)) {
       if (s.f[d]) continue; const l = ranked(s, m, d), all = l.reduce((a, r) => a + r[1], 0);

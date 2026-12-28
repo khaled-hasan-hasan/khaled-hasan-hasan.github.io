@@ -63,7 +63,7 @@ export function view(lang, names, opt = {}) {
     if (a === null || b === null) return '';
     const d = points ? (a - b) * 100 : b > 0 ? (a / b - 1) * 100 : null;
     if (d === null) return '';
-    const flat = Math.abs(d) < 0.05, good = bad ? d < 0 : d > 0, t = points ? `${Math.abs(d).toFixed(1)} ${T.points}` : d > 999 ? `×${(a / b).toFixed(1)}` : `${Math.abs(d).toFixed(Math.abs(d) < 9.95 ? 1 : 0)}%`;
+    const flat = Math.abs(d) < 0.05, good = bad ? d < 0 : d > 0, t = points ? `${Math.abs(d).toFixed(1)} ${T.points}` : d > 999 ? `×${a / b < 99.95 ? (a / b).toFixed(1) : G.format(a / b)}` : `${Math.abs(d).toFixed(Math.abs(d) < 9.95 ? 1 : 0)}%`;
     return `<span class="ch ${flat ? '' : good ? 'up' : 'dn'}">${flat ? T.same : ar && points ? `${t} ${d > 0 ? '▲' : '▼'}` : bdi(`${d > 0 ? '▲' : '▼'} ${t}`)}</span>`;
   };
   const active = s => FILTERS.filter(k => set(s[k]));
