@@ -19,6 +19,9 @@
 @font-face { font-family: "Alexandria Naskh"; src: local("Noto Naskh Arabic UI"), local("NotoNaskhArabicUI"), local("NotoNaskhArabicUI-Regular"), local("Noto Naskh Arabic"), local("Noto Naskh Arabic Regular"), local("NotoNaskhArabic-Regular"); font-weight: 400 599; size-adjust: 126%; ascent-override: 76.8%; descent-override: 19.9%; line-gap-override: 0%; unicode-range: U+600-6FF, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
 @font-face { font-family: "Alexandria Naskh"; src: local("Noto Naskh Arabic UI Bold"), local("NotoNaskhArabicUI-Bold"), local("Noto Naskh Arabic Bold"), local("NotoNaskhArabic-Bold"); font-weight: 600 750; size-adjust: 134%; ascent-override: 72.2%; descent-override: 18.7%; line-gap-override: 0%; unicode-range: U+600-6FF, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
 
+/* Every colour below has a light and a dark value. The device decides, until the visitor presses the button in the menu (site.js). */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fff, #121316);
@@ -104,6 +107,12 @@ img { display: block; max-width: 100%; height: auto; }
 .top .links [aria-current] { font-weight: 650; box-shadow: inset 0 -3px var(--ink); text-decoration: none; }
 .top .talk { padding: 8px 18px; border: 2px solid var(--ink); font-weight: 650; }
 .top .talk:is(:hover, [aria-current]) { background: var(--ink); color: var(--bg); text-decoration: none; }
+.theme { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-inline: -11px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.theme svg { width: 22px; height: 22px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .moon { stroke: light-dark(currentColor, transparent); }
+.theme .sun { stroke: light-dark(transparent, currentColor); }
+.theme:hover { background: var(--paper); }
+@media (scripting: none) { .theme { display: none; } }
 footer { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center; padding: 28px var(--side); border-top: 1px solid var(--line); font-size: 15px; }
 footer span { margin-inline-end: auto; color: var(--soft); }
 footer a { color: inherit; padding: 6px 0; }
@@ -168,7 +177,11 @@ input, select, textarea { font: inherit; font-size: 16px; color: inherit; }
   .top > a { display: flex; align-items: center; height: 44px; margin-block: 3px 4px; }
   .top .links { order: 1; flex: 1 0 100%; gap: clamp(12px, 3.6vw, 20px); overflow-x: auto; scrollbar-width: none; }
   .top .links a { flex: none; font-size: 15px; padding-block: 9px 11px; }
+  .theme { margin: 3px 0 4px; }
 }
+@media (max-width: 480px) { .top { column-gap: 6px; } .theme { margin-inline: -4px; } }
+@media (max-width: 400px) { .top { column-gap: 2px; } .top .me { font-size: 18px; } .top .talk { padding-inline: 12px; } }
+@media (max-width: 366px) { .top { column-gap: 0; } .top .me { font-size: 17px; } .top > :is(.lang, .talk) { font-size: 14px; } .top .talk { padding-inline: 9px; } }
 @media (max-width: 480px) { .row .btn { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
@@ -541,7 +554,7 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
 /* Print */
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
-  :root { color-scheme: light; }
+  :root, :root[data-theme] { color-scheme: light; }
   body { font-size: 10.5pt; }
   .top, footer, .btn, .noprint, .skip { display: none !important; }
   main > section { padding-block: 0 !important; }

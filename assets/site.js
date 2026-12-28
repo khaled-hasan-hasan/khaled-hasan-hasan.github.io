@@ -7,6 +7,47 @@ function whole(f) {
   addEventListener('load', go);
 }
 
+/* Light or dark. The device decides, until the visitor presses the button in the menu.
+   Pressing back to what the device wants forgets the choice, so the page follows the device again. */
+{
+  const root = document.documentElement,
+    device = matchMedia('(prefers-color-scheme: dark)');
+  let mine = null;
+  const dark = () => (mine ? mine === 'dark' : device.matches);
+  const show = () => {
+    if (mine) root.dataset.theme = mine;
+    else delete root.dataset.theme;
+    const say = root.lang === 'ar' ? (dark() ? 'الوضع الفاتح' : 'الوضع الداكن') : dark() ? 'Light theme' : 'Dark theme';
+    for (const b of document.querySelectorAll('.theme')) {
+      b.title = say;
+      b.setAttribute('aria-label', say);
+    }
+  };
+  // A browser can refuse to keep anything. Then the choice lasts as long as the page.
+  const read = () => {
+    try {
+      const kept = localStorage.getItem('theme');
+      mine = kept === 'light' || kept === 'dark' ? kept : null;
+    } catch {}
+    show();
+  };
+  read();
+  whole(show);
+  document.addEventListener('click', e => {
+    if (!e.target.closest?.('.theme')) return;
+    const next = !dark();
+    mine = next === device.matches ? null : next ? 'dark' : 'light';
+    try {
+      if (mine) localStorage.setItem('theme', mine);
+      else localStorage.removeItem('theme');
+    } catch {}
+    show();
+  });
+  device.addEventListener?.('change', show);
+  addEventListener('storage', read);
+  addEventListener('pageshow', e => e.persisted && read());
+}
+
 /* This file is read before the page is drawn, so the page answers from its first second.
 
    A part that needs a script of its own has the attribute data-wait until that script calls ready().
@@ -291,6 +332,7 @@ function whole(f) {
       ready = a.dataset.slip && document.getElementById(a.dataset.slip);
     if (!code && !a.dataset.r && !ready) return;
     e.preventDefault();
+    if (e.detail > 1) return; // the second press of a double click: the first one opens the window
     if (ready) return slip(ready);
     try {
       if (code) return await file(a);
