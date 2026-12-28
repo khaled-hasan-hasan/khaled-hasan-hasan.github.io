@@ -47,15 +47,15 @@ const ORDERS = 'COUNT(DISTINCT CASE WHEN s.Amount > 0 THEN s.InvoiceNo END)';
 function questions(s, i) {
   let q = `SELECT 'total', ${i}, 0, ${six(s)}\n${source(s, names)};\n`;
   if (s.from >= 12) q += `SELECT 'before', ${i}, 0, ${six(s)}\n${source(s, names, { yearBack: true })};\n`;
-  if (i % 4 === 0) {
+  if (i % 4 === 0) { // the lists of groups, countries and hours leave out their own choice, as the page does
     q += by('month', i, MONTH, source(always(s), names), six(s));
-    q += by('group', i, 'g.ProductGroup', source(s, names, { always: ['group'] }), six(s));
-    q += by('country', i, 's.Country', source(s, names), six(s));
+    q += by('group', i, 'g.ProductGroup', source({ ...s, group: null }, names, { always: ['group'] }), six(s));
+    q += by('country', i, 's.Country', source({ ...s, country: null }, names), six(s));
     if (s.from >= 12) {
-      q += by('groupBefore', i, 'g.ProductGroup', source(s, names, { always: ['group'], yearBack: true }), six(s));
-      q += by('countryBefore', i, 's.Country', source(s, names, { yearBack: true }), six(s));
+      q += by('groupBefore', i, 'g.ProductGroup', source({ ...s, group: null }, names, { always: ['group'], yearBack: true }), six(s));
+      q += by('countryBefore', i, 's.Country', source({ ...s, country: null }, names, { yearBack: true }), six(s));
     }
-    q += by('hour', i, HOUR, source(s, names), six(s));
+    q += by('hour', i, HOUR, source({ ...s, week: null, hour: null }, names), six(s));
   }
   if (i % 4 === 1) { // from the plain sum of the file to the checked total
     const all = { ...s, with: 7 };
@@ -64,18 +64,18 @@ function questions(s, i) {
     q += by('plain', i, MONTH, source(always(all), names), "SUM(s.Amount), SUM(CASE WHEN s.Kind = 'Product' THEN s.Amount ELSE 0 END)");
   }
   if (i % 4 === 2) { // the customers page
-    const p = { ...s, who: null, customer: null }, known = f => and(f, 's.CustomerID IS NOT NULL');
+    const all = { ...s, who: null }, known = f => and(f, 's.CustomerID IS NOT NULL'); // coming back is asked of every kind of order
     q += `WITH c AS (SELECT s.CustomerID, SUM(s.Amount) AS Sales, ${ORDERS} AS Orders
-${known(source(p, names))}
+${known(source(s, names))}
 GROUP BY s.CustomerID),
 r AS (SELECT *, ROW_NUMBER() OVER (ORDER BY Sales DESC, CustomerID) AS n, COUNT(*) OVER () AS k FROM c WHERE Orders > 0)
 SELECT 'often', ${i}, CASE WHEN Orders < 3 THEN Orders WHEN Orders < 6 THEN 3 WHEN Orders < 11 THEN 4 ELSE 5 END, COUNT(*), SUM(Sales), SUM(CASE WHEN n <= ROUND(k * 0.1, 0) THEN Sales ELSE 0 END)
 FROM r GROUP BY CASE WHEN Orders < 3 THEN Orders WHEN Orders < 6 THEN 3 WHEN Orders < 11 THEN 4 ELSE 5 END;\n`;
-    if (s.from >= 12) q += `WITH now AS (SELECT s.CustomerID, ${ORDERS} AS Orders\n${known(source(p, names))}\nGROUP BY s.CustomerID),
-old AS (SELECT s.CustomerID, SUM(s.Amount) AS Sales, ${ORDERS} AS Orders\n${known(source(p, names, { yearBack: true }))}\nGROUP BY s.CustomerID)
+    if (s.from >= 12) q += `WITH now AS (SELECT s.CustomerID, ${ORDERS} AS Orders\n${known(source(all, names))}\nGROUP BY s.CustomerID),
+old AS (SELECT s.CustomerID, SUM(s.Amount) AS Sales, ${ORDERS} AS Orders\n${known(source(s, names, { yearBack: true }))}\nGROUP BY s.CustomerID)
 SELECT 'quiet', ${i}, 0, COUNT(*), COUNT(CASE WHEN ISNULL(now.Orders, 0) = 0 THEN 1 END), ISNULL(SUM(CASE WHEN ISNULL(now.Orders, 0) = 0 THEN old.Sales END), 0)
 FROM old LEFT JOIN now ON now.CustomerID = old.CustomerID WHERE old.Orders > 0;\n`;
-    q += `WITH b AS (SELECT DISTINCT s.CustomerID, ${MONTH} AS m\n${known(and(source(always(p), names), 's.Amount > 0'))}),
+    q += `WITH b AS (SELECT DISTINCT s.CustomerID, ${MONTH} AS m\n${known(and(source(always(all), names), 's.Amount > 0'))}),
 f AS (SELECT CustomerID, MIN(m) AS m FROM b GROUP BY CustomerID)
 SELECT 'stay', ${i}, f.m * 100 + b.m - f.m, COUNT(*) FROM b JOIN f ON f.CustomerID = b.CustomerID GROUP BY f.m * 100 + b.m - f.m;\n`;
   }

@@ -548,6 +548,7 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
   main > section + section { margin-top: 24pt; }
   .dark, .dark :is(a, .s, small), pre { background: none; color: inherit; }
   :is(h2, h3) { break-after: avoid; }
+  :where([dir=rtl]) :is(h2, h3) { padding-top: .35em; } /* the hamza of a heading at the top of a sheet was printed at the end of the sheet before */
   #ask, #copy, #own, #gap { display: none; }
   .wrap { width: 100%; }
   .doc { display: block; }

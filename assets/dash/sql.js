@@ -52,7 +52,7 @@ export const MEASURE = {
   buyers: every => (every ? 'COUNT(DISTINCT s.CustomerID)' : 'COUNT(DISTINCT CASE WHEN s.Amount > 0\n                           THEN s.CustomerID END)'),
   units: every => (every ? 'SUM(s.Quantity)' : 'SUM(CASE WHEN s.Amount <> 0 THEN s.Quantity END)'),
 };
-MEASURE.average = every => `${MEASURE.net(every)}\n     / ${MEASURE.orders(every)}`;
+MEASURE.average = every => `${MEASURE.net(every)}\n     / NULLIF(${MEASURE.orders(every)}, 0)`;
 MEASURE.cancelled = every => `${MEASURE.gone(every)}\n     / ${MEASURE.sold(every)}`;
 
 export const query = (s, what, names) => `SELECT ${MEASURE[what](!!((s.with | 0) & 8))}\n${source(s, names)};`;

@@ -101,6 +101,12 @@ class Shop {
   }
 
   look(s) {
+    // A chart that was pressed keeps its other bars, so its own choice is left out when they are counted
+    const without = (...keys) => (keys.some(k => set(s[k])) ? this.count({ ...s, ...Object.fromEntries(keys.map(k => [k, null])) }) : null);
+    const land = without('country'), pile = without('group'), time = without('week', 'hour'), r = this.count(s); // the tables of products belong to the last count
+    return { ...r, countries: (land ?? r).countries, groups: (pile ?? r).groups, heat: (time ?? r).heat };
+  }
+  count(s) {
     const { start, month, day, week, hour, country, cust, inv, first, product, qty, price, amount, kind } = this;
     const C = this.head.chunks, P = this.products.length, K = this.countries.length, pass = this.orders(s), { ok, kinds, lo, hi, every } = this.lines(s), { back, of } = this.spans(s);
     const M = (n = MONTHS) => new Float64Array(n), none = n => new Int32Array(n).fill(-1);
@@ -220,11 +226,12 @@ class Shop {
     };
   }
 
-  /** The customers page. Orders without a customer number can't be followed, so they are left out. */
+  /** The customers page. Orders without a customer number can't be followed, so they are left out.
+   *  A choice of new or returning customers says who is looked at. Whether they came back is asked of all their orders. */
   people(s) {
     const { start, month, day, country, cust, inv, first, product, price, amount, kind, custNo } = this, C = this.head.chunks, N = this.head.customers;
-    const q = { ...s, who: null, customer: null }, pass = this.orders(q), { ok, kinds, lo, hi } = this.lines(q), { back, of } = this.spans(q);
-    const now = new Float64Array(N), was = new Float64Array(N), orders = new Int32Array(N), ordersWas = new Int32Array(N), last = new Int32Array(N).fill(-1), lastEver = new Int32Array(N).fill(-1), home = new Uint8Array(N), oN = [0, -1, -1];
+    const pass = this.orders({ ...s, who: null }), mine = set(s.who) ? this.orders(s) : pass, { ok, kinds, lo, hi } = this.lines(s), { back, of } = this.spans(s);
+    const again = new Uint8Array(N), now = new Float64Array(N), was = new Float64Array(N), orders = new Int32Array(N), ordersWas = new Int32Array(N), last = new Int32Array(N).fill(-1), lastEver = new Int32Array(N).fill(-1), home = new Uint8Array(N), oN = [0, -1, -1];
     const bought = new Uint8Array(N * MONTHS), start0 = new Uint8Array(N).fill(255);
     for (let c = 0; c < C; c++) {
       const u = cust[c];
@@ -234,6 +241,8 @@ class Shop {
       home[u] = country[c];
       const span = of(c);
       if (a > 0) { bought[u * MONTHS + month[c]] = 1; if (month[c] < start0[u]) start0[u] = month[c]; if (day[c] > lastEver[u]) lastEver[u] = day[c]; }
+      if (span & 1 && a > 0) again[u] = 1;
+      if (!mine[c]) continue;
       if (span & 1) { now[u] += n; if (a > 0) { if (day[c] > last[u]) last[u] = day[c]; if (oN[1] !== inv[c]) { oN[1] = inv[c]; orders[u]++; } } }
       if (span & 2) { was[u] += n; if (a > 0 && oN[2] !== inv[c]) { oN[2] = inv[c]; ordersWas[u]++; } }
     }
@@ -244,9 +253,9 @@ class Shop {
     const total = ids.reduce((t, u) => t + now[u], 0), tenth = Math.round(ids.length / 10), often = [0, 0, 0, 0, 0], oftenNet = [0, 0, 0, 0, 0];
     for (const u of ids) { const b = orders[u] === 1 ? 0 : orders[u] === 2 ? 1 : orders[u] <= 5 ? 2 : orders[u] <= 10 ? 3 : 4; often[b]++; oftenNet[b] += now[u]; }
     const parts = Array.from({ length: 10 }, (_, d) => ids.slice(Math.round((ids.length * d) / 10), Math.round((ids.length * (d + 1)) / 10)).reduce((t, u) => t + now[u], 0));
-    const quiet = []; let quietNet = 0; if (back) for (let u = 1; u < N; u++) if (ordersWas[u] && !orders[u]) { quiet.push(u); quietNet += was[u]; }
+    const quiet = []; let quietNet = 0; if (back) for (let u = 1; u < N; u++) if (ordersWas[u] && !again[u]) { quiet.push(u); quietNet += was[u]; }
     const show = u => [u, custNo[u], home[u], now[u], was[u], orders[u], ordersWas[u], last[u], lastEver[u], first[u]];
-    let kept = 0, before = 0; if (back) for (let u = 1; u < N; u++) if (ordersWas[u]) { before++; if (orders[u]) kept++; }
+    let kept = 0, before = 0; if (back) for (let u = 1; u < N; u++) if (ordersWas[u]) { before++; if (again[u]) kept++; }
     return {
       back, count: ids.length, total, top: tenth ? ids.slice(0, tenth).reduce((t, u) => t + now[u], 0) / total : 0, tenth, parts, often, oftenNet, once: often[0], before, kept,
       cohorts: { size: list(size), stay: stay.map(list) }, best: ids.slice(0, 10).map(show), quiet: quiet.sort((a, b) => was[b] - was[a] || a - b).slice(0, 10).map(show), quietCount: quiet.length, quietNet,
