@@ -11,7 +11,7 @@ Source of [smartdatavisions.online](https://smartdatavisions.online), served by 
 | `work/hotel-bookings/` | Two hotel revenue reports that agree in total and differ every month |
 | `evidence/` | Every number on the site with its query, plus the SQL, the Python and the checks |
 | `excel-to-dashboard/` | Free tool that turns a visitor's Excel or CSV file into a dashboard inside the browser, also in `ar/excel-to-dashboard/` |
-| `num2sql/` | Free checker for the numbers in an AI-written report, also in `ar/num2sql/` |
+| `num2sql/` | Free checker for the numbers in an AI-written report, also in `ar/num2sql/`. Its code has [its own repository](https://github.com/khaled-hasan-hasan/num2sql) |
 | `tools/compare/` | Free tool that opens two Excel or CSV reports and shows where they disagree, also in `ar/tools/compare/` |
 | `zoho-analytics-to-power-bi/` | Migration guide |
 | `assets/dash/` | The shop dashboard: its data file, the calculations, the drawing code and the SQL it shows |
