@@ -443,4 +443,5 @@ if (typeof document !== 'undefined') {
   for (const i of ['keys', 'vals', 'tol']) $(i).addEventListener('input', go);
   setup();
   example().catch(() => {});
+  window.ready(document.querySelector('[data-wait]'));
 }

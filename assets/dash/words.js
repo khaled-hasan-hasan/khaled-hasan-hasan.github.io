@@ -43,7 +43,7 @@ const EN = {
   tests: 'Checks on the full file', testsSay: 'They ran on SQL Server 2025, and I broke the data on purpose to see each one fail.', expected: 'Expected', got: 'Found', pass: 'Pass',
   versus: (n, a) => `I also asked SQL Server the same questions as this page, with ${n} random choices of filters. All ${a} answers were the same.`,
   sql: { here: 'This page', rowsN: 'Rows read', title: 'The query for this number', copy: 'Copy the query', copied: 'Copied', views: 'The views it uses', back: 'It gives the same number on SQL Server.' },
-  loading: 'Reading 1,067,371 rows…', failed: 'The data could not be read here, so the filters are off. The numbers you see are right.', old: 'This browser can’t unpack the data, so the filters are off. The numbers you see are right.',
+  loading: 'Reading 1,067,371 rows…', failed: 'The rows did not load, so the filters can’t answer yet. Check the connection and press again. The numbers you see are right.', old: 'This browser can’t unpack the data, so the filters are off. The numbers you see are right.',
   open: 'Open the full dashboard', noFilter: 'All sales', table2: 'Show as a table', month: 'Month',
 };
 
@@ -90,7 +90,7 @@ const AR = {
   tests: 'اختبارات على الملف كله', testsSay: 'شغّلتها على SQL Server 2025، وأفسدت البيانات عمدًا لأتأكد أن كل اختبار يفشل عندما يجب أن يفشل.', expected: 'المتوقع', got: 'الموجود', pass: 'ناجح',
   versus: (n, a) => `وسألت SQL Server الأسئلة نفسها التي تجيب عنها هذه الصفحة، مع ${n} اختيار عشوائي للفلاتر. كل الإجابات متطابقة، وعددها ${a}.`,
   sql: { here: 'هذه الصفحة', rowsN: 'الصفوف المقروءة', title: 'استعلام هذا الرقم', copy: 'نسخ الاستعلام', copied: 'تم النسخ', views: 'الـ Views المستخدمة', back: 'يعطي الرقم نفسه على SQL Server.' },
-  loading: 'جارٍ قراءة 1,067,371 صفًا…', failed: 'تعذّرت قراءة البيانات هنا، لذلك الفلاتر متوقفة. الأرقام التي تراها صحيحة.', old: 'هذا المتصفح لا يستطيع فك ضغط البيانات، لذلك الفلاتر متوقفة. الأرقام التي تراها صحيحة.',
+  loading: 'جارٍ قراءة 1,067,371 صفًا…', failed: 'لم تُحمَّل الصفوف، لذلك لا تعمل الفلاتر الآن. تأكد من الاتصال واضغط مرة أخرى. الأرقام التي تراها صحيحة.', old: 'هذا المتصفح لا يستطيع فك ضغط البيانات، لذلك الفلاتر متوقفة. الأرقام التي تراها صحيحة.',
   open: 'افتح الداشبورد الكامل', noFilter: 'كل المبيعات', table2: 'اعرضها كجدول', month: 'الشهر',
   groupNames: ['المنزل والديكور', 'المطبخ والمائدة', 'الحقائب والسفر', 'الكريسماس والحفلات', 'الشموع والإضاءة', 'البطاقات والورق والأشغال', 'الألعاب', 'الإكسسوارات', 'الحديقة'],
   countryNames: { 'United Kingdom': 'المملكة المتحدة', EIRE: 'أيرلندا', Germany: 'ألمانيا', France: 'فرنسا', Netherlands: 'هولندا', Spain: 'إسبانيا', Switzerland: 'سويسرا', Belgium: 'بلجيكا', Portugal: 'البرتغال', Australia: 'أستراليا', 'Channel Islands': 'جزر القنال', Italy: 'إيطاليا', Norway: 'النرويج', Sweden: 'السويد', Cyprus: 'قبرص', Finland: 'فنلندا', Austria: 'النمسا', Denmark: 'الدنمارك', Unspecified: 'غير محدد', Greece: 'اليونان', Japan: 'اليابان', USA: 'الولايات المتحدة', Poland: 'بولندا', 'United Arab Emirates': 'الإمارات', Singapore: 'سنغافورة', 'Hong Kong': 'هونغ كونغ', Israel: 'إسرائيل', Malta: 'مالطا', Iceland: 'آيسلندا', Canada: 'كندا', Lithuania: 'ليتوانيا', RSA: 'جنوب أفريقيا', Thailand: 'تايلاند', Bahrain: 'البحرين', Korea: 'كوريا', Brazil: 'البرازيل', 'European Community': 'الاتحاد الأوروبي', 'Czech Republic': 'التشيك', Lebanon: 'لبنان', 'Saudi Arabia': 'السعودية', Nigeria: 'نيجيريا', 'West Indies': 'جزر الهند الغربية', Bermuda: 'برمودا' },

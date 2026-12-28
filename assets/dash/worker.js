@@ -8,9 +8,10 @@ const look = s => { const k = JSON.stringify(FILTERS.map(f => s[f] ?? null)); if
 
 const jobs = {
   async open({ url }) {
-    const r = await fetch(url);
+    const r = await fetch(url), all = Number(r.headers.get('content-length')); let got = 0;
     if (!r.ok) throw new Error(r.status);
-    shop = open(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    const count = new TransformStream({ transform(part, to) { got += part.length; if (all) postMessage({ share: got / all }); to.enqueue(part); } });
+    shop = open(await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     return { names: { countries: shop.countries, products: shop.products, groupNames: shop.groupNames, custNo: Array.from(shop.custNo) } };
   },
   ask({ s }) {

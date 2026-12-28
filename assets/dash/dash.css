@@ -350,6 +350,8 @@
   :where(.bi) .rk button { gap: 4px 6px; font-size: 14px; } :where(.bi) .lands button { grid-template-columns: 12px minmax(0, 1fr) auto 4em; gap: 7px; padding-inline: 2px; font-size: 14px; }
 }
 
+@container bi (max-width: 330px) { .bi-f select { padding-inline: 4px; letter-spacing: -.02em; } }
+
 /* On paper: no buttons, the choices written out, the colours kept, and nothing that would have to scroll */
 @media print {
   .bi { print-color-adjust: exact; -webkit-print-color-adjust: exact; zoom: .82; border: 0; }

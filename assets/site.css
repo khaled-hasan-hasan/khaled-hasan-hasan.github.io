@@ -533,6 +533,11 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
 @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
+/* Pressed before its script had loaded, and done as soon as it has */
+.held { opacity: .5; cursor: progress; }
+#late { position: fixed; inset: auto 0 0; z-index: 20; max-width: none; margin: 0; padding: 14px 24px; background: var(--ink); color: var(--bg); text-align: center; }
+#late button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 650; text-decoration: underline; cursor: pointer; }
+
 /* Print */
 @media print {
   @page { size: A4; margin: 16mm 15mm; }

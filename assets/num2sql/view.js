@@ -25,7 +25,10 @@ export const TEXT = {
     has: 'The closest thing the data does have:',
     guess: 'This is how I read the sentence. Check that it is what the writer meant.',
     unsure: x => `Not sure about ${x}`,
-    several: 'These queries give this number, but the sentence does not make clear which one it means:',
+    several: (one, near) =>
+      near
+        ? one ? 'This query comes close. Check whether the writer rounded the number:' : 'These queries give this number or come close to it. Check which one the writer means, and whether the number is rounded:'
+        : one ? 'This query gives this number, but the sentence does not make clear that this is what it means:' : 'These queries give this number, but the sentence does not make clear which one it means:',
     nearest: 'No query is a clear match. The closest one:',
     where: 'This filter is not in the sentence:',
     gap: d => `The difference is ${d}`,
@@ -75,7 +78,10 @@ export const TEXT = {
     has: 'أقرب ما في البيانات إلى هذه الجملة:',
     guess: 'هكذا فهمت الجملة. تأكد أن هذا ما قصده الكاتب.',
     unsure: x => `لست متأكدًا من ${x}`,
-    several: 'هذه الاستعلامات تعطي الرقم نفسه، والجملة لا توضح أيها المقصود:',
+    several: (one, near) =>
+      near
+        ? one ? 'هذا الاستعلام يعطي رقمًا قريبًا. تأكد هل قرّب الكاتب الرقم:' : 'هذه الاستعلامات تعطي الرقم نفسه أو رقمًا قريبًا منه. تأكد أيها المقصود، وهل الرقم مقرّب:'
+        : one ? 'هذا الاستعلام يعطي الرقم نفسه، لكن الجملة لا توضح أنه المقصود:' : 'هذه الاستعلامات تعطي الرقم نفسه، والجملة لا توضح أيها المقصود:',
     nearest: 'لا يوجد استعلام مطابق بوضوح. والأقرب:',
     where: 'هذا الشرط غير مذكور في الجملة:',
     gap: d => `الفرق ${d}`,
@@ -108,6 +114,7 @@ export const TEXT = {
 /** What the worker can say went wrong, and the same in Arabic. */
 export const ERRORS = {
   'The word list did not load. Check the connection and try again.': 'لم تُحمّل قائمة الكلمات. تأكد من الاتصال وحاول مرة أخرى.',
+  'The tool did not load completely. Check the connection and try again.': 'لم تُحمّل الأداة كاملة. تأكد من الاتصال وحاول مرة أخرى.',
   'There are no rows under the column names.': 'لا توجد صفوف تحت أسماء الأعمدة.',
   'This file has more than 300,000 rows. The Python version has no such limit.': 'في هذا الملف أكثر من 300,000 صف. نسخة Python ليس فيها هذا الحد.',
   'This is an old .xls file. Open it in Excel, save it as .xlsx or .csv, and try again.': 'هذا ملف Excel بالصيغة القديمة. افتحه في Excel واحفظه بصيغة xlsx أو csv ثم حاول مرة أخرى.',
@@ -147,6 +154,14 @@ export function like(a, x) {
   s = text.replace(core, s);
   if (signed) return (x.value < 0 ? '−' : '+') + s.replace(/^[-−+]/, '');
   return a.value < 0 && x.value > 0 ? s.replace(/^[-−]/, '') : s;
+}
+
+/** Is the data's value the number in the report, as far as the report writes it out? */
+function same(a, x) {
+  const core = /\d[\d,]*(?:\.\d+)?/.exec(latin(a.number))?.[0],
+    written = Number(core?.replaceAll(',', '')),
+    scale = written ? Math.abs(a.value) / written : 1;
+  return Math.abs(Math.abs(x.value) / scale - written) <= 0.5000001 / 10 ** (core?.split('.')[1]?.length ?? 0);
 }
 
 /** A query in words. */
@@ -216,8 +231,9 @@ export function slipHtml(a, ar) {
   if (a.verdict === 'none') return `<h3>${T.none(number)}</h3><p class="why">${T.noneWhy}</p>${a.plain ? `<p class="why">${T.has}</p>${box(a.plain)}` : ''}`;
   if (a.verdict === 'unsure') {
     const fits = [x, ...a.others].filter(q => q.fits).slice(0, 3);
-    const list = fits.length ? fits : [x];
-    return `<h3>${T.unsure(number)}</h3><p class="why">${fits.length ? T.several : T.nearest}</p>${list.map(box).join('')}`;
+    const list = fits.length ? fits : [x],
+      near = !fits.every(q => same(a, q)); // 161 fits a report that says 160, but it is not the same number
+    return `<h3>${T.unsure(number)}</h3><p class="why">${fits.length ? T.several(fits.length === 1, near) : T.nearest}</p>${list.map(box).join('')}`;
   }
   const extra = x.assumes.map(([c, v]) => (ar ? `${iso(c)}: ${iso(v)}` : `${c} is ${v}`));
   return `<h3>${esc(say(x, ar))}</h3><span class="big">${ltr(full(x.value, x.percent, a.number))}</span>

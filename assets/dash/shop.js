@@ -10,21 +10,34 @@ const setOf = v => v !== undefined && v !== null && v !== '';
 let state = { ...START }, D, names, V, prev = null, timer = 0;
 const have = new Set([...defs.querySelectorAll('symbol')].map(s => +s.id.slice(1)));
 
+/* The first picture is already in the page. Its numbers come from a small file, the rest when it is wanted. */
+const first = await fetch(new URL('./start.json', here)).then(r => { if (!r.ok) throw r.status; return r.json(); });
+names = first.names; D = { r: first.r, view: 'overview', at: { ...START } };
+V = view(lang, names, { home, checks: first.checks });
+for (const c of app.querySelectorAll('.cal-s')) c.scrollLeft = c.scrollWidth;
+
 /* The worker, and one question at a time. A newer question replaces one that is still waiting. */
-let worker, ready, busy = false, waiting = null, count = 0;
+let worker, ready, busy = false, waiting = null, count = 0, hush = 0;
 const calls = new Map();
 const ask = (job, more = {}) => new Promise((yes, no) => { calls.set(++count, [yes, no]); worker.postMessage({ id: count, job, ...more }); });
 function start() {
   return (ready ??= (async () => {
     if (typeof DecompressionStream === 'undefined') throw new Error('old');
-    note.textContent = V.T.loading; note.hidden = false;
     worker = new Worker(new URL('./worker.js', here), { type: 'module' });
-    worker.addEventListener('message', ({ data }) => { const [yes, no] = calls.get(data.id); calls.delete(data.id); data.error === undefined ? yes(data.ok) : no(new Error(data.error)); });
+    worker.addEventListener('message', ({ data }) => { if (data.share) return share(data.share); const [yes, no] = calls.get(data.id); calls.delete(data.id); data.error === undefined ? yes(data.ok) : no(new Error(data.error)); });
     const fail = new Promise((_, no) => worker.addEventListener('error', () => no(new Error('worker')), { once: true }));
     const { names: all } = await Promise.race([ask('open', { url: new URL('./shop.bin', here).href }), fail]);
     Object.assign(names, all);
-    note.hidden = true; root.classList.add('live');
-  })().catch(e => { note.textContent = e.message === 'old' ? V.T.old : V.T.failed; note.hidden = false; root.classList.add('off'); throw e; }));
+    root.classList.add('live');
+  })().catch(e => { ready = undefined; worker?.terminate(); throw e; }));
+}
+let part = ''; // how much of the file has arrived
+const share = x => { part = ` ${Math.floor(x * 10) * 10}%`; if (note.textContent.startsWith(V.T.loading)) note.textContent = V.T.loading + part; };
+/** The same for a visitor who waits for an answer: the note says what is going on. */
+async function live() {
+  if (root.classList.contains('live')) return;
+  clearTimeout(hush); note.textContent = V.T.loading + part; note.hidden = false;
+  try { await start(); note.hidden = true; } catch (e) { note.textContent = e.message === 'old' ? V.T.old : V.T.failed; throw e; }
 }
 
 /** Changes the state. Without a question for the worker it only redraws. */
@@ -36,7 +49,7 @@ async function go(change, { quiet = false } = {}) {
   if (busy) { waiting = true; return; }
   busy = true;
   try {
-    await start();
+    await live();
     do {
       waiting = false;
       const s = state, got = await ask('ask', { s });
@@ -128,11 +141,10 @@ const act = {
     say(ok ? V.T.copied : V.T.nocopy); void b;
   },
   full: async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await root.requestFullscreen(); } catch { root.classList.toggle('big'); go({ wide: root.classList.contains('big') }, { quiet: true }); } },
-  csv: async () => { await start(); const { text } = await ask('csv', { s: state }), a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = 'gift-shop-products.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); },
+  csv: async () => { await live(); const { text } = await ask('csv', { s: state }), a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = 'gift-shop-products.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); },
 };
 /** What is chosen now. The tests read it. */
 export const now = () => ({ ...state });
-let hush = 0;
 const say = t => { note.textContent = t; note.hidden = false; clearTimeout(hush); hush = setTimeout(() => { note.hidden = true; }, 2600); };
 document.addEventListener('fullscreenchange', () => go({ wide: document.fullscreenElement === root }, { quiet: true }));
 
@@ -198,20 +210,21 @@ app.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && !e.tar
 app.addEventListener('focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) show(e); }); app.addEventListener('focusout', () => { if (byKey) hide(); });
 document.addEventListener('scroll', hide, { passive: true, capture: true });
 
-/* The first picture is already in the page. Its numbers come from a small file, the rest when it is wanted. */
-const first = await fetch(new URL('./start.json', here)).then(r => { if (!r.ok) throw r.status; return r.json(); });
-names = first.names; D = { r: first.r, view: 'overview', at: { ...START } };
-V = view(lang, names, { home, checks: first.checks });
-for (const c of app.querySelectorAll('.cal-s')) c.scrollLeft = c.scrollWidth;
+/* On a home page the rows load ahead when the page has nothing else to do, and at the first touch at the latest.
+   The page of the shop needs them at once, because its address can name a view. */
 if (home) {
-  const wake = () => start().catch(() => {});
+  const wake = () => start().catch(() => {}), { saveData, effectiveType = '4g' } = navigator.connection ?? {};
   for (const t of ['pointerenter', 'focusin', 'touchstart']) root.addEventListener(t, wake, { once: true, passive: true });
+  const soon = () => (window.requestIdleCallback ?? (f => setTimeout(f, 300)))(wake);
+  if (!saveData && effectiveType === '4g') document.readyState === 'complete' ? soon() : addEventListener('load', soon);
+  window.ready(root);
 } else {
-  await start();
-  const s = read(location.hash);
-  if (Object.keys(s).length) go(s); else D.view = 'overview';
   // A link to a view, in the text of the page or typed in the address: open it and bring the dashboard into sight
-  const jump = hash => { stop(); go({ ...START, ...read(hash) }); root.tabIndex = -1; root.focus({ preventScroll: true }); root.scrollIntoView(); };
+  const jump = async hash => { stop(); root.tabIndex = -1; root.focus({ preventScroll: true }); root.scrollIntoView(); await live(); go({ ...START, ...read(hash) }); };
   addEventListener('hashchange', () => { if (location.hash.includes('=')) jump(location.hash); });
   document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a?.hash.includes('=') || root.contains(a) || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); jump(a.hash); });
+  const named = location.hash.includes('=');
+  if (!named) window.ready(root);
+  await live();
+  if (named) { go(read(location.hash)); window.ready(root); }
 }

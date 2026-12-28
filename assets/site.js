@@ -1,3 +1,85 @@
+/* This file is read before the page is drawn, so the page answers from its first second.
+
+   A part that needs a script of its own has the attribute data-wait until that script calls ready().
+   What a visitor does there in the meantime is kept, and done as soon as the part can do it. */
+{
+  let kept = [];
+  const was = new Map(), // the newest value of each field
+    waiting = e => e.target.closest?.('[data-wait]');
+  const keep = (e, el, again) => {
+    e.stopPropagation();
+    kept = kept.filter(k => k.el !== el || k.type !== e.type);
+    kept.push({ el, type: e.type, again });
+    el.classList.add('held');
+  };
+  const field = e => {
+    const f = e.target;
+    if (!waiting(e)) return;
+    was.set(f, [f.value, f.checked]);
+    keep(e, f, () => {
+      if (f.type !== 'file') [f.value, f.checked] = was.get(f);
+      f.dispatchEvent(new Event(e.type, { bubbles: true }));
+    });
+  };
+  // A file can be dropped anywhere on a page that takes files. The browser would leave the page and open it.
+  const files = e => {
+    const box = document.querySelector('[data-wait]:has([type=file])'),
+      to = e.target;
+    if (!box || !e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    if (e.type === 'dragover') return e.stopPropagation();
+    const dataTransfer = new DataTransfer();
+    for (const f of e.dataTransfer.files) dataTransfer.items.add(f);
+    keep(e, box.contains(to) ? to : box, () => to.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer })));
+  };
+  const early = {
+    click(e) {
+      const b = waiting(e) && e.target.closest('button, [data-do]');
+      if (!b || (b.form && b.type === 'submit')) return;
+      e.preventDefault();
+      keep(e, b, () => b.click());
+    },
+    submit(e) {
+      if (!waiting(e)) return;
+      e.preventDefault();
+      keep(e, e.target, () => e.target.requestSubmit(e.submitter));
+    },
+    input: field,
+    change: field,
+    dragover: files,
+    drop: files,
+  };
+  for (const type in early) document.addEventListener(type, early[type], true);
+
+  // again: false forgets the presses, when the part now shows something else
+  window.ready = (box, again = true) => {
+    box.removeAttribute('data-wait');
+    const now = kept.filter(k => box.contains(k.el));
+    kept = kept.filter(k => !now.includes(k));
+    for (const { el } of now) el.classList.remove('held');
+    if (again) for (const k of now) k.again();
+  };
+
+  /* A script that did not arrive leaves buttons that do nothing, so the page says it. */
+  const late = () => {
+    if (!document.body) return addEventListener('DOMContentLoaded', late);
+    if (document.getElementById('late')) return;
+    const ar = document.documentElement.lang === 'ar',
+      p = document.createElement('p'),
+      b = document.createElement('button');
+    p.id = 'late';
+    p.setAttribute('role', 'alert');
+    b.type = 'button';
+    b.textContent = ar ? 'أعد تحميل الصفحة' : 'Reload the page';
+    b.addEventListener('click', () => location.reload());
+    p.append(ar ? 'جزء من الصفحة لم يُحمَّل. ' : 'Part of this page did not load. ', b);
+    document.body.append(p);
+  };
+  const lost = () => document.querySelector('[data-wait]') && late(); // it arrived, but something it needs did not
+  addEventListener('error', e => (e.target === window ? lost() : e.target.localName === 'script' && late()), true);
+  addEventListener('unhandledrejection', lost);
+}
+
 /* Receipts: every highlighted number opens the query and the two results behind it.
    The SQL, Python and data files open in the same window, so they can be read on a phone. */
 {
@@ -178,31 +260,31 @@
 
 /* Home page: add one dollar to the report and watch the comparison catch it. */
 {
-  const b = document.getElementById('break');
-  if (b) {
+  let calm;
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('#break');
+    if (!b) return;
     const say = document.getElementById('break-say'),
-      calm = [...say.childNodes];
-    b.addEventListener('click', () => {
-      const broken = b.dataset.state !== 'bad';
-      b.dataset.state = broken ? 'bad' : '';
-      b.textContent = broken ? b.dataset.off : b.dataset.on;
-      for (const id of ['c-air', 'c-total']) {
-        const row = document.querySelector(`#ledger [data-i=${id}]`),
-          mine = row.querySelector('.mine .n'),
-          gap = row.querySelector('.gapc span');
-        const v = +row.querySelector('.pubv').textContent.replace(/\D/g, '') + (broken ? 1 : 0);
-        mine.textContent = '$' + v.toLocaleString('en-GB');
-        row.classList.toggle('bad', broken);
-        gap.className = broken ? 'fail' : 'pass';
-        gap.firstElementChild.textContent = broken ? '$1' : '$0';
-      }
-      say.replaceChildren(...(broken ? [b.dataset.bad] : calm));
-    });
-  }
+      broken = b.dataset.state !== 'bad';
+    calm ??= [...say.childNodes];
+    b.dataset.state = broken ? 'bad' : '';
+    b.textContent = broken ? b.dataset.off : b.dataset.on;
+    for (const id of ['c-air', 'c-total']) {
+      const row = document.querySelector(`#ledger [data-i=${id}]`),
+        mine = row.querySelector('.mine .n'),
+        gap = row.querySelector('.gapc span');
+      const v = +row.querySelector('.pubv').textContent.replace(/\D/g, '') + (broken ? 1 : 0);
+      mine.textContent = '$' + v.toLocaleString('en-GB');
+      row.classList.toggle('bad', broken);
+      gap.className = broken ? 'fail' : 'pass';
+      gap.firstElementChild.textContent = broken ? '$1' : '$0';
+    }
+    say.replaceChildren(...(broken ? [b.dataset.bad] : calm));
+  });
 }
 
 /* The menu marks the part of the page you are reading. Pressing the name goes back to the top. */
-{
+document.addEventListener('DOMContentLoaded', () => {
   const here = location.pathname,
     row = document.querySelector('.top .links'),
     links = [...document.querySelectorAll('.top a')].filter(a => a.hash && a.pathname === here),
@@ -222,18 +304,18 @@
       row.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: 'smooth' });
     }
   };
-  if (links.length) {
-    addEventListener('scroll', mark, { passive: true });
-    addEventListener('resize', mark);
-    mark();
-  }
-  document.querySelector('.top .me')?.addEventListener('click', e => {
-    if (e.currentTarget.pathname !== here || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    scrollTo({ top: 0 });
-    history.replaceState(null, '', here);
-  });
-}
+  if (!links.length) return;
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+});
+document.addEventListener('click', e => {
+  const me = e.target.closest?.('.top .me');
+  if (!me || me.pathname !== location.pathname || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  scrollTo({ top: 0 });
+  history.replaceState(null, '', me.pathname);
+});
 
 /* Evidence page: open the number that the link points at. */
 {
@@ -242,11 +324,11 @@
     if (d?.tagName === 'DETAILS') d.open = true;
   };
   addEventListener('hashchange', show);
-  show();
+  document.addEventListener('DOMContentLoaded', show);
 }
 
 /* Tables that scroll sideways can be reached with the keyboard. */
-{
+document.addEventListener('DOMContentLoaded', () => {
   const reach = new ResizeObserver(list => {
     for (const { target } of list) {
       const t = target.closest('.scroll');
@@ -254,65 +336,63 @@
     }
   });
   for (const t of document.querySelectorAll('.scroll, .scroll > table')) reach.observe(t);
-}
+});
 
 /* Contact form: it writes the email, the visitor sends it. */
 {
-  const ask = document.getElementById('ask');
-  if (ask) {
-    const ar = document.documentElement.lang === 'ar',
-      mail = 'khaled@smartdatavisions.online';
-    const T = ar
-      ? {
-          gmail: `اضغط إرسال في صفحة Gmail. إذا لم تُفتح، اكتب إلى ${mail}.`,
-          app: `اضغط إرسال في برنامج البريد. إذا لم يُفتح شيء، اكتب إلى ${mail}.`,
-          copied: 'تم نسخ العنوان',
-          no: 'حدد العنوان لنسخه',
-        }
-      : {
-          gmail: `Press Send in the Gmail tab. If no tab opened, write to ${mail}.`,
-          app: `Press Send in your email app. If nothing opened, write to ${mail}.`,
-          copied: 'Address copied',
-          no: 'Select the address to copy it',
-        };
-    const say = t => {
-      document.getElementById('sent').textContent = t;
-    };
-    const pick = v => {
-      const o = [...ask.need.options].find(o => o.dataset.k === v);
-      if (o) o.selected = true;
-    };
-    pick(new URLSearchParams(location.search).get('need'));
-    for (const a of document.querySelectorAll('[data-need]')) a.addEventListener('click', () => pick(a.dataset.need));
-    ask.addEventListener('submit', e => {
-      e.preventDefault();
-      const f = k => ask.elements[k].value.trim();
-      for (const k of ['name', 'msg'])
-        if (!f(k)) {
-          ask.elements[k].value = '';
-          ask.reportValidity();
-          return;
-        }
-      const q = encodeURIComponent,
-        su = q(`${f('need')} - ${f('name')}`),
-        body = q(`${f('msg')}\n\n${f('name')}`.replace(/\r?\n/g, '\r\n'));
-      if (e.submitter?.dataset.via === 'app') {
-        location.href = `mailto:${mail}?subject=${su}&body=${body}`;
-        say(T.app);
-      } else {
-        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${mail}&su=${su}&body=${body}`, '_blank', 'noopener');
-        say(T.gmail);
+  const ar = document.documentElement.lang === 'ar',
+    mail = 'khaled@smartdatavisions.online';
+  const T = ar
+    ? {
+        gmail: `اضغط إرسال في صفحة Gmail. إذا لم تُفتح، اكتب إلى ${mail}.`,
+        app: `اضغط إرسال في برنامج البريد. إذا لم يُفتح شيء، اكتب إلى ${mail}.`,
+        copied: 'تم نسخ العنوان',
+        no: 'حدد العنوان لنسخه',
       }
-    });
-    const copy = document.getElementById('copy');
-    copy.addEventListener('click', async () => {
-      let ok = true;
-      try {
-        await navigator.clipboard.writeText(mail);
-      } catch {
-        ok = false;
+    : {
+        gmail: `Press Send in the Gmail tab. If no tab opened, write to ${mail}.`,
+        app: `Press Send in your email app. If nothing opened, write to ${mail}.`,
+        copied: 'Address copied',
+        no: 'Select the address to copy it',
+      };
+  let need = new URLSearchParams(location.search).get('need');
+  const pick = () => {
+    const o = need && document.querySelector(`#ask option[data-k="${CSS.escape(need)}"]`);
+    if (o) o.selected = true;
+  };
+  document.addEventListener('DOMContentLoaded', pick);
+  document.addEventListener('click', async e => {
+    const to = e.target.closest?.('[data-need], #copy');
+    if (!to) return;
+    if (to.id !== 'copy') {
+      need = to.dataset.need;
+      return pick();
+    }
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(mail);
+    } catch {
+      ok = false;
+    }
+    to.textContent = ok ? T.copied : T.no;
+  });
+  document.addEventListener('submit', e => {
+    const ask = e.target;
+    if (ask.id !== 'ask') return;
+    e.preventDefault();
+    const f = k => ask.elements[k].value.trim();
+    for (const k of ['name', 'msg'])
+      if (!f(k)) {
+        ask.elements[k].value = '';
+        ask.reportValidity();
+        return;
       }
-      copy.textContent = ok ? T.copied : T.no;
-    });
-  }
+    const q = encodeURIComponent,
+      su = q(`${f('need')} - ${f('name')}`),
+      body = q(`${f('msg')}\n\n${f('name')}`.replace(/\r?\n/g, '\r\n')),
+      app = e.submitter?.dataset.via === 'app';
+    if (app) location.href = `mailto:${mail}?subject=${su}&body=${body}`;
+    else window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${mail}&su=${su}&body=${body}`, '_blank', 'noopener');
+    document.getElementById('sent').textContent = app ? T.app : T.gmail;
+  });
 }
