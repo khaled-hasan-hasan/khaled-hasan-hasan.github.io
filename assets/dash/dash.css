@@ -125,8 +125,8 @@
 @container (max-width: 112px) { .bi .k-x i { display: none; } } @container (max-width: 150px) { .bi:lang(ar) .k-x i { display: none; } }
 /* Side by side, the drawings and the sentences of the cards start at the same height */
 @supports (grid-template-rows: subgrid) { .bi-k:has(.k-g) { row-gap: 0; margin-bottom: -10px; } .bi .k:has(.k-g) { display: grid; grid-row: span 5; grid-template: subgrid / minmax(0, 1fr); justify-items: start; margin-bottom: 10px; } .bi .k .k-s { min-height: 0; } }
-/* A line with the months of one product, in the table */
-:where(.bi) .sp { display: block; width: 100%; overflow: visible; }
+/* A line over time: the months of a product in the table */
+:where(.bi) .sp { display: block; width: 100%; height: 30px; margin-top: 8px; overflow: visible; }
 :where(.bi) .sp path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 :where(.bi) .sp .a { stroke: var(--grey); }
 :where(.bi) .sp .b { stroke: var(--blue); stroke-width: 2.500; }
