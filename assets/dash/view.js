@@ -4,7 +4,7 @@
 import { WORDS } from './words.js';
 import { MAP } from './map.js';
 import { symbol, ground, nice } from './pics.js';
-import { MONTHS, SIZES, PRICES } from './engine.js';
+import { MONTHS, SIZES, PRICES, BINS } from './engine.js';
 
 export const START = { view: 'overview', measure: 'net', from: 12, to: 23, country: null, group: null, who: null, size: null, price: null, week: null, hour: null, product: null, customer: null, with: 0, more: false, change: 'countries', focus: null, play: false, find: '', by: 'net', up: false, page: 0, item: null };
 export const MEASURES = ['net', 'orders', 'average', 'buyers', 'cancelled', 'units'];
@@ -29,7 +29,7 @@ export function view(lang, names, opt = {}) {
   const short = v => { const a = Math.abs(v) / 1e3; return sign(v) + '£' + (a >= 9.995e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 999500 ? (a / 1e6).toFixed(2) + 'M' : a >= 99950 ? G.format(a / 1e3) + 'K' : a >= 9995 ? (a / 1e3).toFixed(1) + 'K' : G.format(a)); };
   const pence = v => '£' + (Math.abs(v) / 1e3).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const int = v => (Math.round(v) < 0 ? '−' : '') + G.format(Math.abs(Math.round(v)));
-  const pct = (x, d) => { const v = x * 100, k = d ?? (Math.abs(v) < 9.95 ? 1 : 0); return (v < 0 && v.toFixed(k) !== (0).toFixed(k) && v.toFixed(k) !== '-' + (0).toFixed(k) ? '−' : '') + Math.abs(v).toFixed(k) + '%'; };
+  const pct = (x, d) => { const v = x * 100, k = d ?? (Math.abs(v) < 9.95 ? 1 : 0); return (v < 0 && v.toFixed(k) !== (0).toFixed(k) && v.toFixed(k) !== '-' + (0).toFixed(k) ? '−' : '') + (Math.abs(v) >= 1000 ? G.format(Math.abs(v)) : Math.abs(v).toFixed(k)) + '%'; };
   const tidy = v => { const a = Math.abs(v); return a >= 1e6 ? (a / 1e6).toFixed(2) + 'M' : a >= 99950 ? G.format(a / 1e3) + 'K' : G.format(a); };
   const year = m => 2009 + Math.floor((m + 11) / 12), mi = m => (m + 11) % 12;
   const month = m => `${T.full[mi(m)]} ${year(m)}`, mon = m => `${T.months[mi(m)]} ${year(m)}`;
@@ -94,15 +94,57 @@ ${button('more', `${T.more}${n ? ` <i>${n}</i>` : ''}`, ` class="mo-b" aria-expa
   };
 
   /* Overview */
-  const line = (v, s) => {
-    const n = v.length, hi = Math.max(...v, 1e-9), lo = Math.min(0, ...v), y = x => (27 - ((x - lo) / (hi - lo || 1)) * 24).toFixed(1), x = i => ((i / (n - 1)) * 100).toFixed(1), at = (a, b) => v.slice(a, b + 1).map((q, i) => `${i ? 'L' : 'M'}${x(a + i)} ${y(q)}`).join('');
-    return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${at(0, n - 1)}"/>${s ? `<path class="b" d="${s.from === s.to ? `M${Math.max(0, x(s.from) - 1)} ${y(v[s.from])}h2` : at(s.from, s.to)}"/>` : ''}</svg>`;
+  /** The months of one product, in the table. December 2011 has nine days only, so it would look like a fall and is left out. */
+  const line = (all, s) => {
+    const v = all.slice(0, CUT), n = v.length, hi = Math.max(...v, 1e-9), lo = Math.min(0, ...v), y = x => (27 - ((x - lo) / (hi - lo || 1)) * 24).toFixed(1), x = i => ((i / (n - 1)) * 100).toFixed(1), at = (a, b) => v.slice(a, b + 1).map((q, i) => `${i ? 'L' : 'M'}${x(a + i)} ${y(q)}`).join('');
+    return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${at(0, n - 1)}"/>${s.from < CUT ? `<path class="b" d="${s.from === s.to ? `M${Math.max(0, x(s.from) - 1)} ${y(v[s.from])}h2` : at(s.from, s.to)}"/>` : ''}</svg>`;
+  };
+  /* Each headline card has a small chart that answers a question of its own: since when sales are ahead, on which day orders come in, what an order is worth,
+     who buys, when most was cancelled, what sells most. The mark in full colour is the one the sentence under it names. */
+  const date = (d, withYear) => { const x = new Date(Date.UTC(2009, 11, 1 + d)); return `${x.getUTCDate()} ${T.full[x.getUTCMonth()]}${withYear ? ` ${x.getUTCFullYear()}` : ''}`; };
+  const ends = (a, b) => `<div class="k-x"><span>${a}</span> <span>${b}</span></div>`, end = m => `${T.months[mi(m)]}<i> ${year(m)}</i>`, tall = (v, hi) => (v > 0 ? `height:max(2px,${((v / hi) * 100).toFixed(1)}%)` : 'height:0');
+  const brief = v => (v >= 9950 ? G.format(v / 1e3) + 'K' : v >= 1000 ? (v / 1e3).toFixed(1) + 'K' : G.format(v));
+  const bin = b => { const f = x => '£' + (x >= 1e6 ? x / 1e6 + 'K' : x / 1e3); return b === 0 ? T.upTo(f(BINS[1])) : BINS[b + 1] === Infinity ? T.over(f(BINS[b])) : T.range(f(BINS[b]), f(BINS[b + 1])); };
+  const shares = (s, r) => { const { known, once } = r.cards, n = r.now.buyers; return s.from === 0 ? [[T.again, n - once, 'var(--blue)'], [T.once, once, 'var(--off)']] : [[T.known, known, 'var(--blue)'], [T.fresh, n - known, 'var(--green)']]; };
+  const CHART = {
+    net: (s, r) => {
+      const { days, now, was, since, half } = r.cards.pace, n = days.length, v = was ? now.map((q, j) => q - was[j]) : now, last = v[n - 1], top = Math.max(0, ...v), low = Math.min(0, ...v), y = q => (((top - q) / (top - low || 1)) * 44).toFixed(1), at = [[0, 0]];
+      v.forEach((q, j) => { const [a, p] = at[at.length - 1], b = ((j + 1) / n) * 100; if (p * q < 0) at.push([a + ((b - a) * p) / (p - q), 0]); at.push([b, q]); }); // where it crosses the line it is exactly nothing
+      const area = (cls, f) => `<path class="${cls}" d="M0 ${y(0)}${at.map(([x, q]) => `L${x.toFixed(1)} ${y(f(q, 0))}`).join('')}L100 ${y(0)}Z"/>`, one = s.from === s.to;
+      const text = !r.now.orders && !r.now.net ? T.closed : !was ? (half === null ? T.closed : T.halfBy(date(half, s.to - s.from > 11))) : Math.abs(last) < 500 ? T.level : (last > 0 ? T.ahead : T.behind)(since < 0 ? '' : date(since, s.to - s.from > 11));
+      return [`<div class="k-p"><svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">${was ? area('up', Math.max) + area('dn', Math.min) : area('on', q => q)}<path class="z" d="M0 ${y(0)}H100"/></svg><div class="hv">${days.map((_, j) => `<i data-tip="s${j}"></i>`).join('')}</div></div>${one ? ends(`1 ${T.months[mi(s.from)]}`, `${date(days[n - 1]).split(' ')[0]} ${T.months[mi(s.from)]}`) : ends(end(s.from), end(s.to))}`, text, 'gp'];
+    },
+    orders: (s, r) => {
+      const v = r.weeks, all = sum(v), hi = Math.max(1, ...v), top = v.map((q, w) => w).filter(w => v[w] === hi), D = T.weekdays, none = v.filter(q => !q).length === 1 && all > 99 ? D[v.indexOf(0)] : '';
+      return [`<div class="k-b">${v.map((q, w) => `<button type="button" tabindex="-1" data-do="week:${w}" data-tip="o${w}" aria-pressed="${s.week === w}" aria-label="${esc(`${D[w]}: ${int(q)} ${T.m.orders}`)}"${top.length < 3 && top.includes(w) ? ' class="hot"' : ''}><i style="${tall(q, hi)}"></i></button>`).join('')}</div><div class="k-x wd">${T.day1.map(d => `<span>${d}</span>`).join('')}</div>`,
+        !all ? T.closed : all === 1 ? T.oneDay(D[top[0]]) : top.length === 1 ? T.busy(D[top[0]], none) : top.length === 2 ? T.bothDays(D[top[0]], D[top[1]]) : T.noDay, 'wk'];
+    },
+    average: (s, r) => {
+      const { bins, middle } = r.cards, n = sum(bins), hi = Math.max(1, ...bins), at = middle === null ? -1 : BINS.findIndex((x, b) => middle <= BINS[b + 1]);
+      return [`<div class="k-b">${bins.map((q, b) => `<i data-tip="a${b}"${b === at ? ' class="hot"' : ''}><i style="${tall(q, hi)}"></i></i>`).join('')}</div><div class="k-x tk">${[[1, '£10'], [4, '£100'], [7, '£1K'], [10, '£10K']].map(([b, t]) => `<span style="left:${((b / bins.length) * 100).toFixed(1)}%">${t}</span>`).join('')}</div>`, n > 2 ? T.middle(bdi(middle < 9995 ? pence(middle) : full(middle))) : n ? T.few(n) : T.closed, 'hs'];
+    },
+    buyers: (s, r) => {
+      const n = r.now.buyers, list = shares(s, r), gone = r.was ? r.was.buyers - r.cards.stayed : 0;
+      return [`<div class="k-s2" dir="${T.dir}">${list.map(([, q, c], k) => (q ? `<i data-tip="b${k}" style="flex:${q};background:${c}"></i>` : '')).join('') || '<i></i>'}</div><div class="k-l" dir="${T.dir}">${list.map(([t, q, c], k) => `<span data-tip="b${k}"><i style="--c:${c}"></i><b>${int(q)}</b> ${t}</span>`).join('')}</div>`,
+        s.who === 'none' ? T.noFollow.charAt(0).toUpperCase() + T.noFollow.slice(1) : set(s.customer) && n ? (r.cards.stayed ? T.wasToo : r.cards.known ? T.wasOnce : T.isFresh) : r.was?.buyers && !set(s.who) ? T.lost(int(gone)) : !n ? T.noOne : n === r.cards.once ? T.noMore : T.more1(bdi(pct((n - r.cards.once) / n, 0))), 'sg'];
+    },
+    cancelled: (s, r) => {
+      const v = monthly('cancelled', r), a = Math.min(s.from, Math.max(0, s.to - 11)), z = Math.max(s.to, Math.min(CUT - 1, a + 11)), ms = Array.from({ length: z - a + 1 }, (_, i) => a + i), hi = Math.max(1e-9, ...ms.map(m => v[m] ?? 0)), one = s.from === s.to, by = one ? (s.from ? s.from - 1 : 1) : null;
+      const mine = ms.filter(m => m >= s.from && m <= s.to && (m !== CUT || one)), most = Math.max(0, ...mine.map(m => v[m] ?? 0)), top = mine.filter(m => most && v[m] === most), lone = mine.reduce((x, m) => (r.months.gone[m] > r.months.gone[x] ? m : x), mine[0]);
+      return [`<div class="k-b">${ms.map(m => `<button type="button" tabindex="-1" data-do="month:${m}" data-tip="x${m}" aria-pressed="${one && s.from === m}" aria-label="${esc(`${mon(m)}: ${told('cancelled', v[m])}`)}" class="${m >= s.from && m <= s.to ? 'in' : ''}${top.includes(m) ? ' hot' : ''}${m === CUT ? ' part' : ''}"><i style="${tall(v[m] ?? 0, hi)}"></i></button>`).join('')}</div>${ends(end(a), end(z))}`,
+        !r.now.rows ? T.closed : one ? (s.from ? T.monthBefore : T.monthAfter)(v[by] === null ? '' : bdi(pct(v[by], 1))) : top.length > 1 ? T.worstOf(bdi(pct(most, 1)), top.length) : top.length ? T.worst(mon(top[0]), bdi(pct(most, 1))) : r.months.gone[lone] > 0 ? T.goneIn(mon(lone), bdi(full(r.months.gone[lone]))) : T.noneBack.replace(/\.$/, ''), 'mc'];
+    },
+    units: (s, r) => {
+      const l = r.cards.most, per = r.now.units / (r.now.orders || 1);
+      return [`<div class="k-t3">${l.map(([p, n]) => `<button type="button" tabindex="-1" data-do="product:${p}" data-tip="u${p}" aria-pressed="${s.product === p}" aria-label="${esc(`${label(p)}: ${[...new Set([brief(n), int(n)])].join('. ')}`)}">${pic(p)}<b>${brief(n)}</b></button>`).join('')}</div>`, !l.length ? T.closed : set(s.product) ? T.perOrder(bdi(per >= 9.95 ? tidy(per) : String(+per.toFixed(1)))) : l[1]?.[1] === l[0][1] ? T.topTie : T.topItem(product(l[0][0])), 'it'];
+    },
   };
   const kpis = (s, r) => `<div class="bi-k">${MEASURES.map(k => {
-    const f = FORM[k], a = f.now(r.now), b = r.was && f.now(r.was);
+    const f = FORM[k], a = f.now(r.now), b = r.was && f.now(r.was), [chart, text, cls] = CHART[k](s, r);
     return `<div class="k${s.measure === k ? ' on' : ''}"><button type="button" class="k-t" data-do="measure:${k}" aria-pressed="${s.measure === k}" title="${esc(T.show(T.m[k]))}">${T.m[k]}</button>
 <button type="button" class="k-n" data-do="sql:${k}" aria-label="${esc([...new Set([told(k, a), told(k, a, 'exact')]), T.see(T.m[k])].join('. '))}">${bdi(told(k, a))}</button>
-<p>${r.was ? `${change(a, b, { points: f.points, bad: k === 'cancelled' })} <span>${b === null ? T.noneWas : T.was(bdi(f.show(b)))}</span>` : `<span>${T.noYear}</span>`}</p>${line(f.series(r), s)}</div>`;
+<p>${r.was ? `${change(a, b, { points: f.points, bad: k === 'cancelled' })} <span>${b === null ? T.noneWas : T.was(bdi(f.show(b)))}</span>` : `<span>${T.noYear}</span>`}</p>
+<div class="k-g ${cls}" dir="ltr" data-do="measure:${k}">${chart}</div><p class="k-s">${text}</p></div>`;
   }).join('')}</div>`;
 
   const steps = (hi, want = 4) => { const rough = hi / want, mag = 10 ** Math.floor(Math.log10(rough || 1)), st = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= rough) ?? 1, out = []; for (let t = st; t <= hi * 1.001; t += st) out.push(t); return out; };
@@ -189,7 +231,7 @@ ${v.map((x, m) => {
     const t = D.table; if (!t) return '';
     const C = T.cols, th = (k, x) => `<th scope="col" class="${k === 'name' ? '' : 'r'}"${t.by === k ? ` aria-sort="${t.up ? 'ascending' : 'descending'}"` : ''}>${button(`sort:${k}`, `${x}${t.by === k ? (t.up ? ' ↑' : ' ↓') : ''}`, ` title="${esc(T.sort(x))}"`)}</th>`, pages = Math.max(1, Math.ceil(t.count / t.size));
     return `<section class="card c-table"><div class="tb-h"><h3>${T.table}</h3><label class="find">${icon('find')}<input type="search" data-find value="${esc(s.find)}" placeholder="${esc(T.find)}" aria-label="${esc(T.find)}" autocomplete="off" spellcheck="false"></label>${button('csv', `${icon('save')}<span>${T.csv}</span>`, ' class="tool"')}</div>
-<div class="tb-s"><table class="tb"><thead><tr>${th('name', C.name)}<th scope="col" class="ln">${C.line}</th>${th('net', C.net)}${D.r.was ? th('change', C.change) : ''}${th('orders', C.orders)}${th('units', C.units)}${th('gone', C.gone)}</tr></thead><tbody>${t.rows.map(([p, net, was, o, u, gone, , v]) => `<tr${s.item === p ? ' class="on"' : ''}><th scope="row">${button(`item:${p}`, `${pic(p)}<span>${product(p)}<small>${bdi(esc(names.products[p][0]))}</small></span>`)}</th><td class="ln">${line(v, s)}</td><td class="r">${bdi(full(net))}</td>${D.r.was ? `<td class="r">${was > 0 ? change(net, was) : net > 0 ? `<span class="ch">${T.isNew}</span>` : ''}</td>` : ''}<td class="r">${int(o)}</td><td class="r">${bdi(int(u))}</td><td class="r">${bdi(pct(net + gone > 0 ? gone / (net + gone) : 0, 1))}</td></tr>`).join('')}</tbody></table>${t.rows.length ? '' : `<p class="empty">${T.nothing}</p>`}</div>
+<div class="tb-s"><table class="tb"><thead><tr>${th('name', C.name)}<th scope="col" class="ln">${C.line}</th>${th('net', C.net)}${D.r.was ? th('change', C.change) : ''}${th('orders', C.orders)}${th('units', C.units)}${th('gone', C.gone)}</tr></thead><tbody>${t.rows.map(([p, net, was, o, u, gone, , v]) => `<tr${s.item === p ? ' class="on"' : ''}><th scope="row">${button(`item:${p}`, `${pic(p)}<span>${product(p)}<small>${bdi(esc(names.products[p][0]))}</small></span>`)}</th><td class="ln" data-tip="l${p}">${line(v, s)}</td><td class="r">${bdi(full(net))}</td>${D.r.was ? `<td class="r">${was > 0 ? change(net, was) : net > 0 ? `<span class="ch">${T.isNew}</span>` : ''}</td>` : ''}<td class="r">${int(o)}</td><td class="r">${bdi(int(u))}</td><td class="r">${bdi(pct(net + gone > 0 ? gone / (net + gone) : 0, 1))}</td></tr>`).join('')}</tbody></table>${t.rows.length ? '' : `<p class="empty">${T.nothing}</p>`}</div>
 <div class="tb-f"><span>${T.found(G.format(t.count))}</span>${button('page:-1', icon('prev'), `${say(T.prevP)}${t.page ? '' : ' disabled'}`)}<span>${T.page(t.page + 1, G.format(pages))}</span>${button('page:1', icon('next'), `${say(T.nextP)}${t.page < pages - 1 ? '' : ' disabled'}`)}</div></section>`;
   };
   const item = (s, D) => {
@@ -249,6 +291,14 @@ ${opt.checks ? `<section class="card"><h3>${T.tests}</h3><p class="sub">${T.test
     if (k === 'd') return [day(n, true), r.days.orders[n] || r.days.net[n] ? `${T.m.net}: ${full(r.days.net[n])}` : T.closed, r.days.orders[n] ? `${T.m.orders}: ${int(r.days.orders[n])}` : ''];
     if (k === 'w') { const w = r.months.who; return [month(n), `${T.k_back}: ${full(w[1][n])}`, `${T.k_new}: ${full(w[0][n])}`, `${T.k_none}: ${full(w[2][n])}`]; }
     if (k === 'k') { const [f, q] = key.slice(1).split('-').map(Number), c = D.people.cohorts; return [mon(f), T.cAfter(q), `${int(c.stay[f][q])} / ${int(c.size[f])} = ${pct(c.size[f] ? c.stay[f][q] / c.size[f] : 0, 0)}`]; }
+    if (k === 'l') { const x = D.table?.rows.find(q => q[0] === n), v = x && x[x.length - 1].slice(0, CUT), m = x && v.indexOf(Math.max(...v)); return x && v[m] > 0 && [label(n), `${T.bestM}: ${month(m)}${and}${full(v[m])}`]; }
+    // The small charts of the cards
+    if (k === 's') { const { days, now, was } = r.cards.pace, d = was && now[n] - was[n]; return [day(days[n], true), `${T.soFar}: ${full(now[n])}`, was && `${T.keyWasLine}: ${full(was[n])}`, was && (Math.abs(d) < 500 ? T.same : (d > 0 ? T.aheadBy : T.behindBy)(full(Math.abs(d))))]; }
+    if (k === 'o') return [T.weekdays[n], `${T.m.orders}: ${int(r.weeks[n])} (${part(r.weeks[n] / (sum(r.weeks) || 1))})`, s.week === n ? '' : T.toFilter];
+    if (k === 'a') return [bin(n), `${T.m.orders}: ${int(r.cards.bins[n])} (${part(r.cards.bins[n] / (sum(r.cards.bins) || 1))})`];
+    if (k === 'b') { const [t, q] = shares(s, r)[n]; return [`${int(q)} ${t}`, `${part(q / (r.now.buyers || 1))} ${T.ofCustomers}`]; }
+    if (k === 'x') { const { gone, sold } = r.months; return [month(n), `${T.m.cancelled}: ${told('cancelled', sold[n] ? gone[n] / sold[n] : null)}`, sold[n] ? T.ofSold(full(gone[n]), full(sold[n])) : '', n === CUT ? T.part : '', s.from === n && s.to === n ? '' : T.toFilter]; }
+    if (k === 'u') { const x = r.cards.most.find(q => q[0] === n); return x && [label(n), `${T.m.units}: ${int(x[1])}`, s.product === n ? '' : T.toFilter]; }
     if (k === 'g') { const x = D.steps.months; return [month(n), `${T.st.plain}: ${full(x.plain[n])}`, `${T.st.net}: ${full(x.net[n])}`]; }
     return null;
   };

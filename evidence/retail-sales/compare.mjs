@@ -10,8 +10,8 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { open } from '../../assets/dash/engine.js';
-import { source, MEASURE } from '../../assets/dash/sql.js';
+import { open, stops, BINS } from '../../assets/dash/engine.js';
+import { source, period, MEASURE } from '../../assets/dash/sql.js';
 
 const [, , job, many, seed, file, result] = process.argv;
 const bytes = gunzipSync(readFileSync(new URL('../../assets/dash/shop.bin', import.meta.url)));
@@ -44,6 +44,28 @@ const and = (sql, more) => sql + (sql.includes('\nWHERE ') ? '\n  AND ' : '\nWHE
 const by = (letter, i, key, from, columns) => `SELECT '${letter}', ${i}, ${key}, ${columns}\n${from}\nGROUP BY ${key};\n`;
 const ORDERS = 'COUNT(DISTINCT CASE WHEN s.Amount > 0 THEN s.InvoiceNo END)';
 
+/** The small charts of the headline cards: orders by weekday, orders by value and the middle one, customers old and new, the items sold most, and the running total next to the year before. */
+function cards(s, i) {
+  const every = !!(s.with & 8), rows = source(s, names), WEEK = 'DATEDIFF(day, 0, s.SaleDate) % 7', back = s.from >= 12, days = stops(s), last = days[days.length - 1], first = Math.round((Date.UTC(2009, 11 + s.from, 1) - Date.UTC(2009, 11, 1)) / 864e5);
+  const o = `WITH o AS (SELECT s.InvoiceNo, SUM(CASE WHEN s.Amount > 0 THEN s.Amount ELSE 0 END) AS Value\n${rows}\nGROUP BY s.InvoiceNo${every ? '' : ' HAVING MAX(s.Amount) > 0'})\n`, band = `CASE ${BINS.slice(1, -1).map((x, b) => `WHEN Value <= ${x / 1e3} THEN ${b}`).join(' ')} ELSE ${BINS.length - 2} END`;
+  const buyers = sql => and(sql, `s.CustomerID IS NOT NULL${every ? '' : ' AND s.Amount > 0'}`), items = every ? 's.Quantity' : 'CASE WHEN s.Amount <> 0 THEN s.Quantity ELSE 0 END';
+  const run = `WITH a AS (SELECT ${DAY} AS n, SUM(s.Amount) AS v\n${rows}\nGROUP BY ${DAY}),
+b AS (SELECT ${DAY} + 365 AS n, SUM(s.Amount) AS v\n${back ? source(s, names, { yearBack: true }) : rows + (rows.includes('\nWHERE ') ? ' AND 1 = 0' : ' WHERE 1 = 0')}\nGROUP BY ${DAY}),
+r AS (SELECT d.value AS n, SUM(ISNULL(a.v, 0)) OVER (ORDER BY d.value) AS now, SUM(ISNULL(b.v, 0)) OVER (ORDER BY d.value) AS was
+      FROM GENERATE_SERIES(${first}, ${last}) AS d LEFT JOIN a ON a.n = d.value LEFT JOIN b ON b.n = d.value)\n`;
+  return by('week', i, WEEK, source({ ...s, week: null }, names), MEASURE.orders(every))
+    + `${o}SELECT 'value', ${i}, ${band}, COUNT(*) FROM o GROUP BY ${band};\n`
+    + `${o}SELECT DISTINCT 'middle', ${i}, 0, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY Value) OVER () FROM o;\n`
+    + `WITH c AS (SELECT s.CustomerID, COUNT(DISTINCT s.InvoiceNo) AS Orders\n${buyers(rows)}\nGROUP BY s.CustomerID)
+SELECT 'known', ${i}, 0, COUNT(CASE WHEN x.FirstMonth < '${period(s.from, s.to)[0]}' THEN 1 END), COUNT(CASE WHEN c.Orders = 1 THEN 1 END) FROM c LEFT JOIN dbo.FirstOrder AS x ON x.CustomerID = c.CustomerID;\n`
+    + (back ? `SELECT 'stayed', ${i}, 0, COUNT(*) FROM (SELECT s.CustomerID\n${buyers(rows)}\nINTERSECT SELECT s.CustomerID\n${buyers(source(s, names, { yearBack: true }))}) AS x;\n` : '')
+    + `SELECT TOP 3 'most', ${i}, ROW_NUMBER() OVER (ORDER BY SUM(${items}) DESC) - 1, SUM(${items}), s.StockCode\n${rows}\nGROUP BY s.StockCode HAVING SUM(${items}) > 0 ORDER BY SUM(${items}) DESC;\n`
+    + `${run}SELECT 'run', ${i}, n, now, was FROM r WHERE n IN (${days.join(', ')});\n`
+    + (back ? `${run}, z AS (SELECT MAX(r.n) AS n FROM r CROSS JOIN (SELECT SIGN(now - was) AS side FROM r WHERE n = ${last}) AS e WHERE SIGN(r.now - r.was) <> e.side)
+SELECT 'since', ${i}, 0, ISNULL((SELECT MAX(z.n) + 1 FROM z JOIN r ON r.n <= z.n AND r.now <> r.was), -1);\n`
+      : `${run}SELECT 'half', ${i}, 0, ISNULL(MIN(n), -1) FROM r WHERE now >= (SELECT now / 2 FROM r WHERE n = ${last} AND now > 0);\n`);
+}
+
 function questions(s, i) {
   let q = `SELECT 'total', ${i}, 0, ${six(s)}\n${source(s, names)};\n`;
   if (s.from >= 12) q += `SELECT 'before', ${i}, 0, ${six(s)}\n${source(s, names, { yearBack: true })};\n`;
@@ -57,7 +79,8 @@ function questions(s, i) {
     }
     q += by('hour', i, HOUR, source({ ...s, week: null, hour: null }, names), six(s));
   }
-  if (i % 4 === 1) { // from the plain sum of the file to the checked total
+  if (i % 4 === 1) { // the cards, and the way from the plain sum of the file to the checked total
+    q += cards(s, i);
     const all = { ...s, with: 7 };
     q += by('kind', i, 's.Kind', source(all, names), 'COUNT(*), SUM(s.Amount)');
     q += `SELECT 'invoices', ${i}, 0, COUNT(DISTINCT s.InvoiceNo), COUNT(DISTINCT CASE WHEN s.Kind = 'Product' AND s.Amount > 0 THEN s.InvoiceNo END)\n${source(all, names)};\n`;
@@ -132,6 +155,13 @@ if (job === 'check') {
       for (let h = 0; h < 168; h++) { const g = ask('hour', i)[h] ?? none; if (g[0] || r.heat.net[h] || g[3] || r.heat.orders[h]) { equal('hour sales', i, r.heat.net[h] / 1e3, g[0]); equal('hour orders', i, r.heat.orders[h], g[3]); } }
     }
     if (i % 4 === 1) {
+      const c = r.cards, one = (letter, k = 0) => ask(letter, i)[k] ?? none, code = p => names.products[p][0].toUpperCase();
+      for (let w = 0; w < 7; w++) equal('orders by weekday', i, r.weeks[w], one('week', w)[0]);
+      c.bins.forEach((n, b) => equal('orders by value', i, n, one('value', b)[0])); equal('the middle order', i, (c.middle ?? 0) / 1e3, one('middle')[0]);
+      equal('customers from before the period', i, c.known, one('known')[0]); equal('customers with one order', i, c.once, one('known')[1]); if (r.was) equal('customers of the year before who came back', i, c.stayed, one('stayed')[0]);
+      for (let k = 0; k < 3; k++) { equal('items sold most', i, c.most[k]?.[1] ?? 0, one('most', k)[0]); if (c.most[k] && k < 2 && c.most.filter(m => m[1] === c.most[k][1]).length === 1) equal('name of the item sold most', i, code(c.most[k][0]), String(one('most', k)[1]).trim().toUpperCase()); }
+      c.pace.days.forEach((d, k) => { equal('sales up to a day', i, c.pace.now[k] / 1e3, one('run', d)[0]); if (r.was) equal('sales up to a day, year before', i, c.pace.was[k] / 1e3, one('run', d)[1]); });
+      if (r.was) equal('day since when ahead or behind', i, c.pace.since, one('since')[0]); else equal('day with half of the sales', i, c.pace.half ?? -1, one('half')[0]);
       const t = shop.steps(s), g = k => ask('kind', i)[k] ?? none;
       const other = { net: 'PRODUCT', both: 'IN BOTH SHEETS', repeat: 'REPEATED ROW', post: 'POSTAGE', amazon: 'AMAZON FEE', other: 'OTHER' };
       for (const [k, name] of Object.entries(other)) { equal('rows ' + name, i, t.rows[k], g(name)[0]); equal('value ' + name, i, t.sum[k] / 1e3, g(name)[1]); }

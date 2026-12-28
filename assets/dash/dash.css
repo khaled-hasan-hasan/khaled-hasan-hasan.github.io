@@ -93,7 +93,40 @@
 .bi button.k-n { transition: background-size .15s; }
 .bi button.k-n:hover { background-size: 100% 100%; color: #14161a; }
 .bi .k p { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 14px; color: var(--soft); }
-:where(.bi) .sp { display: block; width: 100%; height: 30px; margin-top: 8px; overflow: visible; }
+/* The small chart of a card: 44 px of drawing, and a line of words under it. The mark in full colour is the one the sentence names */
+.bi .k-g { position: relative; z-index: 1; container-type: inline-size; width: 100%; margin-top: auto; padding-top: 12px; cursor: pointer; }
+.bi .k .k-s { display: block; min-height: 2.8em; margin-top: 6px; color: var(--ink); }
+.bi .k-x { display: flex; justify-content: space-between; gap: 6px; height: 18px; padding-top: 3px; font-size: 12px; line-height: 15px; color: var(--soft); white-space: nowrap; }
+.bi .k-x.wd span { flex: 1; text-align: center; }
+.bi .k-x.tk { position: relative; } .bi .k-x.tk span { position: absolute; translate: -50% 0; }
+.bi .k-p { position: relative; height: 44px; }
+.bi .k-p svg { display: block; width: 100%; height: 100%; }
+.bi .k-p .up { fill: var(--green); } .bi .k-p .dn { fill: var(--red); } .bi .k-p .on { fill: var(--blue); }
+.bi .k-p .z { stroke: var(--soft); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bi .hv { position: absolute; inset: -6px 0; display: flex; } .bi .hv i { flex: 1; } .bi .hv i:hover { background: linear-gradient(var(--ink) 0 0) 50% / 1px 100% no-repeat; }
+.bi .k-b { display: flex; gap: 2px; height: 44px; border-bottom: 1px solid var(--soft); }
+.bi .k-b > * { position: relative; flex: 1; display: flex; align-items: flex-end; padding: 0; border: 0; background: none; }
+.bi .k-b > * > i { display: block; width: 100%; background: var(--off); transition: height .35s cubic-bezier(.2, .8, .3, 1); }
+.bi .k-b > *:hover { background: color-mix(in oklab, var(--ink) 12%, transparent); }
+.bi .k-b .hot > i { background: var(--blue); }
+.bi .wk .k-b { gap: 5px; } .bi .hs .k-b { gap: 1px; }
+.bi .mc .k-b > * > i { background: var(--grey); opacity: .55; } .bi .mc .k-b .in > i { opacity: 1; } .bi .mc .k-b .hot > i { background: var(--red); }
+.bi .mc .k-b .part > i { background: repeating-linear-gradient(-45deg, var(--grey) 0 2px, transparent 2px 4px); }
+.bi .k-b [aria-pressed=true] { box-shadow: 0 0 0 2px var(--ink); }
+.bi .k-s2 { display: flex; gap: 2px; height: 20px; } .bi .k-s2 i { min-width: 2px; background: var(--line); transition: flex .35s; }
+.bi .k-s2:not(:has([data-tip])) i { flex: 1; }
+.bi .k-l { display: grid; align-content: start; gap: 1px; min-height: 42px; padding-top: 5px; font-size: 13px; line-height: 18px; color: var(--soft); }
+.bi .k-l b { color: var(--ink); font-variant-numeric: tabular-nums; } .bi .k-l i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 4px; background: var(--c); }
+.bi .k-t3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; height: 62px; }
+.bi .k-t3 button { padding: 0; border: 0; background: none; font-size: 13px; line-height: 16px; text-align: center; }
+.bi .k-t3 .pic { width: 100%; height: 44px; aspect-ratio: auto; padding: 3px; }
+.bi .k-t3 b { display: block; padding-top: 2px; font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bi .k-t3 button:hover .pic, .bi .k-t3 [aria-pressed=true] .pic { outline: 2px solid var(--ink); }
+@container (max-width: 112px) { .bi .k-x i { display: none; } } @container (max-width: 150px) { .bi:lang(ar) .k-x i { display: none; } }
+/* Side by side, the drawings and the sentences of the cards start at the same height */
+@supports (grid-template-rows: subgrid) { .bi-k:has(.k-g) { row-gap: 0; margin-bottom: -10px; } .bi .k:has(.k-g) { display: grid; grid-row: span 5; grid-template: subgrid / minmax(0, 1fr); justify-items: start; margin-bottom: 10px; } .bi .k .k-s { min-height: 0; } }
+/* A line with the months of one product, in the table */
+:where(.bi) .sp { display: block; width: 100%; overflow: visible; }
 :where(.bi) .sp path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 :where(.bi) .sp .a { stroke: var(--grey); }
 :where(.bi) .sp .b { stroke: var(--blue); stroke-width: 2.500; }

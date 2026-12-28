@@ -13,6 +13,8 @@ const CUT = 374; // The file stops on 9 December 2011, so December 2010 is compa
 const START = 24119, BASE = Date.UTC(2009, 11, 1);
 export const SIZES = [0, 100e3, 250e3, 500e3, 1000e3, 5000e3, Infinity];
 export const PRICES = [0, 1e3, 2.5e3, 5e3, 10e3, 25e3, Infinity];
+/** The bars of the small chart with the order values: up to £10, to £20, to £50 and so on. */
+export const BINS = [0, 10e3, 20e3, 50e3, 100e3, 200e3, 500e3, 1e6, 2e6, 5e6, 10e6, Infinity];
 /** Mistakes that can be put back in: bits of state.with. */
 export const WITH = { both: 1, repeat: 2, fees: 4, cancelled: 8 };
 const utf8 = new TextDecoder();
@@ -50,6 +52,9 @@ export function open(buffer) {
 
 const set = v => v !== undefined && v !== null && v !== '';
 const list = a => Array.from(a);
+const firstDay = m => Math.round((Date.UTC(2009, 11 + m, 1) - BASE) / 864e5);
+/** The days on which the running total of a period is drawn: 31 at most, and the last day of the period is always one of them. */
+export const stops = s => { const a = firstDay(s.from), n = Math.min(DAYS, firstDay(s.to + 1)) - a, k = Math.min(31, n); return Array.from({ length: k }, (_, j) => a + Math.floor(((j + 1) * n) / k) - 1); };
 const blank = () => ({ net: 0, sold: 0, gone: 0, units: 0, orders: 0, buyers: 0, none: 0, rows: 0 });
 
 class Shop {
@@ -103,8 +108,8 @@ class Shop {
   look(s) {
     // A chart that was pressed keeps its other bars, so its own choice is left out when they are counted
     const without = (...keys) => (keys.some(k => set(s[k])) ? this.count({ ...s, ...Object.fromEntries(keys.map(k => [k, null])) }) : null);
-    const land = without('country'), pile = without('group'), time = without('week', 'hour'), shop = without('product'), r = this.count(s); // the tables of products belong to the last count
-    return { ...r, countries: (land ?? r).countries, groups: (pile ?? r).groups, heat: (time ?? r).heat, whole: { net: (shop ?? r).now.net, months: (shop ?? r).months.net, best: (shop ?? r).best } };
+    const land = without('country'), pile = without('group'), time = without('week', 'hour'), day = set(s.hour) ? without('week') : time, shop = without('product'), r = this.count(s); // the tables of products belong to the last count
+    return { ...r, countries: (land ?? r).countries, groups: (pile ?? r).groups, heat: (time ?? r).heat, weeks: (day ?? r).weeks, cards: this.cards(s), whole: { net: (shop ?? r).now.net, months: (shop ?? r).months.net, best: (shop ?? r).best } };
   }
   count(s) {
     const { start, month, day, week, hour, country, cust, inv, first, product, qty, price, amount, kind } = this;
@@ -115,6 +120,8 @@ class Shop {
     const kNow = M(K), kWas = M(K), ko = new Int32Array(K), kb = new Int32Array(K), oK = none(K), bK = none(K);
     const hNet = M(168), hOrders = M(168), oH = none(168), dNet = M(DAYS), dOrders = M(DAYS), oD = none(DAYS);
     const now = blank(), was = blank(), both = [[1, now], [2, was]], oT = [0, -1, -1], bT = [0, -1, -1];
+    const weeks = M(7), oW = none(7), values = []; // orders by weekday, and what each order of the period sold
+    let known = 0, once = 0, stayed = 0, many = 0; // customers who had bought before the period, who ordered once, who bought the year before too
     for (let c = 0; c < C; c++) {
       if (!pass[c]) continue;
       const m = month[c], k = country[c], u = cust[c], i = inv[c], span = of(c);
@@ -144,7 +151,18 @@ class Shop {
         if (!(span & part)) continue;
         t.net += n; t.sold += a; t.gone += g; t.units += q; t.rows += r;
         if (u === 0) t.none += n;
-        if (any) { if (oT[part] !== i) { oT[part] = i; t.orders++; } if (u !== 0 && bT[part] !== u) { bT[part] = u; t.buyers++; } }
+        if (!any) continue;
+        const order = oT[part] !== i, buyer = u !== 0 && bT[part] !== u;
+        if (order) { oT[part] = i; t.orders++; }
+        if (buyer) { bT[part] = u; t.buyers++; }
+        if (part === 1) {
+          if (order) values.push(0);
+          values[values.length - 1] += a;
+          if (oW[week[c]] !== i) { oW[week[c]] = i; weeks[week[c]]++; }
+          if (buyer) { if (many === 1) once++; many = 0; if (first[u] < s.from) known++; }
+          if (order && u !== 0) many++;
+        }
+        if (buyer && bT[1] === bT[2]) stayed++;
       }
       if (span & 2) kWas[k] += n;
       if (!(span & 1)) continue;
@@ -152,9 +170,10 @@ class Shop {
       kNow[k] += n; hNet[h] += n;
       if (any) { if (oH[h] !== i) { oH[h] = i; hOrders[h]++; } if (oK[k] !== i) { oK[k] = i; ko[k]++; } if (u !== 0 && bK[k] !== u) { bK[k] = u; kb[k]++; } }
     }
+    if (many === 1) once++;
     const pNow = M(P);
     for (let p = 0; p < P; p++) for (let m = s.from; m <= s.to; m++) pNow[p] += pm[p * MONTHS + m];
-    this.last = { pNow, pWas, po, poWas, pu, pg, pm };
+    this.last = { pNow, pWas, po, poWas, pu, pg, pm, dNet, values, known, once, stayed, back };
     const best = Array.from({ length: MONTHS }, (_, m) => {
       const top = [];
       for (let p = 0; p < P; p++) { const v = pm[p * MONTHS + m]; if (v > 0 && (top.length < 4 || v > top[3][1])) { top.push([p, v]); top.sort((x, y) => y[1] - x[1] || x[0] - y[0]); top.length = Math.min(4, top.length); } }
@@ -166,10 +185,32 @@ class Shop {
     return {
       from: s.from, to: s.to, back, now, was: back ? was : null,
       months: { net: list(net), sold: list(sold), gone: list(gone), units: list(units), orders: list(orders), buyers: list(buyers), who: who.map(list) },
-      days: { net: list(dNet), orders: list(dOrders) }, heat: { net: list(hNet), orders: list(hOrders) },
+      days: { net: list(dNet), orders: list(dOrders) }, heat: { net: list(hNet), orders: list(hOrders) }, weeks: list(weeks),
       best, groups, countries: list(kNow).map((v, k) => [k, v, kWas[k], ko[k], kb[k]]).filter(x => x[1] || x[2]).sort((a, b) => b[1] - a[1] || a[0] - b[0]),
       top: all.slice(0, 8), movers: back ? this.movers(all, 8) : null,
     };
+  }
+
+  /** The small charts of the headline cards, from the last count. */
+  cards(s) {
+    const { values, known, once, stayed, pu } = this.last, v = Float64Array.from(values).sort(), n = v.length, bins = BINS.slice(1).fill(0), most = [];
+    for (const x of v) { let b = 0; while (x > BINS[b + 1]) b++; bins[b]++; }
+    for (let p = 0; p < pu.length; p++) if (pu[p] > 0 && (most.length < 3 || pu[p] > most[2][1])) { most.push([p, pu[p]]); most.sort((x, y) => y[1] - x[1] || x[0] - y[0]); most.length = Math.min(3, most.length); }
+    return { bins, middle: n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null, known, once, stayed, most, pace: this.pace(s) };
+  }
+  /** The sales of the period added up day by day, next to the year before.
+   *  since: the first day of the lead, or of the gap, that holds to the end. -1 when it was never the other way round.
+   *  half: without a year before, the day on which half of the sales were reached. */
+  pace(s) {
+    const { dNet, back } = this.last, days = stops(s), a = firstDay(s.from), n = days[days.length - 1] - a + 1, now = new Float64Array(n), was = new Float64Array(n), at = v => days.map(d => v[d - a]);
+    for (let d = 0, x = 0, y = 0; d < n; d++) { now[d] = x += dNet[a + d]; if (back) was[d] = y += dNet[a + d - 365]; }
+    let since = -1, half = null;
+    if (back) {
+      const side = d => Math.sign(now[d] - was[d]); let d = n - 1;
+      while (d >= 0 && side(d) === side(n - 1)) d--;
+      for (let e = 0; e <= d; e++) if (side(e)) { since = a + d + 1; break; }
+    } else if (now[n - 1] > 0) half = a + now.findIndex(x => x >= now[n - 1] / 2);
+    return { days, now: at(now), was: back ? at(was) : null, since, half };
   }
 
   /** Products of the last look, best first: [product, sales, a year before, orders, units, cancelled, orders a year before]. */

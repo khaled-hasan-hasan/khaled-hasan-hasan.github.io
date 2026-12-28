@@ -124,6 +124,7 @@ const act = {
   span: v => { const [a, b] = v.split('-').map(Number); go({ from: a, to: b, focus: null, page: 0 }); },
   month: v => { const m = +v, one = state.from === m && state.to === m; if (one && prev) go({ ...prev, focus: null, page: 0 }); else { if (state.from !== state.to) prev = { from: state.from, to: state.to }; go({ from: m, to: m, focus: null, page: 0 }); } },
   country: v => filter('country', +v), group: v => filter('group', +v), product: v => filter('product', +v), customer: v => go({ customer: +v, view: 'overview', focus: null, page: 0 }).then(up),
+  week: v => filter('week', +v),
   cell: v => { const [w, h] = v.split('-').map(Number), off = state.week === w && state.hour === h; go({ week: off ? null : w, hour: off ? null : h, page: 0 }); },
   item: v => go({ item: +v }).then(() => { const c = app.querySelector('.c-item'), y = c?.getBoundingClientRect().top; if (y > innerHeight - 240 || y < 0) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }), change: v => go({ change: v }, { quiet: true }), more: () => go({ more: !state.more }, { quiet: true }),
   clear: k => go({ [k]: null, page: 0 }), reset: () => go({ country: null, group: null, who: null, size: null, price: null, week: null, hour: null, product: null, customer: null, page: 0 }),
@@ -156,7 +157,8 @@ app.addEventListener('click', e => {
   const b = e.target.closest('[data-do]');
   if (!b || b.disabled || dragged) return void (dragged = false);
   const [k, v] = b.dataset.do.split(/:(.*)/);
-  hide(); act[k](v ?? b);
+  if (!(touch && b.matches('.k-g'))) hide();
+  act[k](v ?? b);
 });
 app.addEventListener('change', e => {
   const t = e.target, k = t.dataset.set;
@@ -197,7 +199,7 @@ app.addEventListener('focusout', e => { if (state.focus !== null && !timer && e.
 /* Tooltips */
 const tip = el('div', 'bi-tip'); tip.hidden = true; root.append(tip);
 const hide = () => { tip.hidden = true; };
-let byKey = false;
+let byKey = false, touch = false;
 function show(e) {
   const t = e.target.closest?.('[data-tip], [data-tips] > i'); if (!t || !D) return hide();
   let key = t.dataset.tip;
@@ -212,8 +214,8 @@ function place(t, x, y) {
   tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, a + 16)) + 'px';
   tip.style.top = (b - tip.offsetHeight - 16 < 8 ? b + 20 : b - tip.offsetHeight - 16) + 'px';
 }
-app.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(e); }); app.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); app.addEventListener('pointerdown', hide);
-app.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-do]')) show(e); });
+app.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(e); }); app.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); app.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; hide(); });
+app.addEventListener('pointerup', e => { if (touch && !e.target.closest('[data-do]:not(.k-g)')) show(e); });
 app.addEventListener('focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) show(e); }); app.addEventListener('focusout', () => { if (byKey) hide(); });
 // Moving with the keyboard can scroll the page: then the words go along with the bar. With the mouse they go away.
 document.addEventListener('scroll', () => { const x = document.activeElement, r = byKey && x?.dataset.tip && app.contains(x) ? x.getBoundingClientRect() : null; if (!(r && r.bottom > 0 && r.top < innerHeight)) return hide(); tip.hidden = false; place(x); }, { passive: true, capture: true });
