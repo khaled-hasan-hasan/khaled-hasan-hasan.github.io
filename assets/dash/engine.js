@@ -103,8 +103,8 @@ class Shop {
   look(s) {
     // A chart that was pressed keeps its other bars, so its own choice is left out when they are counted
     const without = (...keys) => (keys.some(k => set(s[k])) ? this.count({ ...s, ...Object.fromEntries(keys.map(k => [k, null])) }) : null);
-    const land = without('country'), pile = without('group'), time = without('week', 'hour'), r = this.count(s); // the tables of products belong to the last count
-    return { ...r, countries: (land ?? r).countries, groups: (pile ?? r).groups, heat: (time ?? r).heat };
+    const land = without('country'), pile = without('group'), time = without('week', 'hour'), shop = without('product'), r = this.count(s); // the tables of products belong to the last count
+    return { ...r, countries: (land ?? r).countries, groups: (pile ?? r).groups, heat: (time ?? r).heat, whole: { net: (shop ?? r).now.net, months: (shop ?? r).months.net, best: (shop ?? r).best } };
   }
   count(s) {
     const { start, month, day, week, hour, country, cust, inv, first, product, qty, price, amount, kind } = this;

@@ -122,13 +122,13 @@ ${v.map((x, m) => {
 
   const tile = (p, big, m) => `<div class="shot${big ? '' : ' small'}" style="background:${ground(raw(p))}">${pic(p)}${m ? `<b>${m}</b>` : ''}</div>`;
   const seller = (s, r) => {
-    const m = s.focus ?? (s.from === s.to ? s.from : null), one = m !== null, list = one ? r.best[m] : r.top.map(x => [x[0], x[1]]).filter(x => x[1] > 0), total = one ? r.months.net[m] : r.now.net;
+    const m = s.focus ?? (s.from === s.to ? s.from : null), one = m !== null, list = one ? r.best[m] : r.top.map(x => [x[0], x[1]]).filter(x => x[1] > 0), all = r.whole ?? { net: r.now.net, months: r.months.net, best: r.best }, total = one ? all.months[m] : all.net, title = s.product === null ? T.seller : T.chosenOne;
     const nav = `<div class="play">${button('step:-1', icon('prev'), say(T.prev))}${button('play', `${icon(s.play ? 'stop' : 'play')}<span>${s.play ? T.stop : T.play}</span>`, ' class="go"')}${button('step:1', icon('next'), say(T.nextM))}</div>`;
-    if (!list.length) return `<figure class="card c-best"><figcaption><h3>${T.seller}</h3><p>${one ? month(m) : spanOf(s)}</p></figcaption><p class="empty">${T.nothing}</p>${nav}</figure>`;
-    const [p, v] = list[0], wins = r.best.filter(b => b[0]?.[0] === p).length;
+    if (!list.length) return `<figure class="card c-best"><figcaption><h3>${title}</h3><p>${one ? month(m) : spanOf(s)}</p></figcaption><p class="empty">${T.nothing}</p>${nav}</figure>`;
+    const [p, v] = list[0], wins = all.best.filter(b => b[0]?.[0] === p).length;
     let shots = tile(p, true, one ? month(m) : '');
     if (!one && s.to - s.from === 1) { const pair = [s.from, s.to].filter(x => r.best[x][0]), win = pair.length > 1 && r.best[pair[1]][0][1] > r.best[pair[0]][0][1] ? pair[1] : pair[0]; shots = `<div class="duel">${pair.map(x => `<div class="${x === win ? 'win' : ''}">${tile(r.best[x][0][0], true, mon(x))}<span>${bdi(short(r.best[x][0][1]))}</span></div>`).join('')}</div>`; }
-    return `<figure class="card c-best"><figcaption><h3>${T.seller}</h3><p>${one ? month(m) : spanOf(s)}</p></figcaption>${shots}
+    return `<figure class="card c-best"><figcaption><h3>${title}</h3><p>${one ? month(m) : spanOf(s)}</p></figcaption>${shots}
 <h4>${product(p)}</h4><dl><div><dt>${T.m.net}</dt><dd>${bdi(full(v))}</dd></div><div><dt>${T.share}</dt><dd>${bdi(pct(total > 0 ? v / total : 0))}</dd></div></dl>${wins ? `<p class="wins">${T.times(wins)}</p>` : ''}
 <ol class="then" aria-label="${T.next}">${list.slice(1, 4).map(([q, x]) => `<li>${button(`product:${q}`, `${pic(q)}<span>${product(q)}</span><b>${bdi(short(x))}</b>`)}</li>`).join('')}</ol>${nav}</figure>`;
   };
