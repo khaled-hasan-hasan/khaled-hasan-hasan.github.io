@@ -1,0 +1,19 @@
+No,Check,Expected,Format
+1,"Rows, against the rows in the Excel file",1067371,"#,0"
+2,"Every row of the file, added up",19287250.568,"£#,0.00"
+3,Checked sales in the whole file,18890115.677,"£#,0.00"
+4,Checked sales in the year,9292626.083,"£#,0.00"
+5,Checked sales in the year before,9157081.704,"£#,0.00"
+6,Orders,18956,"#,0"
+7,Average order,490.22083156,"£#,0.00"
+8,Customers,4293,"#,0"
+9,Share cancelled,0.03145675,0.00%
+10,Items sold,5062233,"#,0"
+11,"Australia, change against the year before",107562.85,"£#,0.00"
+12,"Regency cakestand 3 tier, the best seller",158569.32,"£#,0.00"
+13,"December 2010, every row added up",1126445.47,"£#,0.00"
+14,"December 2010, checked",758167.09,"£#,0.00"
+15,Customers from the year before who came back,2708,"#,0"
+16,"Customers who went quiet, and what they had bought",1017380.533,"£#,0.00"
+17,Share of sales from the top 10% of customers,0.5985986,0.00%
+18,New in December 2009 and back eleven months later,472,"#,0"
