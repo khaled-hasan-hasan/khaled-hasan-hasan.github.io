@@ -12,10 +12,11 @@ Source of [smartdatavisions.online](https://smartdatavisions.online), served by 
 | `evidence/` | Every number on the site with its query, plus the SQL, the Python and the checks |
 | `excel-to-dashboard/` | Free tool that turns a visitor's Excel or CSV file into a dashboard inside the browser, also in `ar/excel-to-dashboard/` |
 | `num2sql/` | Free checker for the numbers in an AI-written report, also in `ar/num2sql/` |
-| `tools/compare/` | Free checker that compares two CSV exports in the browser |
+| `tools/compare/` | Free tool that opens two Excel or CSV reports and shows where they disagree, also in `ar/tools/compare/` |
 | `zoho-analytics-to-power-bi/` | Migration guide |
 | `assets/dash/` | The shop dashboard: its data file, the calculations, the drawing code and the SQL it shows |
 | `assets/instant/` | The Excel to dashboard tool: reading the file, finding the table, choosing the charts, drawing them |
+| `assets/compare/` | The compare tool: matching columns and rows, looking for the cause of a gap, writing the Excel file with the differences |
 | `assets/`, `data/` | Styles, scripts, fonts and the summarised data behind the other pages |
 
 ## Run the checks yourself
@@ -40,11 +41,21 @@ In `evidence/excel-to-dashboard/`, with Node 22 and Python 3 (pandas, openpyxl, 
 4. `python break.py files shown` changes results on purpose and counts how many `check.py` catches
 5. `python formulas.py files shown` tries the tool's Excel formulas in the original workbooks with LibreOffice
 
+## Check the compare tool
+
+In `evidence/compare-reports/`, with the same files and programs:
+
+1. `python damage.py ../excel-to-dashboard/files pairs` makes 25 damaged copies of every file and writes down each change
+2. `node compare.mjs pairs` writes down what the tool finds
+3. `python check.py pairs` puts both lists side by side
+4. `python break.py pairs` falsifies results on purpose and counts how many `check.py` notices
+5. `versions.mjs` and `versions.py` compare the two versions of the shop data that UCI published
+
 ## Data
 
 - Budget, and Spending and Revenue, City and County of San Francisco, public domain (PDDL)
 - Hotel booking demand datasets, Antonio, de Almeida and Nunes, Data in Brief 22, 2019, CC BY 4.0
-- Online Retail II, Daqing Chen, UCI Machine Learning Repository, 2019, CC BY 4.0
+- Online Retail and Online Retail II, Daqing Chen, UCI Machine Learning Repository, 2015 and 2019, CC BY 4.0
 
 Fonts are listed in `assets/fonts/LICENSES.txt`.
 

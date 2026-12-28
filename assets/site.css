@@ -438,7 +438,7 @@ h3 + p { margin-top: 6px; }
 .heat thead th { font-weight: 400; color: var(--soft); }
 
 /* Report checker */
-.drops, .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.drops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .drop { padding: 22px; background: var(--card); border: 2px dashed var(--soft); }
 .drop.over { border-color: var(--blue); }
 .drop :is(h2, h3) { font-size: 23px; letter-spacing: -.015em; }
@@ -448,22 +448,8 @@ h3 + p { margin-top: 6px; }
 .drop .btn { position: relative; }
 .drop input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .drop .btn:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
-.opts { margin: 20px 0; }
-.opts > .row { grid-column: 1 / -1; align-items: end; }
-.opts fieldset { margin: 0; padding: 0; border: 0; }
-.opts legend { padding: 0; margin-bottom: 8px; font-weight: 650; font-size: 16px; }
-.opts fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 14px; border: 1px solid var(--soft); background: var(--card); font-size: 16px; cursor: pointer; overflow-wrap: anywhere; }
-.chip:has(:checked) { border-color: var(--ink); box-shadow: inset 0 -3px var(--ink); font-weight: 650; }
-.chip input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: var(--ink); }
-#out { padding: clamp(18px, 2.6vw, 32px); background: var(--card); border-top: 4px solid var(--ink); }
-#out h2 { font-size: clamp(24px, 2.8vw, 36px); }
-#out h2 + p { margin-top: 10px; }
-#out h3 { margin: 28px 0 8px; }
-#out td { font-size: 15px; }
-#out .gap { color: var(--red-ink); font-weight: 650; }
 .warn { padding-inline-start: 14px; border-inline-start: 4px solid var(--red); }
-@media (max-width: 900px) { .drops, .opts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .drops { grid-template-columns: minmax(0, 1fr); } }
 
 /* AI report checker */
 .ask { padding-block: clamp(32px, 4vw, 56px) clamp(32px, 4.4vw, 60px); }
@@ -558,7 +544,7 @@ button.n { border: 0; font-family: inherit; font-size: inherit; line-height: inh
   :root { color-scheme: light; }
   body { font-size: 10.5pt; }
   .top, footer, .btn, .noprint, .skip { display: none !important; }
-  section { padding-block: 0 !important; }
+  main > section { padding-block: 0 !important; }
   main > section + section { margin-top: 24pt; }
   .dark, .dark :is(a, .s, small), pre { background: none; color: inherit; }
   :is(h2, h3) { break-after: avoid; }

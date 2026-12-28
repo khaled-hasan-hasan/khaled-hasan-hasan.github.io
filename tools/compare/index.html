@@ -3,78 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compare two CSV reports free, in your browser | Khaled Hasan</title>
-  <meta name="description" content="Drop in the old report and the new one. See the missing rows, the changed values and the gap in each total. Free, no sign-up, and your files never leave your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Compare two Excel or CSV reports free, in your browser | Khaled Hasan</title>
+  <meta name="description" content="Choose the old report and the new one. See which rows are missing, which values changed and where the gap in each total comes from. Excel or CSV, free, no sign-up, and nothing is uploaded.">
   <link rel="canonical" href="https://smartdatavisions.online/tools/compare/">
+  <link rel="alternate" hreflang="en" href="https://smartdatavisions.online/tools/compare/">
+  <link rel="alternate" hreflang="ar" href="https://smartdatavisions.online/ar/tools/compare/">
+  <link rel="alternate" hreflang="x-default" href="https://smartdatavisions.online/tools/compare/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://smartdatavisions.online/tools/compare/">
   <meta property="og:site_name" content="Khaled Hasan">
-  <meta property="og:title" content="Compare two CSV reports free, in your browser | Khaled Hasan">
-  <meta property="og:description" content="Drop in the old report and the new one. See the missing rows, the changed values and the gap in each total. Free, no sign-up, and your files never leave your browser.">
-  <meta property="og:image" content="https://smartdatavisions.online/img/og.png">
+  <meta property="og:title" content="Compare two Excel or CSV reports free, in your browser | Khaled Hasan">
+  <meta property="og:description" content="Choose the old report and the new one. See which rows are missing, which values changed and where the gap in each total comes from. Excel or CSV, free, no sign-up, and nothing is uploaded.">
+  <meta property="og:image" content="https://smartdatavisions.online/img/og-compare.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/dash/dash.css">
+  <link rel="stylesheet" href="/assets/instant/instant.css">
+  <link rel="stylesheet" href="/assets/instant/page.css">
+  <link rel="stylesheet" href="/assets/compare/compare.css">
   <script src="/assets/site.js"></script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/compare.js" defer></script>
+  <link rel="modulepreload" href="/assets/compare/worker.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/instant/read.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/instant/shape.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/instant/cells.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/compare/diff.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/instant/plan.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/compare/view.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/compare/words.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/instant/words.js" fetchpriority="low">
+  <link rel="modulepreload" href="/assets/compare/book.js" fetchpriority="low">
+  <link rel="preload" href="/data/sales-by-country-old.xlsx" as="fetch" crossorigin fetchpriority="low">
+  <link rel="preload" href="/data/sales-by-country-new.csv" as="fetch" crossorigin fetchpriority="low">
+  <script src="/assets/compare/page.js" type="module"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Find where two reports disagree", "url": "https://smartdatavisions.online/tools/compare/", "description": "Choose the old report and the new one. See which rows are missing, which values changed and where the gap in each total comes from. Excel or CSV, free, no sign-up, and nothing is uploaded.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": ["en", "ar"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Khaled Hasan", "url": "https://smartdatavisions.online/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <a class="me" href="/">Khaled Hasan</a>
   <div class="links"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/evidence/">Evidence</a><a href="/#tools" aria-current="page">Free tools</a><a href="/#about">About</a></div>
-  <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
+  <a class="lang" href="/ar/tools/compare/" lang="ar" hreflang="ar">العربية</a>
   <a class="talk" href="/#contact">Contact</a>
 </nav>
 <main id="main">
-<section style="padding-bottom: 40px">
+<section class="paper in-top cm-top">
   <div class="wrap">
     <h1>Find where two reports disagree</h1>
-    <p class="lead" style="margin-top: 24px">Export the same table from the old report and the new one. You get the missing rows, the changed values and the gap in each total. It is free, there is no sign-up, and your files stay in your browser.</p>
-  </div>
-</section>
-<section class="dash" data-wait>
-  <div class="wrap">
-    <div class="drops">
-        <div class="drop" id="z-a">
-          <h2>Old report</h2>
-          <p class="s" id="n-a"></p>
-          <label class="btn alt">Choose a CSV file<input type="file" id="i-a" accept=".csv,.tsv,.txt,text/csv"></label>
-          <details><summary>Or paste from Excel</summary><textarea id="t-a" aria-label="Paste the old report" spellcheck="false"></textarea></details>
-        </div>
-        <div class="drop" id="z-b">
-          <h2>New report</h2>
-          <p class="s" id="n-b"></p>
-          <label class="btn alt">Choose a CSV file<input type="file" id="i-b" accept=".csv,.tsv,.txt,text/csv"></label>
-          <details><summary>Or paste from Excel</summary><textarea id="t-b" aria-label="Paste the new report" spellcheck="false"></textarea></details>
-        </div>
-    </div>
-    <div class="opts">
-      <fieldset id="keys"><legend>Match rows by</legend><div></div></fieldset>
-      <fieldset id="vals"><legend>Compare these numbers</legend><div></div></fieldset>
-      <div class="row">
-        <label class="field">Ignore gaps up to<input id="tol" type="number" min="0" step="any" value="0.01" inputmode="decimal"></label>
-        <label class="field">Decimals are written with a<select id="dec"><option value=".">point (1,234.56)</option><option value=",">comma (1.234,56)</option></select></label>
+    <p class="lead">Choose the old report and the new one. You see which rows are missing, which values changed and where the gap in each total sits. It’s free, there is no sign-up, and your files stay with you.</p>
+    <div id="in-zone" data-wait>
+      <div class="drops">
+      <div class="drop" id="z-a" data-side="a" role="group" aria-labelledby="h-a">
+        <h2 id="h-a">Old report</h2>
+        <p id="n-a" dir="auto"></p>
+        <label class="btn">Choose a file<input type="file" id="f-a" multiple aria-describedby="h-a" accept=".xlsx,.xlsm,.csv,.tsv,.txt"></label>
+        <label class="field" hidden>Sheet<select id="s-a" autocomplete="off"></select></label>
+        <details><summary>Paste cells instead</summary><textarea id="t-a" aria-label="Paste the old report here, with its headings" placeholder="Paste the old report here, with its headings" spellcheck="false" dir="auto"></textarea></details>
       </div>
+      <div class="drop" id="z-b" data-side="b" role="group" aria-labelledby="h-b">
+        <h2 id="h-b">New report</h2>
+        <p id="n-b" dir="auto"></p>
+        <label class="btn">Choose a file<input type="file" id="f-b" multiple aria-describedby="h-b" accept=".xlsx,.xlsm,.csv,.tsv,.txt"></label>
+        <label class="field" hidden>Sheet<select id="s-b" autocomplete="off"></select></label>
+        <details><summary>Paste cells instead</summary><textarea id="t-b" aria-label="Paste the new report here, with its headings" placeholder="Paste the new report here, with its headings" spellcheck="false" dir="auto"></textarea></details>
+      </div>
+      </div>
+      <p id="in-drop">Excel or CSV.<span> You can also drop both files anywhere on this page.</span></p>
+      <p class="cm-links"><button type="button" class="lnk" id="cm-swap" hidden>Swap old and new</button><button type="button" class="lnk" id="cm-ex" hidden>Show the example again</button></p>
+      <p id="in-say" role="status"></p>
+      <noscript><p>The tool needs JavaScript, because it does all its work on your own computer.</p></noscript>
     </div>
-    <div id="out" aria-live="polite"></div>
-    <noscript><p>The checker needs JavaScript, because it does all its work on your own computer.</p></noscript>
   </div>
 </section>
-<section>
+<section class="dash" id="result">
+  <div class="bi-wrap">
+    <p class="ba" id="in-cap"><b class="tag">Example</b> <span>A gift shop’s sales by country, from an old report and a new one. Choose your own files above and they open here.</span></p>
+    <div class="bi" id="bi" data-wait data-a="/data/sales-by-country-old.xlsx" data-b="/data/sales-by-country-new.csv"><div class="bi-app"><div class="bi-top"><div class="bi-name"><h2 tabindex="-1">18 rows do not match</h2><span><bdi>sales-by-country-old.xlsx</bdi> and <bdi>sales-by-country-new.csv</bdi></span></div><div class="bi-act"><button type="button" data-do="csv" class="wd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span>Download the differences</span></button><button type="button" data-do="set" class="wd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span>Change what is compared</span></button></div></div><div class="bi-f cm-by"><p>Rows are matched by <b><bdi>Country</bdi></b> and <b><bdi>Month</bdi></b>. Compared: <b><bdi>Sales</bdi></b>.</p></div><form class="bi-set cm-set" hidden><fieldset><legend>Match rows by</legend><label class="tick"><input type="checkbox" data-key="0" checked autocomplete="off"> <bdi>Country</bdi></label><label class="tick"><input type="checkbox" data-key="1" checked autocomplete="off"> <bdi>Month</bdi></label></fieldset><fieldset><legend>Compare</legend><label class="tick"><input type="checkbox" data-field="2" checked autocomplete="off"> <bdi>Sales</bdi></label></fieldset><fieldset class="cm-p"><legend>The same column with another name</legend><label><bdi>Month</bdi><select data-pair="1" data-v="0" autocomplete="off"><option value="">no partner</option><option value="0" selected>Month</option></select></label><label><bdi>Sales</bdi><select data-pair="2" data-v="2" autocomplete="off"><option value="">no partner</option><option value="2" selected>Sales</option></select></label></fieldset><label>Ignore gaps up to<input data-tol value="0.01" inputmode="decimal" size="7" autocomplete="off"></label><button type="button" data-do="set" class="mo-b">Done</button></form><div class="bi-body"><div class="bi-k n4"><div class="k"><button type="button" data-do="tab:same" class="k-t" aria-pressed="false">The same</button><b class="k-n"><span class="nw">576</span></b><p><span><span class="nw">97%</span> of all rows</span></p></div><div class="k on off"><button type="button" data-do="tab:changed" class="k-t" aria-pressed="true">Different</button><b class="k-n"><span class="nw">18</span></b><p><span><span class="nw">3.0%</span> of all rows</span></p></div><div class="k"><button type="button" data-do="tab:onlyA" class="k-t" aria-pressed="false">Only in the old report</button><b class="k-n"><span class="nw">0</span></b><p><span><span class="nw">0%</span> of all rows</span></p></div><div class="k"><button type="button" data-do="tab:onlyB" class="k-t" aria-pressed="false">Only in the new report</button><b class="k-n"><span class="nw">0</span></b><p><span><span class="nw">0%</span> of all rows</span></p></div></div><div class="cm-two"><div class="cm-l"><section class="card c-tot"><h3>Totals</h3><table class="tb"><thead><tr><th scope="col">Number</th><th scope="col" class="r">Old</th><th scope="col" class="r">New</th><th scope="col" class="r">Gap</th></tr></thead><tbody><tr><th scope="row">Rows</th><td class="r"><span class="nw">594</span></td><td class="r"><span class="nw">594</span></td><td class="r"><span class="cm-ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Same</span></td></tr><tr><th scope="row"><bdi>Sales</bdi></th><td class="r"><span class="nw">£19,287,250.56</span></td><td class="r"><span class="nw">£18,909,762.11</span></td><td class="r"><b class="dn"><span class="nw">−£377,488.45</span></b></td></tr></tbody></table></section><section class="card c-read"><h3>How the files were read</h3><h4>Old report</h4><ul class="did"><li>Skipped 2 lines above the table: “<bdi>Sales by country</bdi>”…</li><li>Left out the total in row 48, so nothing is counted twice.</li><li>Turned 25 month columns into rows.</li><li>Left out the total column “<bdi>Total</bdi>”.</li></ul><h4>New report</h4><p class="sub">It is one clean table, so it was read as it is.</p></section></div><section class="card c-gap"><div class="cap"><h3>Where the gap in <bdi>Sales</bdi> is</h3><label class="pk"><span class="vh">Split the gap by</span><select data-set="by" data-v="1" autocomplete="off"><option value="1" selected>Month</option><option value="0">Country</option></select></label></div><p class="sub">All of it is in <bdi>December 2010</bdi>.</p><div class="cols tc cm-tl no" dir="ltr" role="group" aria-label="Where the gap in Sales is" style="--n:25"><div class="plot"><i class="g z" style="bottom:94.83%"></i></div><span class="col none"><span class="bar"></span><span class="mo c">Dec</span></span><span class="col none"><span class="bar"></span><span class="mo a b c">Jan</span> <span class="yr">2010</span></span><span class="col none"><span class="bar"></span><span class="mo c">Feb</span></span><span class="col none"><span class="bar"></span><span class="mo c">Mar</span></span><span class="col none"><span class="bar"></span><span class="mo b c">Apr</span></span><span class="col none"><span class="bar"></span><span class="mo c">May</span></span><span class="col none"><span class="bar"></span><span class="mo c">Jun</span></span><span class="col none"><span class="bar"></span><span class="mo a b c">Jul</span></span><span class="col none"><span class="bar"></span><span class="mo c">Aug</span></span><span class="col none"><span class="bar"></span><span class="mo c">Sep</span></span><span class="col none"><span class="bar"></span><span class="mo b c">Oct</span></span><span class="col none"><span class="bar"></span><span class="mo c">Nov</span></span><button type="button" data-do="only:1:13" class="col in peak" tabindex="0" data-tip="December 2010
+Old: £1,126,445.47
+New: £748,957.02
+Gap: −£377,488.45" aria-pressed="false" aria-label="−£377K Dec 2010: −£377,488.45"><span class="bar"><i style="bottom:8.62%;height:86.21%" class="m"></i><b style="bottom:94.83%">−£377K</b></span> <span class="mo c">Dec</span></button><span class="col none"><span class="bar"></span><span class="mo a b c">Jan</span> <span class="yr">2011</span></span><span class="col none"><span class="bar"></span><span class="mo c">Feb</span></span><span class="col none"><span class="bar"></span><span class="mo c">Mar</span></span><span class="col none"><span class="bar"></span><span class="mo b c">Apr</span></span><span class="col none"><span class="bar"></span><span class="mo c">May</span></span><span class="col none"><span class="bar"></span><span class="mo c">Jun</span></span><span class="col none"><span class="bar"></span><span class="mo a b c">Jul</span></span><span class="col none"><span class="bar"></span><span class="mo c">Aug</span></span><span class="col none"><span class="bar"></span><span class="mo c">Sep</span></span><span class="col none"><span class="bar"></span><span class="mo b c">Oct</span></span><span class="col none"><span class="bar"></span><span class="mo c">Nov</span></span><span class="col none"><span class="bar"></span><span class="mo c">Dec</span></span></div></section></div><section class="card c-table" id="cm-rows"><div class="tb-h"><h3>Rows with a different value</h3><div class="seg" role="group"><button type="button" data-do="tab:changed" aria-pressed="true">Different <span><span class="nw">18</span></span></button><button type="button" data-do="tab:onlyA" aria-pressed="false">Only old <span><span class="nw">0</span></span></button><button type="button" data-do="tab:onlyB" aria-pressed="false">Only new <span><span class="nw">0</span></span></button><button type="button" data-do="tab:same" aria-pressed="false">The same <span><span class="nw">576</span></span></button></div><label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><input type="search" data-find value="" placeholder="Search these rows" aria-label="Search these rows" autocomplete="off" spellcheck="false"></label></div><div class="tb-s" tabindex="0" role="group" aria-label="Rows with a different value"><table class="tb rowsof chg"><thead><tr><th scope="col" class="ln">Row <small>old / new</small></th><th scope="col" aria-sort="none"><button type="button" data-do="sort:0"><bdi>Country</bdi></button></th><th scope="col" aria-sort="none"><button type="button" data-do="sort:1"><bdi>Month</bdi></button></th><th scope="col" class="r"><bdi>Sales</bdi>, old</th><th scope="col" class="r"><bdi>Sales</bdi>, new</th><th scope="col" class="r" aria-sort="descending"><button type="button" data-do="sort:g">Gap<span aria-hidden="true">↓</span></button></th></tr></thead><tbody><tr><td class="ln">5 <span>/</span> 305</td><td><bdi>United Kingdom</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£1,020,724.86</span></td><td class="r"><span class="nw">£676,742.62</span></td><td class="r"><b class="dn"><span class="nw">−£343,982.24</span></b></td></tr><tr><td class="ln">9 <span>/</span> 290</td><td><bdi>France</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£15,838.63</span></td><td class="r"><span class="nw">£9,575.36</span></td><td class="r"><b class="dn"><span class="nw">−£6,263.27</span></b></td></tr><tr><td class="ln">8 <span>/</span> 291</td><td><bdi>Germany</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£20,033.57</span></td><td class="r"><span class="nw">£14,562.84</span></td><td class="r"><b class="dn"><span class="nw">−£5,470.73</span></b></td></tr><tr><td class="ln">6 <span>/</span> 293</td><td><bdi>Ireland</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£14,305.23</span></td><td class="r"><span class="nw">£9,029.95</span></td><td class="r"><b class="dn"><span class="nw">−£5,275.28</span></b></td></tr><tr><td class="ln">17 <span>/</span> 296</td><td><bdi>Japan</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£11,819.55</span></td><td class="r"><span class="nw">£7,705.07</span></td><td class="r"><b class="dn"><span class="nw">−£4,114.48</span></b></td></tr><tr><td class="ln">19 <span>/</span> 299</td><td><bdi>Norway</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£7,574.24</span></td><td class="r"><span class="nw">£3,787.12</span></td><td class="r"><b class="dn"><span class="nw">−£3,787.12</span></b></td></tr><tr><td class="ln">16 <span>/</span> 301</td><td><bdi>Portugal</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£4,044.64</span></td><td class="r"><span class="nw">£2,380.12</span></td><td class="r"><b class="dn"><span class="nw">−£1,664.52</span></b></td></tr><tr><td class="ln">31 <span>/</span> 297</td><td><bdi>Lithuania</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£3,322.12</span></td><td class="r"><span class="nw">£1,661.06</span></td><td class="r"><b class="dn"><span class="nw">−£1,661.06</span></b></td></tr><tr><td class="ln">14 <span>/</span> 288</td><td><bdi>Denmark</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£2,563.00</span></td><td class="r"><span class="nw">£1,281.50</span></td><td class="r"><b class="dn"><span class="nw">−£1,281.50</span></b></td></tr><tr><td class="ln">12 <span>/</span> 302</td><td><bdi>Spain</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£2,638.45</span></td><td class="r"><span class="nw">£1,843.73</span></td><td class="r"><b class="dn"><span class="nw">−£794.72</span></b></td></tr><tr><td class="ln">33 <span>/</span> 292</td><td><bdi>Iceland</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£1,423.58</span></td><td class="r"><span class="nw">£711.79</span></td><td class="r"><b class="dn"><span class="nw">−£711.79</span></b></td></tr><tr><td class="ln">10 <span>/</span> 282</td><td><bdi>Australia</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£1,622.25</span></td><td class="r"><span class="nw">£1,005.10</span></td><td class="r"><b class="dn"><span class="nw">−£617.15</span></b></td></tr><tr><td class="ln">20 <span>/</span> 295</td><td><bdi>Italy</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£1,205.30</span></td><td class="r"><span class="nw">£794.50</span></td><td class="r"><b class="dn"><span class="nw">−£410.80</span></b></td></tr><tr><td class="ln">18 <span>/</span> 286</td><td><bdi>Channel Islands</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£727.06</span></td><td class="r"><span class="nw">£363.53</span></td><td class="r"><b class="dn"><span class="nw">−£363.53</span></b></td></tr><tr><td class="ln">15 <span>/</span> 285</td><td><bdi>Belgium</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£2,156.01</span></td><td class="r"><span class="nw">£1,809.91</span></td><td class="r"><b class="dn"><span class="nw">−£346.10</span></b></td></tr><tr><td class="ln">11 <span>/</span> 304</td><td><bdi>Switzerland</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£1,608.32</span></td><td class="r"><span class="nw">£1,304.92</span></td><td class="r"><b class="dn"><span class="nw">−£303.40</span></b></td></tr><tr><td class="ln">28 <span>/</span> 300</td><td><bdi>Poland</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£496.32</span></td><td class="r"><span class="nw">£248.16</span></td><td class="r"><b class="dn"><span class="nw">−£248.16</span></b></td></tr><tr><td class="ln">7 <span>/</span> 298</td><td><bdi>Netherlands</bdi></td><td class="nw"><bdi>Dec 2010</bdi></td><td class="r"><span class="nw">£8,977.08</span></td><td class="r"><span class="nw">£8,784.48</span></td><td class="r"><b class="dn"><span class="nw">−£192.60</span></b></td></tr></tbody></table></div></section></div></div><div class="bi-tip" hidden></div></div>
+  </div>
+</section>
+<section id="why">
   <div class="wrap">
-    <h2>What usually causes a gap</h2>
-    <div class="finds">
-      <div><h3>Rows only in the old report</h3><p style="margin-top: 8px">The new query has a filter or an inner join that drops them. Look for blank keys first.</p></div>
-      <div><h3>Rows that appear twice</h3><p style="margin-top: 8px">A lookup table has two entries for one key, so the join repeats the sale.</p></div>
-      <div><h3>Money moves between months</h3><p style="margin-top: 8px">The two reports use different dates. <a href="/work/hotel-bookings/">One hotel lost €31,026 of its January that way.</a></p></div>
-      <div><h3>Only the latest month is off</h3><p style="margin-top: 8px">The reports refreshed at different times, or cut the day at different hours.</p></div>
+    <h2>Why the old total was <bdi>£377,488</bdi> too high</h2>
+    <div class="cm-why two">
+      <div><p>The old report is an Excel sheet with the months across. The new one is a plain list from a database. The tool put them side by side and found the whole gap in one month, December 2010.</p>
+      <p>That was enough to find the mistake. The source has one sheet per year, and 1 to 9 December 2010 is on both of them. The old report added the two sheets, so it counted <a class="n" href="/evidence/#r-twice" data-r="r-twice">22,523</a> rows twice.</p></div>
+      <div><figure class="xls cm-x"><figcaption><b class="tag">Old report</b></figcaption><div class="win" dir="ltr" lang="en" role="img" aria-label="The old report in Excel. United Kingdom has £1,020,724.86 in December 2010."><table aria-hidden="true"><thead><tr><th></th><th>A</th><th>M</th><th>N</th><th>O</th></tr></thead><tbody><tr class=hd><th scope="row">4</th><td class="">Country</td><td class="r">Nov 2010</td><td class="r">Dec 2010</td><td class="r">Jan 2011</td></tr><tr><th scope="row">5</th><td class="">United Kingdom</td><td class="r">£1,239,207.63</td><td class="r hit">£1,020,724.86</td><td class="r">£434,308.30</td></tr><tr><th scope="row">6</th><td class="">Ireland</td><td class="r">£30,474.14</td><td class="r">£14,305.23</td><td class="r">£21,656.52</td></tr><tr><th scope="row">7</th><td class="">Netherlands</td><td class="r">£33,674.91</td><td class="r">£8,977.08</td><td class="r">£26,611.16</td></tr><tr><th scope="row">8</th><td class="">Germany</td><td class="r">£29,626.91</td><td class="r">£20,033.57</td><td class="r">£16,451.43</td></tr></tbody></table></div></figure><figure class="xls cm-x"><figcaption><b class="tag">New report</b></figcaption><div class="win" dir="ltr" lang="en" role="img" aria-label="The new report. United Kingdom has 676742.62 in December 2010."><table aria-hidden="true"><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr class=hd><th scope="row">1</th><td class="">Month</td><td class="">Country</td><td class="r">Sales</td></tr><tr><th scope="row">303</th><td class="">2010-12</td><td class="">Sweden</td><td class="r">2646.30</td></tr><tr><th scope="row">304</th><td class="">2010-12</td><td class="">Switzerland</td><td class="r">1304.92</td></tr><tr><th scope="row">305</th><td class="">2010-12</td><td class="">United Kingdom</td><td class="r hit">676742.62</td></tr><tr><th scope="row">306</th><td class="">2011-01</td><td class="">Australia</td><td class="r">9017.71</td></tr></tbody></table></div></figure></div>
     </div>
-    <p style="margin-top: 44px"><a class="btn" href="/?need=fix#contact">Ask me to find the cause</a></p>
+    <p class="s" style="margin-top: 28px; max-width: none">I made both reports from the real orders of a UK gift shop, and the repeated days are really in the source. Data: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a>, UCI, licence CC BY 4.0. Download <a href="/data/sales-by-country-old.xlsx" download>the old report</a> and <a href="/data/sales-by-country-new.csv" download>the new one</a>.</p>
+  </div>
+</section>
+<section class="paper" id="looks">
+  <div class="wrap">
+    <h2>What it looks for</h2>
+    <div class="finds offers"><div><h3>A filter or a join</h3><p>The missing rows have something in common, such as one status or an empty customer. The tool names it.</p></div><div><h3>Rows that count twice</h3><p>A row is in one report two times. Often a lookup table has two entries for the same name.</p></div><div><h3>Other dates</h3><p>One report stops a few days earlier, or it reads 3/4 as March and the other one reads April.</p></div><div><h3>Two names for one thing</h3><p>“UK” in one report is “United Kingdom” in the other. One press treats them as the same.</p></div><div><h3>Another unit</h3><p>One report is in thousands, includes tax or uses another currency. The tool finds the factor.</p></div><div><h3>The opposite sign</h3><p>Refunds are minus in one report and plus in the other.</p></div></div>
+  </div>
+</section>
+<section id="tested">
+  <div class="wrap two">
+    <div>
+      <h2>How do you know it is right?</h2>
+      <p style="margin-top: 20px">I took 41 public files and made 25 damaged copies of each: changed cells, missing rows, extra rows and repeated rows. Every copy was written as if it came from another program, with other dates, other headings and another order.</p>
+      <p>The tool had 24,988 differences to find. It found all of them and reported none that wasn’t there. The first run had shown mistakes in the tool itself, so I fixed those and ran everything again.</p>
+      <p>One example isn’t mine. The University of California published this shop’s orders twice, in 2015 and in 2019. In more than half a million rows the tool found one difference, a postage charge of £18. A separate check in Python found the same row.</p>
+      <p><a href="/evidence/#compare">See the test and its code</a></p>
+    </div>
+    <div>
+      <h2>What it can’t do</h2>
+      <div class="points"><div><h3>It doesn’t know which report is right</h3><p>It shows the difference. Whether refunds should count is your decision.</p></div><div><h3>It doesn’t see the query</h3><p>It suggests a cause from the rows. To be sure, someone has to open the report itself.</p></div><div><h3>It compares one table with one table</h3><p>If your file holds several reports, choose the sheets one after the other.</p></div><div><h3>It can’t open everything</h3><p>It reads .xlsx, .csv and .tsv. An old .xls file or one with a password has to be saved again first.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="paper" id="ask-me">
+  <div class="wrap two mid">
+    <div><h2>When you know where the gap is, but not why</h2><p class="lead" style="margin-top: 18px">The cause is often inside the report: a query, a join or a rule about dates. Tell me what the tool found, and I’ll tell you what it takes to fix it.</p></div>
+    <div class="row act"><a class="btn" href="/?need=fix#contact">Tell me about the gap</a><a href="/work/hotel-bookings/">See two hotel reports that disagree every month</a></div>
+  </div>
+</section>
+<section id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="qa">
+<div><h3>Are my files uploaded?</h3><div><p>No. Your browser reads them on your own computer, and this page is not allowed to send anything to another site. After it has opened you can switch the internet off, and it still works.</p></div></div>
+<div><h3>Must both reports look the same?</h3><div><p>No. One can have the months across and the other one row per month. The columns can have other names or another order. One can even list single orders while the other has monthly totals.</p></div></div>
+<div><h3>What counts as a difference?</h3><div><p>Any gap above 0.01. You can change that, and also choose the columns to compare. Capital letters and extra spaces are ignored.</p></div></div>
+<div><h3>Can I send the result to someone?</h3><div><p>Yes. Press “Download the differences”. You get an Excel file with a summary and every row that differs, with its row number in both files.</p></div></div>
+<div><h3>How big can the files be?</h3><div><p>Up to 60 MB for an Excel file and 150 MB for a CSV file. Most reports open at once. Two workbooks with 1.6 million rows between them took about 30 seconds on a computer with four cores.</p></div></div>
+</div>
   </div>
 </section>
 </main>

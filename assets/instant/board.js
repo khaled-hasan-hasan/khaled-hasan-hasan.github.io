@@ -421,7 +421,7 @@ export function board(root, data, lang, hooks = {}) {
   on(app, 'pointermove', e => { if (e.pointerType === 'mouse' && from === null) show(e); }); on(app, 'pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); on(app, 'pointerup', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-do]')) show(e); });
   on(app, 'focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) show(e); }); on(app, 'focusout', () => { if (byKey) hide(); });
   // Moving with the keyboard can scroll the page: then the words go along with the bar. With the mouse they go away.
-  on(document, 'scroll', () => { const x = document.activeElement; if (byKey && !tip.hidden && x?.dataset.tip && app.contains(x)) { const r = x.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) return place(x); } hide(); }, { passive: true, capture: true });
+  on(document, 'scroll', () => { const x = document.activeElement, r = byKey && x?.dataset.tip && app.contains(x) ? x.getBoundingClientRect() : null; if (!(r && r.bottom > 0 && r.top < innerHeight)) return hide(); tip.hidden = false; place(x); }, { passive: true, capture: true });
   on(document, 'fullscreenchange', () => set({ wide: document.fullscreenElement === root }));
   draw();
   return { get state() { return { ...state }; }, set, engine: V, stop: () => stop.abort() };

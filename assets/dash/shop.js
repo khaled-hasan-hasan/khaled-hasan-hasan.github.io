@@ -201,14 +201,18 @@ function show(e) {
   const x = V.tip(key, state, D); if (!x) return hide();
   byKey = e.type === 'focusin';
   if (tip.dataset.k !== key || tip.hidden) { tip.dataset.k = key; tip.replaceChildren(el('b', '', x[0]), ...x.slice(1).filter(Boolean).map(l => el('span', '', l))); for (const s of tip.children) s.dir = 'auto'; tip.hidden = false; }
-  const r = t.getBoundingClientRect(), a = e.clientX || r.left + r.width / 2, b = e.clientY || r.top;
+  place(t, e.clientX, e.clientY);
+}
+function place(t, x, y) {
+  const r = t.getBoundingClientRect(), a = x || r.left + r.width / 2, b = y || r.top;
   tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, a + 16)) + 'px';
   tip.style.top = (b - tip.offsetHeight - 16 < 8 ? b + 20 : b - tip.offsetHeight - 16) + 'px';
 }
 app.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(e); }); app.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); app.addEventListener('pointerdown', hide);
 app.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-do]')) show(e); });
 app.addEventListener('focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) show(e); }); app.addEventListener('focusout', () => { if (byKey) hide(); });
-document.addEventListener('scroll', hide, { passive: true, capture: true });
+// Moving with the keyboard can scroll the page: then the words go along with the bar. With the mouse they go away.
+document.addEventListener('scroll', () => { const x = document.activeElement, r = byKey && x?.dataset.tip && app.contains(x) ? x.getBoundingClientRect() : null; if (!(r && r.bottom > 0 && r.top < innerHeight)) return hide(); tip.hidden = false; place(x); }, { passive: true, capture: true });
 
 /* On a home page the rows load ahead when the page has nothing else to do, and at the first touch at the latest.
    The page of the shop needs them at once, because its address can name a view. */

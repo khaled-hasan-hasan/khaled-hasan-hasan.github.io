@@ -36,4 +36,4 @@
 .ticks li:last-child { border-bottom: 1px solid var(--line); }
 @media (max-width: 900px) { .in-top .two { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 @media (max-width: 480px) { .in-top .drop .btn { display: block; } }
-@media print { .in-top, main > section:not(#dash) { display: none; } #dash .ba { display: none; } }
+@media print { .in-top, main > section:not(#dash, #result) { display: none; } #dash .ba { display: none; } }

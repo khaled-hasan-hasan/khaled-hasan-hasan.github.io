@@ -3,7 +3,7 @@
 //   const p = plan(shape(...));   p.measures, p.date, p.dims, p.table (names of the columns), p.asks (things worth a look)
 import { ID, title } from './cells.js';
 
-const WORD = {
+export const WORD = {
   id: ID,
   many: /number of|\bno\.? of|\bcount|عدد/, // "Number of visits" is a number, not an identifier
   place: /(?:^|[\s_])(?:lat|lon|lng|long|latitude|longitude)(?:$|[\s_])|خط الطول|خط العرض/,
@@ -38,7 +38,7 @@ const codesOf = c => { if (c.codes) return c.codes; if (c.asCodes) return c.asCo
 const monthCodes = d => Int32Array.from(d, v => { if (Number.isNaN(v)) return -1; const t = new Date(v * 864e5); return t.getUTCFullYear() * 12 + t.getUTCMonth(); });
 
 /** Dates that all stand on the first day of a month, or all on the last one, are months and not days. */
-function monthly(d) {
+export function monthly(d) {
   const seen = new Set(d); seen.delete(NaN); if (seen.size < 3) return undefined; let first = 0, last = 0, january = 0, all = 0;
   for (const v of seen) { if (Number.isNaN(v)) continue; const t = new Date(v * 864e5), n = new Date((v + 1) * 864e5); all++; if (t.getUTCDate() === 1) { first++; if (t.getUTCMonth() === 0) january++; } if (n.getUTCDate() === 1) last++; }
   return january === all ? 'year' : first === all || last === all ? 'month' : undefined;

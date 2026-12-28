@@ -355,7 +355,7 @@
 /* On paper: no buttons, the choices written out, the colours kept, and nothing that would have to scroll */
 @media print {
   .bi { print-color-adjust: exact; -webkit-print-color-adjust: exact; zoom: .82; border: 0; }
-  .bi :is(.bi-tabs, .bi-act, .bi-hint, .bi-note, .bi-f.more, .seg, .mo, .mo-b, .play, .tool), .bi-chips :is(.plain, svg) { display: none !important; }
+  .bi :is(.bi-tabs, .bi-act, .bi-hint, .bi-note, .bi-f.more, .seg, .mo-b, .play, .tool), .bi-chips :is(.plain, svg) { display: none !important; }
   .bi-f { gap: 4px 30px; padding-block: 10px; }
   .bi-f:not(.more) label { flex: none !important; }
   .bi-f select { appearance: none; width: auto !important; min-height: 0; margin: 0; padding: 0; border: 0; font-weight: 650; }

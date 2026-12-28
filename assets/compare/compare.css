@@ -1,0 +1,107 @@
+/* The page that compares two reports. The result itself uses the styles of the dashboards. */
+.cm-top .drops { margin-top: clamp(24px, 2.6vw, 38px); }
+.cm-top .lead { max-width: 92ch; }
+.cm-top .drop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-content: start; align-items: center; padding: clamp(16px, 1.7vw, 24px); }
+.cm-top .drop h2 { grid-column: 1; }
+.cm-top .drop:not(.in) h2 { grid-row: 1 / span 2; }
+.cm-top .drop > .btn { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.cm-top .drop > :is(.field, details) { grid-column: 1 / -1; }
+.cm-top .drop h2 { font-size: 24px; }
+.cm-top .drop > details { width: 100%; margin: 0; }
+.cm-top .drop summary { padding: 6px 0; }
+.cm-top .drop > p { grid-column: 1; max-width: 100%; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.cm-top .drop > p:empty { display: none; }
+.cm-top .drop.in { border-style: solid; border-color: var(--ink); }
+.cm-top .drop.over { background: color-mix(in oklab, var(--blue) 14%, var(--card)); border-color: var(--blue); }
+.cm-top .drop .field select { min-height: 44px; padding: 8px 12px; }
+.cm-top .drops ~ p { max-width: none; margin: 14px 0 0; }
+.cm-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+#in-say { font-size: 18px; }
+#in-say:empty, .cm-links:not(:has(> :not([hidden]))) { display: none; }
+@media (hover: none) { .cm-top #in-drop span { display: none; } }
+@media (max-width: 480px) { .cm-top .drop { grid-template-columns: minmax(0, 1fr); } .cm-top .drop:not(.in) h2 { grid-row: auto; } .cm-top .drop > .btn { grid-column: 1; grid-row: auto; justify-self: stretch; text-align: center; } }
+
+/* The dark bar */
+.bi-act > .wd { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0 12px; border: 1px solid #7d828b; }
+.bi-act { gap: 8px; }
+.bi-act .wd span { margin: 0; color: #f4f4ef; font-size: 15px; }
+.bi-act > .wd:disabled { opacity: .7; cursor: progress; }
+.bi-name h2 { max-width: none; white-space: normal; }
+.bi-name span { overflow-wrap: anywhere; }
+.bi .cm-by p { max-width: none; line-height: 1.5; }
+
+/* Totals and causes on one side, the place of the gap on the other */
+.cm-two, .cm-l { display: grid; gap: var(--gap2); align-content: start; }
+.cm-two > *, .cm-l > * { min-width: 0; }
+.bi .k .k-n { background: none; }
+.bi .k.off .k-n { background: linear-gradient(var(--mark) 0 0) 0 100% / 100% .19em no-repeat; }
+.bi .c-tot { overflow-x: auto; }
+.bi .c-tot .tb { width: 100%; margin-top: 10px; }
+.bi .c-tot .tb :is(th, td):last-child { padding-inline-end: 0; }
+.bi .c-tot tbody th { min-width: 6em; overflow-wrap: anywhere; }
+.bi .c-tot tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.cm-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--green-ink); font-weight: 650; }
+.cm-ok .ic { width: 18px; height: 18px; }
+.bi .c-why .say { margin: 8px 0 0; }
+.bi .c-read h4 { margin-top: 16px; font-size: 16px; font-weight: 650; }
+.bi .c-read .did { margin-top: 6px; } .bi .c-read .did li { padding: 9px 0; }
+.bi .c-read .lnk { text-align: start; }
+.cm-note { border-color: var(--blue); }
+
+/* The gap by one column: blue where the new report has more, red where it has less */
+.bi .c-gap .dv { margin-top: 12px; }
+.bi .c-gap .dv :is(button, .rest) { display: grid; grid-template-columns: minmax(0, 11em) minmax(40px, 1fr) var(--w, 7em); gap: 10px; align-items: center; min-height: 40px; padding: 3px 6px; }
+.bi .c-gap .dv .p u { background: var(--blue); }
+.bi .c-gap .dv .rest { color: var(--soft); } .bi .c-gap .dv .rest u { opacity: .45; }
+.bi .cm-tl { --h: 240px; max-height: 460px; margin-top: 20px; }
+.bi .cm-tl.no { padding-inline-start: 0; } .bi .cm-tl.no .g { inset-inline: 0; }
+.bi .cm-tl .col .bar b { left: 50%; right: auto; font-size: 15px; translate: -50% 0; }
+.bi .cm-tl .plot + .col .bar b { left: 0; translate: 0; } .bi .cm-tl .col:last-child .bar b { left: auto; right: 0; translate: 0; }
+.bi .cm-tl .none { cursor: default; } .bi .cm-tl .none:hover { background: none; }
+.bi .cm-tl [aria-pressed=true] { background: color-mix(in oklab, var(--ink) 12%, transparent); box-shadow: inset 0 3px var(--ink); }
+.bi .c-gap .key { margin-top: 14px; }
+
+/* Settings */
+.cm-set .cm-p label { display: grid; gap: 3px; }
+.cm-set .bi-chips { padding: 0; }
+.cm-set .tick { overflow-wrap: anywhere; }
+
+/* The rows */
+.bi .rowsof thead th { vertical-align: bottom; }
+.bi .rowsof thead button { min-height: 0; margin-top: -8px; padding-top: 12px; }
+.bi .rowsof thead button > span { margin-inline-start: 5px; }
+.bi .rowsof thead small { display: block; font-weight: 400; color: var(--soft); }
+.bi .rowsof td small { color: var(--soft); white-space: normal; }
+.bi .rowsof .ln span { color: var(--grey); }
+.bi .rowsof .on2 td { border-bottom-color: transparent; }
+.bi .rowsof .mt { color: var(--soft); font-style: italic; }
+[dir=rtl] .bi .rowsof .mt { font-style: normal; }
+.bi .c-table .seg button span { margin-inline-start: 5px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bi .c-table .seg button[aria-pressed=true] span { color: inherit; }
+.bi .c-table .bi-chips { padding: 0 0 12px; }
+.bi .c-table { scroll-margin-top: 80px; }
+
+@container bi (min-width: 1000px) { .cm-two:not(.one) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+@container bi (max-width: 700px) {
+  .bi .c-gap .dv :is(button, .rest) { grid-template-columns: minmax(0, 1fr) var(--w, 7em); gap: 2px 10px; padding-block: 6px; }
+  .bi .c-gap .dv i { grid-row: 2; grid-column: 1 / -1; }
+  .bi .c-table .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .bi .c-table .find, .bi .c-table .find input { width: 100%; }
+  .bi-act > .wd { flex: 1; justify-content: center; }
+  /* A total has its name on one line and its three numbers below */
+  .bi .c-tot .tb :is(thead, tbody) { display: block; } .bi .c-tot .tb tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); } .bi .c-tot .tb tbody tr:last-child { border: 0; }
+  .bi .c-tot .tb :is(th, td) { padding: 7px 0; border: 0; font-size: clamp(12px, 3.7cqi, 15px); } .bi .c-tot tbody td { padding-top: 2px; } .bi .c-tot tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 15px; } .bi .c-tot thead th:first-child { display: none; } .bi .c-tot .tb tr.on { padding-inline: 10px 0; box-shadow: inset 4px 0 var(--ink); } .bi .c-tot .tb tr.on th { box-shadow: none; }
+  [dir=rtl] .bi .c-tot .tb tr.on { box-shadow: inset -4px 0 var(--ink); }
+  /* The gap stays in view while the other columns move below it */
+  .bi .rowsof.chg :is(th, td):last-child { position: sticky; inset-inline-end: 0; padding-inline-start: 12px; background: var(--card); box-shadow: 0 0 10px 2px var(--card); }
+  .bi .c-table .rowsof.chg .ln { display: none; } .bi .c-table .rowsof.chg .ln + :is(td, th) { padding-inline-start: 0; }
+}
+@media print { .cm-top, main > section:not(#result) { display: none; } .bi-act, .bi-set, .tb-f, .bi .find, #result .ba { display: none !important; } .bi .cm-tl .mo { font-size: 11.5px; } }
+.cm-why { margin-top: 22px; }
+.cm-x { display: grid; } .cm-x + .cm-x { margin-top: 22px; }
+.cm-x tr > :nth-child(n) { width: auto; max-width: none; } .cm-x tr > th:first-child { width: 1%; } .cm-x tr > :nth-child(n):is(td, th) { display: table-cell; }
+@container (max-width: 500px) { .cm-x:first-child tr > :nth-child(3):is(td, th) { display: none; } }
+@container (max-width: 380px) { .cm-x:first-child tr > :nth-child(5):is(td, th) { display: none; } }
+@container (max-width: 316px) { .cm-x .win table { font-size: 12px; } .cm-x .win :is(th, td) { padding-inline: 3px !important; } }
+.cm-x table { font-size: 14px; } .cm-x .hd td { background: var(--paper); font-weight: 650; }
+.cm-x .hit { background: var(--mark); color: #14161a; font-weight: 700; }
