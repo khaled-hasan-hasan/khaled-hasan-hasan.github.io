@@ -21,7 +21,7 @@ export function engine({ t, p, name }, lang, opt = {}) {
   /* Names */
   const nameOf = x => (typeof x === 'string' ? x : x?.d !== undefined ? date(x.d) : x?.a !== undefined ? T.times(nameOf(x.a), nameOf(x.b)) : x?.key ? (x.key === 'value' && x.title ? x.title : T.names[x.key]) : T.column(x?.letter ?? '')), nm = k => nameOf(C[k].name);
   const title = m => (m.how === 'rows' ? T.rows : m.how === 'ratio' ? T.margin : m.how === 'mean' ? T.mean(nm(m.col)) : m.how === 'kinds' ? T.kinds(nm(m.col)) : m.how === 'last' ? T.last(nm(m.col)) : nm(m.col));
-  const M = p.measures.map(m => ({ ...m, title: title(m), adds: ['sum', 'rows', 'last'].includes(m.how), part: m.unit === '%' || m.points, whole: m.whole || m.how === 'rows' || m.how === 'kinds' })), byId = Object.fromEntries(M.map(m => [m.id, m]));
+  const M = p.measures.map(m => ({ ...m, title: title(m), adds: ['sum', 'rows', 'last'].includes(m.how), zero: ['sum', 'rows', 'kinds'].includes(m.how), part: m.unit === '%' || m.points, whole: m.whole || m.how === 'rows' || m.how === 'kinds' })), byId = Object.fromEntries(M.map(m => [m.id, m]));
 
   /* Numbers */
   const pct = (x, d) => { const v = x * 100, k = d ?? (Math.abs(v) < 9.95 ? 1 : 0), a = Math.abs(v).toFixed(k); return iso((v < 0 && +a ? '−' : '') + a + '%'); };
@@ -62,7 +62,7 @@ export function engine({ t, p, name }, lang, opt = {}) {
     if (s.only !== null) { const own = new Set(notes[s.only].at); for (let i = 0; i < n; i++) if (!own.has(i)) miss[i] = 9; }
     for (const [d, list] of Object.entries(s.f)) { const { g, size } = cat(+d), has = new Uint8Array(size); for (const x of list) has[x] = 1; for (let i = 0; i < n; i++) if (!has[g[i]]) { miss[i]++; which[i] = +d; } }
   }
-  const keep = (k, f) => { let v = memo.get(k); if (v === undefined) memo.set(k, (v = f())); return v; };
+  const keepOnce = f => { let v; return () => (v ??= f()); }, keep = (k, f) => { let v = memo.get(k); if (v === undefined) memo.set(k, (v = f())); return v; };
   const rows = (dim, a, b) => keep(`r${dim}|${a}|${b}`, () => { const out = new Int32Array(n); let k = 0; for (let i = 0; i < n; i++) if ((miss[i] === 0 || (miss[i] === 1 && which[i] === dim)) && (a === null || (day[i] >= a && day[i] < b))) out[k++] = i; return out.subarray(0, k); });
 
   /** One measure over some rows, for each group in g. NaN where there is nothing to show. */
@@ -80,9 +80,11 @@ export function engine({ t, p, name }, lang, opt = {}) {
     for (let x = 0; x < size; x++) if (!k[x]) v[x] = NaN;
     return v;
   }
-  const total = (m, a, b) => keep(`t${m.id}|${a}|${b}`, () => { const v = agg(m, rows(null, a, b), null, 1)[0]; return Number.isNaN(v) && (m.adds || m.how === 'kinds') ? 0 : v; });
+  /** The date a latest value belongs to. */
+  const lastDay = (m, idx) => { let top = -1e9; for (const i of idx) if (day[i] > top && !Number.isNaN(C[m.col].data[i])) top = day[i]; return D.size && D.size !== 'day' ? slotName(D.size, slot[D.size](top)) : date(top); };
+  const total = (m, a, b) => keep(`t${m.id}|${a}|${b}`, () => { const v = agg(m, rows(null, a, b), null, 1)[0]; return Number.isNaN(v) && m.zero ? 0 : v; });
   const parts = (m, d, a, b) => keep(`d${m.id}|${d}|${a}|${b}`, () => agg(m, rows(d, a, b), cat(d).g, cat(d).size));
-  const series = (m, step) => keep(`s${m.id}|${step}`, () => { const { g, size } = slots(step), v = agg(m, rows(null, null, null), g, size, true); return m.adds || m.how === 'kinds' ? v.map(x => (Number.isNaN(x) ? 0 : x)) : v; });
+  const series = (m, step) => keep(`s${m.id}|${step}`, () => { const { g, size } = slots(step), v = agg(m, rows(null, null, null), g, size, true); return m.zero ? v.map(x => (Number.isNaN(x) ? 0 : x)) : v; });
 
   /* Periods to compare */
   const stepOf = s => (steps.includes(s.step) ? s.step : usual);
@@ -107,16 +109,13 @@ export function engine({ t, p, name }, lang, opt = {}) {
   /* Small pieces */
   const change = (a, b, m) => {
     if (b === null || Number.isNaN(a) || Number.isNaN(b)) return '';
-    const d = m.part ? (a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? (a / b - 1) * 100 : null; if (d === null) return '';
+    const d = a === b ? 0 : m.part ? (a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? (a / b - 1) * 100 : null; if (d === null) return '';
     const flat = Math.abs(d) < 0.05, x = m.part ? `${Math.abs(d).toFixed(1)} ${T.points}` : d > 999 ? `×${(a / b).toFixed(1)}` : `${Math.abs(d).toFixed(Math.abs(d) < 9.95 ? 1 : 0)}%`;
     return `<span class="ch ${flat ? '' : (m.bad ? d < 0 : d > 0) ? 'up' : 'dn'}">${flat ? T.same : ar && m.part ? `${x} ${d > 0 ? '▲' : '▼'}` : bdi(`${d > 0 ? '▲' : '▼'} ${x}`)}</span>`;
   };
-  const spark = (v, a, b) => {
-    const ok = [...v].filter(x => !Number.isNaN(x)); if (ok.length < 2) return '<span class="sp"></span>';
-    const top = Math.max(...ok), low = Math.min(0, ...ok), y = x => (27 - ((x - low) / (top - low || 1)) * 24).toFixed(1), x = i => ((i / (v.length - 1)) * 100).toFixed(1), path = (f, z) => { let q = '', pen = false; for (let i = f; i <= z; i++) { if (Number.isNaN(v[i])) { pen = false; continue; } q += `${pen ? 'L' : 'M'}${x(i)} ${y(v[i])}`; pen = true; } return q; };
-    return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${path(0, v.length - 1)}"/><path class="b" d="${a === b ? (Number.isNaN(v[a]) ? '' : `M${Math.max(0, x(a) - 1)} ${y(v[a])}h2`) : path(a, b)}"/></svg>`;
-  };
   const inside = s => { const x = slots(stepOf(s)), st = stepOf(s); return s.from === null ? [0, x.size - 1] : [Math.max(0, slot[st](s.from) - x.k0), Math.min(x.size - 1, slot[st](s.to - 1) - x.k0)]; };
+  /** The bars of the chosen period that are complete. A month that the file or the period covers only in part is never "the highest". */
+  const wholes = (s, m, st = stepOf(s)) => { const x = slots(st), v = series(m, st), [a, b] = inside(s), l = []; for (let i = Math.max(a, x.first); i <= Math.min(b, x.last); i++) if (!Number.isNaN(v[i]) && (s.from === null || (begin[st](x.k0 + i) >= s.from && begin[st](x.k0 + i + 1) <= s.to))) l.push(i); return l; };
   const ticks = (low, top, want = 4) => { const rough = (top - low) / want, mag = 10 ** Math.floor(Math.log10(rough || 1)), st = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= rough * 0.999) ?? 1, out = []; for (let x = Math.ceil(low / st - 1e-9) * st; x <= top * (1 + 1e-9) + 1e-12; x += st) out.push(Math.abs(x) < st * 1e-6 ? 0 : x); return out; };
   const axis = (v, m) => { if (m.unit === '%') return `${+(v * 100).toFixed(1)}%`.replace('-', '−'); if (m.points) return `${+v.toFixed(1)}%`.replace('-', '−'); const a = Math.abs(v), b = a >= 1e9 ? +(a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? +(a / 1e6).toFixed(2) + 'M' : a >= 1e4 ? +(a / 1e3).toFixed(1) + 'K' : a >= 1e3 ? G.format(a) : String(+a.toPrecision(3)); return (v < 0 ? '−' : '') + (m.unit && BEFORE.test(m.unit) ? m.unit : '') + b; };
   const pick = (k, name, first, list, v) => `<label>${name}<select autocomplete="off" data-set="${k}" data-v="${v ?? ''}">${first === null ? '' : `<option value="">${first}</option>`}${list.map(([x, y]) => `<option value="${x}"${String(x) === String(v) ? ' selected' : ''}>${esc(y)}</option>`).join('')}</select></label>`;
@@ -139,29 +138,139 @@ export function engine({ t, p, name }, lang, opt = {}) {
   };
   const chips = s => { const l = [...(s.from === null ? [] : [['period', span(s.from, s.to)]]), ...chosen(s).flatMap(d => s.f[d].map(x => [`f${d}:${x}`, `${nm(d)}: ${label(d, x)}`])), ...s.skip.map(i => [`skip:${i}`, T.without(int(notes[i].at.length))]), ...(s.only === null ? [] : [['only', T.only(int(notes[s.only].at.length))]])]; return `<div class="bi-chips"${l.length ? '' : ' hidden'}>${l.map(([k, x]) => button(`clear:${k}`, `${auto(x)} ${icon('x')}`, ` title="${T.remove}"`)).join('')}${l.length > 1 ? button('reset', T.reset, ' class="plain"') : ''}</div>`; };
 
+  /* The small charts of the cards. Every number gets a question of its own and keeps it whatever the filters say: when was it highest, which group leads,
+     which weekday, which hour, how do its values spread. The mark in full colour is the one the sentence under it names. */
+  const weekly = timed && !D.size && hi - lo >= 27, onWeek = weekly ? Int32Array.from(day, x => (x < lo ? -1 : (x + W0) % 7)) : null, sample = Int32Array.from({ length: Math.ceil(n / Math.ceil(n / 1e5)) }, (_, i) => i * Math.ceil(n / 1e5)), COUNT = { id: 'rows', how: 'rows', adds: true };
+  /** The bars of a histogram, from all rows of the file: they stay where they are when a filter changes. */
+  const frames = {}, frame = c => (frames[c] ??= (() => {
+    const o = C[c].data.filter(z => !Number.isNaN(z)).sort(), q = f => o[Math.min(o.length - 1, Math.floor(f * o.length))]; let a = q(0.02), b = q(0.98); if (a === b || (C[c].whole && o[o.length - 1] - o[0] < 12)) [a, b] = [o[0], o[o.length - 1]]; if (o.length < 20 || a === b) return null;
+    const w = C[c].whole && b - a < 12 ? 1 : wide(C[c], b - a), one = !!C[c].whole && w === 1, k0 = Math.floor(a / w + 1e-9); return { w, one, k0, size: Math.max(1, (one ? Math.floor(b + 1e-9) + 1 : Math.ceil(b / w - 1e-9)) - k0), lo: o[0], hi: o[o.length - 1], m: { unit: C[c].unit, points: C[c].points, whole: C[c].whole } };
+  })());
+  const yesNo = c => { const seen = new Set(); for (const z of C[c].data) if (!Number.isNaN(z) && seen.add(z).size > 2) return false; return true; };
+  const ASK = keepOnce(() => {
+    // Which question suits a number is decided once, on all rows or, in a very long file, on every so many of them
+    const used = new Set(), whole = (m, g, size) => [...agg(m, sample, g, size)].filter(x => !Number.isNaN(x)).sort((a, b) => b - a), few = M.length < 4;
+    // The cards for the highest and the lowest group, or for the latest, highest and lowest month, have asked that already
+    const taken = few && !timed ? p.dims.find(d => cat(d).size > 2) : undefined, sums = m => m.how === 'sum' || m.how === 'rows';
+    /** 2: this category has a clear first group, 1: it has none, 0: it is of no use for this number. */
+    const tells = (m, d) => { if (d === m.col || cat(d).size < 2) return 0; const v = whole(m, cat(d).g, cat(d).size), all = v.reduce((a, x) => a + x, 0); return v.length < 2 ? 0 : v[0] === v[1] || (m.adds && all > 0 && v[0] / all < 0.01) ? 1 : 2; };
+    const differ = v => v.length > 1 && v.at(-1) >= 0 && v[0] >= 1.1 * v.at(-1);
+    const first = (m, k) => {
+      if (k === 'top') { const d = p.dims.find(d => d !== taken && !used.has(`top${d}`) && tells(m, d) === 2); return d === undefined ? null : { k, d }; }
+      if (k === 'spread') return m.col !== undefined && (m.how === 'mean' || m.how === 'sum') && !yesNo(m.col) && frame(m.col) ? { k } : null;
+      if (k === 'days') return weekly && sums(m) && differ(whole(m, onWeek, 7)) ? { k } : null;
+      if (k === 'hours') return p.clock && sums(m) ? { k } : null;
+      return timed && differ(whole(m, slots(usual).g, slots(usual).size)) ? { k } : null;
+    };
+    const wish = { rows: ['hours', 'days', 'top', 'when'], sum: ['top', 'days', 'hours', 'spread', 'when'], mean: ['spread', 'top', 'when'], ratio: ['top', 'when'], kinds: ['top', 'when'], last: ['when', 'top'] };
+    return M.map((m, j) => {
+      const list = j ? wish[m.how] : !few && timed ? ['when', ...wish[m.how]] : few && !timed ? ['spread', 'top'] : ['top', 'days', 'spread', 'when'], pick = l => { for (const k of l) { const x = first(m, k); if (x) return x; } return null; };
+      const any = () => { const l = p.dims.map(d => [d, tells(m, d)]).filter(x => x[1]); return l.length ? { k: 'top', d: (l.find(x => x[1] === 2) ?? l[0])[0] } : timed ? { k: 'when' } : null; };
+      const x = pick(list.filter(k => !used.has(k))) ?? pick(list.filter(k => k === 'top' && used.has(k))) ?? pick(list.filter(k => k !== 'top' && used.has(k))) ?? any(); if (x) used.add(x.k).add(x.k + (x.d ?? '')); return x;
+    });
+  });
+  /** Sums and averages of the same numbers can differ in their last bit. */
+  const equal = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b));
+  /** What the small chart of a card shows, as numbers. */
+  const tiny = (s, j) => {
+    const m = M[j], { k, d } = ASK()[j] ?? {}, count = () => total(COUNT, s.from, s.to);
+    if (k === 'when') {
+      const st = stepOf(s), v = [...series(m, st)], [a, b] = inside(s), some = wholes(s, m), all = wholes({ ...s, from: null }, m), top = Math.max(...some.map(i => v[i]));
+      return { k, st, v, a, b, some, hot: some.length > 1 && some.some(i => v[i]) ? some.filter(i => equal(v[i], top)) : [], avg: m.adds || m.how === 'kinds' ? all.reduce((q, i) => q + v[i], 0) / all.length : total(m, null, null) };
+    }
+    if (k === 'top') { const own = parts(m, d, s.from, s.to); return { k, d, l: ranked(s, m, d).filter(r => !Number.isNaN(own[r[0]])) }; }
+    if (k === 'days' || k === 'hours') return { k, n: count(), v: [...keep(`${k}${m.id}|${s.from}|${s.to}`, () => agg(m, rows(null, s.from, s.to), k === 'days' ? onWeek : p.clock, k === 'days' ? 7 : 24))].map(x => x || 0) };
+    if (k === 'spread') return keep(`f${m.col}|${s.from}|${s.to}`, () => {
+      const f = frame(m.col), l = []; for (const i of rows(null, s.from, s.to)) if (!Number.isNaN(C[m.col].data[i])) l.push(C[m.col].data[i]); const o = Float64Array.from(l).sort(), bins = new Float64Array(f.size); for (const z of o) bins[Math.max(0, Math.min(f.size - 1, Math.floor(z / f.w + 1e-9) - f.k0))]++;
+      const top = Math.max(...bins), often = f.one && f.size <= 12 && f.lo >= f.k0 && f.hi < f.k0 + f.size && bins.filter(q => q === top).length === 1; return { k, ...f, bins, n: o.length, often, mid: o.length ? (o[(o.length - 1) >> 1] + o[o.length >> 1]) / 2 : NaN };
+    });
+    return null;
+  };
+  const plain = x => x.replace(/\.$/, ''), edge = (st, k) => { const w = st === 'week' ? date(begin.week(k)) : slotName(st, k, 1), y = /^(.*?)،? (\d{4})$/.exec(w); return y ? `${y[1]}<i> ${y[2]}</i>` : w; }, ends = (a, b) => `<div class="k-x"><span>${a}</span> <span>${b}</span></div>`;
+  /** A share in words, also when it is almost nothing or almost everything. */
+  const portion = (x, w = bdi) => (x > 0 && x < 0.0005 ? T.lessThan(w(pct(0.001))) : x < 1 - 1e-9 && x >= 0.9995 ? T.moreThan(w(pct(0.999, 1))) : w(x < 1 - 1e-9 && x >= 0.995 ? pct(x, 1) : pct(x)));
+  /** One value next to the average: "86% above the average month". */
+  const against = (v, avg, m, st) => {
+    const d = m.part ? (v - avg) * (m.unit === '%' ? 100 : 1) : avg > 0 ? (v / avg - 1) * 100 : NaN, a = Math.abs(d), w = m.adds || m.how === 'kinds' ? st : ''; if (Number.isNaN(d)) return ''; if (!m.part && v <= 0) return v < 0 ? T.minus : w ? T.nil(w) : '';
+    return a < 0.05 ? T.usual(w) : !m.part && d >= 200 ? T.timesAvg(bdi((v / avg).toFixed(v / avg < 9.95 ? 1 : 0)), w) : (d > 0 ? T.above : T.below)(bdi(m.part ? `${a.toFixed(1)} ${T.points}` : `${a.toFixed(a < 9.95 ? 1 : 0)}%`), w);
+  };
+  /** Bars from one line, also when some are below zero. `mark` holds a second value for each bar, drawn as a line across it. */
+  const bars = (v, cls, each, mark = []) => {
+    const ok = [...v, ...mark].filter(q => !Number.isNaN(q)), top = Math.max(0, ...ok), low = Math.min(0, ...ok), h = q => (Math.abs(q) / (top - low || 1)) * 100, z = h(low);
+    const bar = q => (q ? `<i${q < 0 ? ' class="m"' : ''} style="height:${h(q) < 99.95 ? `max(2px,${h(q).toFixed(1)}%)` : '100%'}${low < 0 ? `;bottom:${(q < 0 ? z - h(q) : z).toFixed(1)}%` : ''}"></i>` : '<i style="height:0"></i>'), line = q => (q === undefined || Number.isNaN(q) ? '' : `<u style="bottom:${(q < 0 ? z - h(q) : z + h(q)).toFixed(1)}%"></u>`);
+    return `<div class="k-b ${cls}${low < 0 ? ' ng' : ''}${v.length > 26 ? ' thin' : ''}"${low < 0 ? ` style="--z:${z.toFixed(1)}%"` : ''}>${v.map((q, i) => each(i, bar(q) + line(mark[i]))).join('')}</div>`;
+  };
+  /** What to say when there is nothing to draw: no rows, no time in them, or only zeros. */
+  const why = (s, m, hours) => (hours && m.how === 'rows' && total(COUNT, s.from, s.to) ? T.noHour : Number.isNaN(agg(m, rows(null, s.from, s.to), null, 1)[0]) ? T.nothing : T.zeros);
+  const DRAW = {
+    when: (x, m, j, s) => {
+      const { k0, first, last, size } = slots(x.st), name = i => slotName(x.st, k0 + i), says = v => bdi(esc(short(v, m))), one = x.some.length === 1 ? x.some[0] : -1;
+      return [bars(x.v, 'wn', (i, body) => `<button type="button" tabindex="-1" data-do="slot:${i}" data-tip="w${j}-${i}" aria-label="${esc(`${name(i)}: ${short(x.v[i], m)}`)}" class="${i >= x.a && i <= x.b ? 'in' : ''}${x.hot.length < x.some.length && x.hot.includes(i) ? ' hot' : ''}${i < first || i > last ? ' part' : ''}">${body}</button>`) + ends(edge(x.st, k0), edge(x.st, k0 + size - 1)),
+        one >= 0 ? (x.v[one] ? against(x.v[one], x.avg, m, x.st) || `${name(one)}: ${says(x.v[one])}` : why(s, m)) : !x.hot.length ? (x.a === x.b && x.v[x.a] ? cap(`${name(x.a)}: ${T.part}`) : why(s, m)) : x.hot.length === 1 ? T.high(name(x.hot[0]), says(x.v[x.hot[0]])) : x.hot.length === x.some.length ? T.sameIn(x.some.length, x.st, says(x.v[x.hot[0]])) : T.highIn(x.hot.length, x.some.length, x.st, says(x.v[x.hot[0]]))];
+    },
+    top: (x, m, j, s) => {
+      const on = s.f[x.d] ?? [], l = x.l.slice(0, 3), all = x.l.reduce((a, r) => a + r[1], 0), hi = Math.max(1e-12, ...l.map(r => r[1])), who = r => auto(label(x.d, r[0])), says = v => bdi(esc(short(v, m))), part = m.adds && shares(x.l, all);
+      const own = on.length ? x.l.filter(r => on.includes(r[0])) : x.l; if (own.length && !own.some(r => l.includes(r))) l[2] = own[0]; // the sentence is about the chosen groups when there are any
+      const v = own.map(r => r[1]), level = v.filter(q => equal(q, v[0])).length, low = v.at(-1), odd = v.filter(q => equal(q, low)).length > 1 || v.length > 40;
+      const say = !v.length ? '' : v.length === 1 && !(part && x.l.length > 1) ? `${who(own[0])}${comma}${says(v[0])}` : v.length > 1 && level === v.length ? T.allSame(says(v[0])) : level > 1 ? T.tied(level, says(v[0])) : part ? T.topOne(who(own[0]), portion(v[0] / all)) : odd ? T.highIs(who(own[0]), says(v[0])) : T.lowIs(who(own.at(-1)), says(low));
+      return [`<div class="k-r" dir="${ar ? 'rtl' : 'ltr'}">${l.map(r => `<button type="button" tabindex="-1" data-do="f${x.d}:${r[0]}" data-tip="t${j}-${r[0]}" aria-pressed="${on.includes(r[0])}"><i style="width:${((Math.max(0, r[1]) / hi) * 100).toFixed(1)}%"></i><span dir="auto">${esc(label(x.d, r[0]))}</span> <b>${bdi(esc(bare(r[1], m)))}</b></button>`).join('')}</div>`, say ? T.inDim(auto(nm(x.d)), say) : m.how === 'last' && !Number.isNaN(total(m, s.from, s.to)) ? T.seen(lastDay(m, rows(null, s.from, s.to))) : T.nothing];
+    },
+    days: (x, m, j, s) => {
+      const top = Math.max(...x.v), at = x.v.flatMap((q, i) => (equal(q, top) ? [i] : [])), W = T.weekFull, none = x.v.filter(q => !q).length === 1 && x.n > 99 ? W[x.v.indexOf(0)] : '';
+      return [bars(x.v, 'wk', (i, body) => `<i data-tip="d${j}-${i}"${at.length < 3 && at.includes(i) && top > 0 ? ' class="hot"' : ''}>${body}</i>`) + `<div class="k-x wd">${T.day1.map(d => `<span>${d}</span>`).join('')}</div>`, !x.v.some(q => q) ? why(s, m) : at.length === 1 ? T.busy(W[at[0]], none) : at.length === 2 ? T.both(W[at[0]], W[at[1]]) : T.even];
+    },
+    hours: (x, m, j, s) => {
+      const [a, b] = HOURS, top = Math.max(...x.v), at = x.v.flatMap((q, i) => (equal(q, top) ? [i] : [])), any = x.v.some(q => q);
+      return [bars(x.v.slice(a, b + 1), 'wh', (i, body) => `<i data-tip="h${j}-${a + i}"${at.length === 1 && a + i === at[0] && any ? ' class="hot"' : ''}>${body}</i>`) + ends(`${a}:00`, `${b}:00`), !any ? why(s, m, true) : at.length === 1 ? T.rush(at[0]) : T.evenHour];
+    },
+    spread: (x, m, j) => {
+      const top = Math.max(...x.bins), at = !x.n ? -1 : x.often ? x.bins.indexOf(top) : Math.max(0, Math.min(x.size - 1, Math.floor(x.mid / x.w + 1e-9) - x.k0)), f = q => esc(axis(+(q * x.w).toPrecision(12), x.m));
+      return [bars([...x.bins], 'hs', (i, body) => `<i data-tip="p${j}-${i}"${i === at ? ' class="hot"' : ''}>${body}</i>`) + ends(f(x.k0), f(x.k0 + x.size - (x.one ? 1 : 0))), !x.n ? T.nothing : x.n < 4 ? T.nRows(int(x.n)) : x.often ? T.often(bdi(esc(short(x.k0 + at, x.m))), portion(top / x.n)) : T.halfLess(bdi(esc(short(x.mid, x.m))))];
+    },
+  };
+  /** The hours that occur in the file, so that the bars stay where they are when a filter changes. */
+  const HOURS = (() => { let a = 23, b = 0; for (const h of p.clock ?? []) if (h >= 0) { if (h < a) a = h; if (h > b) b = h; } return a > b ? [0, 23] : [a, b]; })();
+
   /* Overview */
   const cards = s => {
     const was = earlier(s, s.from, s.to);
     const more = M.length < 4 ? extras(s, byId[s.m]).slice(0, 4 - M.length) : [];
-    return `<div class="bi-k n${M.length + more.length}">${M.map(m => {
+    return `<div class="bi-k n${M.length + more.length}">${M.map((m, j) => {
       const v = total(m, s.from, s.to), w = was ? total(m, was.a, was.b) : null, st = timed ? stepOf(s) : null, line = timed ? series(m, st) : null; let sub = '';
-      if (was) sub = Number.isNaN(w) ? '' : `${change(v, w, m)} <span>${T.was(bdi(esc(short(w, m))))}</span>`;
+      if (was) sub = Number.isNaN(w) || Number.isNaN(v) ? '' : `${change(v, w, m)} <span>${T.was(bdi(esc(short(w, m))))}</span>`;
       else if (timed && s.from === null) { const x = slots(st), part = [...line.subarray(x.first, x.last + 1)].filter(q => !Number.isNaN(q)); sub = part.length > 1 ? `<span>${(m.adds && m.how !== 'last') || m.how === 'kinds' ? T.per[st](bdi(esc(short(part.reduce((a, b) => a + b, 0) / part.length, m)))) : T.range(bdi(esc(short(Math.min(...part), m))), bdi(esc(short(Math.max(...part), m))))}</span>` : ''; }
       else if (m.how === 'sum' && v) { const k = rows(null, s.from, s.to).reduce((q, i) => q + !Number.isNaN(C[m.col].data[i]), 0); if (k > 1) sub = `<span>${T.avg(bdi(esc(short(v / k, m))))}</span>`; }
-      const [a, b] = timed ? inside(s) : [0, 0];
-      return `<div class="k${m.id === s.m ? ' on' : ''}">${button(`m:${m.id}`, esc(m.title), ` class="k-t" aria-pressed="${m.id === s.m}" title="${esc(T.show(m.title))}"`)}${button(`n:${m.id}`, bdi(esc(short(v, m))), ` class="k-n" aria-label="${esc(`${short(v, m)}. ${short(v, m) === full(v, m) ? '' : `${full(v, m)}. `}${T.see(m.title)}`)}"`)}<p>${sub}</p>${line ? spark(line, a, b) : ''}</div>`;
-    }).join('')}${more.map(x => `<div class="k ex">${button(x.act, x.head, ' class="k-t"')}<b class="k-n">${bdi(esc(short(x.v, x.m)))}</b><p>${x.sub}</p></div>`).join('')}</div>`;
+      const x = tiny(s, j), [body, say] = x ? DRAW[x.k](x, m, j, s) : ['', T.nCols(C.filter(c => !c.made).length)];
+      return `<div class="k${m.id === s.m ? ' on' : ''}">${button(`m:${m.id}`, esc(m.title), ` class="k-t" aria-pressed="${m.id === s.m}" title="${esc(T.show(m.title))}"`)}${button(`n:${m.id}`, bdi(esc(short(v, m))), ` class="k-n" aria-label="${esc(`${short(v, m)}. ${short(v, m) === full(v, m) ? '' : `${full(v, m)}. `}${T.see(m.title)}`)}"`)}<p>${sub}</p><div class="k-g" dir="ltr" data-do="m:${m.id}">${body}</div><p class="k-s">${plain(say)}</p></div>`;
+    }).join('')}${more.map(x => `<div class="k ex">${button(x.act, x.head, ' class="k-t"')}<b class="k-n">${bdi(esc(short(x.v, x.m)))}</b><p>${x.sub}</p><div class="k-g"${x.ltr ? ' dir="ltr"' : ''} data-do="${x.act}">${x.body}</div><p class="k-s">${plain(x.say)}</p></div>`).join('')}</div>`;
   };
-  /** The latest, highest and lowest bar, or the ends of the first ranking when there is no timeline. */
+  /** With few numbers in the file there is room for more about the main one: the last 12 months next to the 12 before, the latest, highest and lowest month,
+      or the first and the last group when there is no timeline. */
   const extras = (s, m) => {
-    if (!timed) { const d = p.dims.find(k => !s.f[k] && cat(k).size > 2); if (d === undefined) return []; const l = ranked(s, m, d); return l.length < 3 ? [] : [[T.most, l[0]], [T.least, l.at(-1)]].map(([h, r]) => ({ act: `f${d}:${r[0]}`, head: h, v: r[1], m, sub: auto(label(d, r[0])) })); }
-    const st = stepOf(s), x = slots(st), v = series(m, st), [a, b] = inside(s), l = []; for (let i = Math.max(a, x.first); i <= Math.min(b, x.last); i++) if (!Number.isNaN(v[i])) l.push(i); if (l.length < 4) return [];
-    const one = (head, i, sub = '') => ({ act: `slot:${i}`, head, v: v[i], m, sub: `${sub ? `${sub} ` : ''}<span>${cap(slotName(st, x.k0 + i))}</span>` }), z = l.at(-1);
-    return [one(T.latest, z, change(v[z], v[l.at(-2)], m)), one(T.most, l.reduce((i, j) => (v[j] > v[i] ? j : i))), one(T.least, l.reduce((i, j) => (v[j] < v[i] ? j : i)))];
+    const says = v => bdi(esc(short(v, m))), tick = x => `<u></u>${x}`, size = (v, mark, top, key) => { const w = q => ((Math.max(0, q) / (top || 1)) * 100).toFixed(1); return `<div class="k-v"><i style="width:${w(v)}%"></i>${mark === null || !(mark >= 0) ? '' : `<u style="inset-inline-start:${w(mark)}%"></u>`}</div>${key ? `<div class="k-x"><span>${key}</span></div>` : ''}`; };
+    if (!timed) {
+      const d = p.dims.find(k => !s.f[k] && cat(k).size > 2), own = ASK()[M.indexOf(m)]; if (d === undefined || (own?.k === 'top' && own.d === d)) return []; const l = ranked(s, m, d); if (l.length < 3 || equal(l[0][1], l.at(-1)[1])) return [];
+      const all = l.reduce((a, r) => a + r[1], 0), part = m.adds && shares(l, all), avg = part ? null : total(m, s.from, s.to);
+      return [[T.most, l[0]], [T.least, l.at(-1)]].map(([h, r]) => ({ act: `f${d}:${r[0]}`, head: h, v: r[1], m, sub: auto(label(d, r[0])), body: size(r[1], avg, part ? all : l[0][1], part ? '' : tick(T.avg(says(avg)))), say: part ? cap(T.share(portion(r[1] / all))) : against(r[1], avg, m, '') }));
+    }
+    const st = stepOf(s), x = slots(st), v = series(m, st), l = wholes(s, m), out = [], q = recent(s, m);
+    if (q) {
+      const now = total(m, q.a, q.b), then = total(m, q.was.a, q.was.b);
+      if (!Number.isNaN(now - then)) out.push({ act: `period:${q.a}:${q.b}`, head: cap(T.lastN(q.len, q.st)), v: now, m, sub: `${change(now, then, m)} <span>${T.was(says(then))}</span>`, ltr: true, say: T.yearOn(q.more.length, q.len, q.st), body: bars(q.now, 'yr', (i, body) => `<i data-tip="y${i}" class="in${q.more.includes(i) ? ' hot' : ''}">${body}</i>`, q.then) + ends(edge(q.st, q.k), edge(q.st, q.k + q.len - 1)) });
+    }
+    if (l.length < 4) return out;
+    const top = l.reduce((i, j) => (v[j] > v[i] ? j : i)), low = l.reduce((i, j) => (v[j] < v[i] ? j : i)), z = l.at(-1), y = l.at(-2); if (equal(v[top], v[low])) return out;
+    const avg = m.adds || m.how === 'kinds' ? l.reduce((q, i) => q + v[i], 0) / l.length : total(m, s.from, s.to), name = i => slotName(st, x.k0 + i), like = i => l.filter(j => equal(v[j], v[i])).length - 1, above = l.filter(i => v[i] > v[z] && !equal(v[i], v[z])).length;
+    const one = (head, i, mark, key, say, sub = '') => ({ act: `slot:${i}`, head, v: v[i], m, sub: `${sub ? `${sub} ` : ''}<span>${cap(name(i))}</span>`, body: size(v[i], mark, v[top], tick(key)), say }), mean = T.avg(says(avg)), place = above ? (above === l.length - 1 ? T.worst(l.length, st) : T.higher(above, l.length, st)) : like(z) ? T.higher(0, l.length, st) : T.best(l.length, st), end = (i, or) => (like(i) ? T.also(like(i), st) : against(v[i], avg, m, st) || or);
+    out.push(one(T.latest, z, v[y], `${cap(st === 'week' ? date(begin.week(x.k0 + y)) : name(y))}: ${says(v[y])}`, place, change(v[z], v[y], m)));
+    if (top !== z) out.push(one(T.most, top, avg, mean, end(top, T.best(l.length, st)))); if (low !== z) out.push(one(T.least, low, avg, mean, end(low, T.worst(l.length, st))));
+    return out;
   };
+  /** The last 12 full months (or 4 quarters) and the same months a year before. */
+  const recent = (s, m) => { const q = s.from === null ? lately(s) : null; if (!(q?.len > 1)) return null; const x = slots(q.st), v = series(m, q.st), k = slot[q.st](q.a), now = [...v.slice(k - x.k0, k - x.k0 + q.len)], then = [...v.slice(k - x.k0 - q.len, k - x.k0)]; return { ...q, k, now, then, more: now.flatMap((a, i) => (a > then[i] && !equal(a, then[i]) ? [i] : [])) }; };
 
   const chart = (s, m) => {
-    const st = stepOf(s), x = slots(st), v = series(m, st), [a, b] = inside(s), was = s.from === null ? null : earlier(s, s.from, s.to), ok = [...v].filter(q => !Number.isNaN(q)), whole = []; for (let i = Math.max(a, x.first); i <= Math.min(b, x.last); i++) if (!Number.isNaN(v[i])) whole.push(i);
+    const st = stepOf(s), x = slots(st), v = series(m, st), [a, b] = inside(s), was = s.from === null ? null : earlier(s, s.from, s.to), ok = [...v].filter(q => !Number.isNaN(q)), whole = wholes(s, m);
     const back = i => { if (!was || i < a || i > b) return NaN; const j = was.year ? slot[st](yearBack(begin[st](x.k0 + i))) - x.k0 : i - (b - a + 1); return j >= 0 ? v[j] : NaN; };
     const top = Math.max(0, ...ok) * 1.1 || (Math.min(...ok, 0) < 0 ? 0 : 1), low = Math.min(0, ...ok) * 1.12, h = q => (((q - low) / (top - low)) * 100).toFixed(2), some = ok.some(q => q !== 0), high = whole.length ? whole.reduce((i, j) => (v[j] > v[i] ? j : i)) : a, avg = whole.length > 2 ? (m.adds || m.how === 'kinds' ? whole.reduce((q, i) => q + v[i], 0) / whole.length : total(m, s.from, s.to)) : NaN, foot = feet(st, x.k0, x.size, i => civil(begin[st](x.k0 + i)), lang, noYear), name = i => slotName(st, x.k0 + i), partial = i => i < x.first || i > x.last;
     const tool = steps.length > 1 ? `<div class="seg" role="group">${steps.map(q => button(`step:${q}`, T.steps[q], ` aria-pressed="${q === st}"`)).join('')}</div>` : '';
@@ -177,23 +286,23 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
   };
 
   /** The groups of a category from high to low, with the earlier period next to them. */
-  const ranked = (s, m, d) => { const was = earlier(s, s.from, s.to), v = parts(m, d, s.from, s.to), w = was ? parts(m, d, was.a, was.b) : null, l = []; for (let x = 0; x < v.length; x++) if (!Number.isNaN(v[x]) || s.f[d]?.includes(x)) l.push([x, Number.isNaN(v[x]) ? 0 : v[x], w ? (Number.isNaN(w[x]) ? (m.adds ? 0 : NaN) : w[x]) : null]); return l.sort((a, b) => b[1] - a[1] || a[0] - b[0]); };
+  const ranked = (s, m, d) => { const was = earlier(s, s.from, s.to), v = parts(m, d, s.from, s.to), w = was ? parts(m, d, was.a, was.b) : null, l = []; for (let x = 0; x < v.length; x++) if (!Number.isNaN(v[x]) || s.f[d]?.includes(x)) l.push([x, Number.isNaN(v[x]) && m.zero ? 0 : v[x], w ? (Number.isNaN(w[x]) && m.zero ? 0 : w[x]) : null]); const at = q => (Number.isNaN(q) ? -Infinity : q); return l.sort((a, b) => (at(a[1]) === at(b[1]) ? a[0] - b[0] : at(b[1]) - at(a[1]))); };
   /** Parts of a whole can be shown as shares when nothing important is below zero. */
-  const shares = (l, all) => all > 0 && l.reduce((a, r) => a - Math.min(0, r[1]), 0) <= 0.01 * all;
-  const halves = (l, all) => { let sum = 0, k = 0; for (const r of l) { sum += r[1]; k++; if (sum >= all / 2) break; } return k; };
+  const shares = (l, all) => all > 0 && l.reduce((a, r) => a - Math.min(0, r[1] || 0), 0) <= 0.01 * all;
+  const halves = (l, all) => { let sum = 0, k = 0; for (const r of l) { sum += r[1] || 0; k++; if (sum >= all / 2) break; } return k; };
   const rank = (s, m, d, big) => {
-    const l = ranked(s, m, d), up = !!s.flip[d], show = s.open[d] ?? (big ? 12 : 8), all = l.reduce((a, r) => a + r[1], 0), part = m.adds && shares(l, all); let list = up ? [...l].reverse() : l; const more = Math.max(0, l.length - show), on = s.f[d] ?? [];
+    const l = ranked(s, m, d), up = !!s.flip[d], show = s.open[d] ?? (big ? 12 : 8), all = l.reduce((a, r) => a + (r[1] || 0), 0), part = m.adds && shares(l, all); let list = up ? [...l].reverse() : l; const more = Math.max(0, l.length - show), on = s.f[d] ?? [];
     list = list.slice(0, show); for (const x of on) if (!list.some(r => r[0] === x)) { const r = l.find(q => q[0] === x); if (r) list[list.length - 1] = r; }
-    const top = Math.max(0, ...list.flatMap(r => [r[1], r[2] || 0])), low = Math.min(0, ...list.flatMap(r => [r[1], r[2] || 0])), w = q => ((q / (top - low || 1)) * 100).toFixed(1), z = w(-low), k = part ? halves(l, all) : 0;
-    const sub = !l.length ? '' : part ? (k > 1 && l.length > 7 && k <= 0.4 * l.length ? T.half(k, int(l.length), esc(nm(d)), esc(m.title)) : T.topOne(auto(label(d, l[0][0])), bdi(pct(l[0][1] / all)))) : T.topMean(auto(label(d, l[0][0])), bdi(esc(short(l[0][1], m))));
-    return card('c-rank', T.byDim(esc(m.title), esc(nm(d))), sub, l.length ? `<div class="rk">${list.map(r => button(`f${d}:${r[0]}`, `<span dir="auto">${esc(label(d, r[0]))}</span><i><u style="margin-inline-start:${r[1] < 0 ? w(r[1] - low) : z}%;width:${w(Math.abs(r[1]))}%"${r[1] < 0 ? ' class="m"' : ''}></u>${r[2] ? `<s style="inset-inline-start:${w(r[2] - low)}%"></s>` : ''}</i><b>${bdi(esc(bare(r[1], m)))}</b>${r[2] === null ? `<span class="ch">${part ? bdi(pct(r[1] / all)) : ''}</span>` : change(r[1], r[2], m) || `<span class="ch">${r[2] === 0 && r[1] > 0 ? T.isNew : ''}</span>`}`, ` data-tip="c${d}-${r[0]}" aria-pressed="${on.includes(r[0])}"${on.length && !on.includes(r[0]) ? ' class="dim"' : ''}`)).join('')}</div>${more ? button(`open:${d}`, T.moreBars(int(more)), ' class="tool more"') : ''}` : empty, l.length > 2 ? button(`flip:${d}`, icon('flip'), ` class="ib"${say(T.flip(!up))}`) : '');
+    const top = Math.max(0, ...list.flatMap(r => [r[1] || 0, r[2] || 0])), low = Math.min(0, ...list.flatMap(r => [r[1] || 0, r[2] || 0])), w = q => ((q / (top - low || 1)) * 100).toFixed(1), z = w(-low), k = part ? halves(l, all) : 0;
+    const sub = !l.length || Number.isNaN(l[0][1]) ? '' : part ? (k > 1 && l.length > 7 && k <= 0.4 * l.length ? T.half(k, int(l.length), esc(nm(d)), esc(m.title)) : T.topOne(auto(label(d, l[0][0])), bdi(pct(l[0][1] / all)))) : T.topMean(auto(label(d, l[0][0])), bdi(esc(short(l[0][1], m))));
+    return card('c-rank', T.byDim(esc(m.title), esc(nm(d))), sub, l.length ? `<div class="rk">${list.map(r => button(`f${d}:${r[0]}`, `<span dir="auto">${esc(label(d, r[0]))}</span><i><u style="margin-inline-start:${r[1] < 0 ? w(r[1] - low) : z}%;width:${w(Math.abs(r[1] || 0))}%"${r[1] < 0 ? ' class="m"' : ''}></u>${r[2] ? `<s style="inset-inline-start:${w(r[2] - low)}%"></s>` : ''}</i><b>${bdi(esc(bare(r[1], m)))}</b>${r[2] === null ? `<span class="ch">${part && !Number.isNaN(r[1]) ? bdi(pct(r[1] / all)) : ''}</span>` : change(r[1], r[2], m) || `<span class="ch">${r[2] === 0 && r[1] > 0 ? T.isNew : ''}</span>`}`, ` data-tip="c${d}-${r[0]}" aria-pressed="${on.includes(r[0])}"${on.length && !on.includes(r[0]) ? ' class="dim"' : ''}`)).join('')}</div>${more ? button(`open:${d}`, T.moreBars(int(more)), ' class="tool more"') : ''}` : empty, l.length > 2 ? button(`flip:${d}`, icon('flip'), ` class="ib"${say(T.flip(!up))}`) : '');
   };
 
   const drift = (s, m) => {
     const q = pair(s), dims = p.dims.slice(0, 6), d = dims[s.change] ?? dims[0]; if (!q || d === undefined) return '';
     const [A, B] = pairName(q), now = total(m, q.a, q.b), then = total(m, q.was.a, q.was.b), v = parts(m, d, q.a, q.b), w = parts(m, d, q.was.a, q.was.b), l = [];
     for (let x = 0; x < v.length; x++) { if (!m.adds && m.how !== 'kinds' && (Number.isNaN(v[x]) || Number.isNaN(w[x]))) continue; const a = Number.isNaN(v[x]) ? 0 : v[x], b = Number.isNaN(w[x]) ? 0 : w[x]; if (a !== b) l.push([x, a - b, a, b]); }
-    l.sort((a, b) => b[1] - a[1]); const list = l.length > 10 ? [...l.filter(r => r[1] > 0).slice(0, 5), ...l.filter(r => r[1] < 0).slice(-5)] : l; if (list.length && list[0][1] < 0) list.reverse(); const top = Math.max(1e-12, ...list.map(r => Math.abs(r[1]))), diff = now - then, tool = choose('change', T.changed, dims.map(nm), Math.min(s.change, dims.length - 1));
+    if (Number.isNaN(now - then)) l.length = 0; l.sort((a, b) => b[1] - a[1]); const list = l.length > 10 ? [...l.filter(r => r[1] > 0).slice(0, 5), ...l.filter(r => r[1] < 0).slice(-5)] : l; if (list.length && list[0][1] < 0) list.reverse(); const top = Math.max(1e-12, ...list.map(r => Math.abs(r[1]))), diff = now - then, tool = choose('change', T.changed, dims.map(nm), Math.min(s.change, dims.length - 1));
     return card('c-change', T.changed, Number.isNaN(diff) ? T.nothing : Math.abs(diff) < 1e-9 ? T.changeSame(A, B) : T.changeSay(esc(m.title), bdi(esc(m.part ? `${Math.abs(diff * (m.unit === '%' ? 100 : 1)).toFixed(1)} ${T.points}` : short(Math.abs(diff), m))), diff > 0, A, B), list.length ? `<div class="dv">${list.map(r => button(`f${d}:${r[0]}`, `<span dir="auto">${esc(label(d, r[0]))}</span><i class="${r[1] > 0 ? 'p' : 'n'}${m.bad ? ' bad' : ''}"><u style="width:${((Math.abs(r[1]) / top) * 50).toFixed(1)}%"></u></i><b>${bdi(esc((r[1] > 0 ? '+' : '') + (m.part ? `${(r[1] * (m.unit === '%' ? 100 : 1)).toFixed(1).replace('-', '−')}` : bare(r[1], m))))}</b>`, ` title="${esc(T.range(full(r[3], m), full(r[2], m)))}" aria-pressed="${!!s.f[d]?.includes(r[0])}"`)).join('')}</div>` : empty, tool);
   };
 
@@ -219,8 +328,16 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
   const gridTip = (s, m, r, c) => { const g = grids[Math.min(s.grid, grids.length - 1)], k = Math.min(s.grid, grids.length - 1), v = memo.get(`g${m.id}|${k}|${s.from}|${s.to}`), size = g[0] === 'hours' ? 24 : g[0] === 'years' ? 12 : g[0] === 'days' ? 7 : cat(g[2]).size, a = g[0] === 'hours' ? T.weekFull[r] : g[0] === 'years' ? `${T.full[c]} ${civil(lo)[0] + r}` : label(g[1], r), b = g[0] === 'hours' ? T.hourOf(c) : g[0] === 'years' ? '' : g[0] === 'days' ? T.weekFull[c] : label(g[2], c); return [b ? `${a}${comma}${b}` : a, `${m.title}: ${full(v?.[r * size + c], m)}`]; };
 
   /** How the single rows spread. The ends hold everything beyond the middle 96%. */
-  const spreadOf = s => { const m = M.find(x => x.id === s.m), c = m.col !== undefined && C[m.col].data ? m.col : (p.sums[0] ?? p.means[0]); if (c === undefined || c < 0) return null; const x = C[c], v = []; for (const i of rows(null, s.from, s.to)) if (!Number.isNaN(x.data[i])) v.push(x.data[i]); if (v.length < 20) return null; const o = Float64Array.from(v).sort(), q = f => o[Math.min(o.length - 1, Math.floor(f * o.length))]; let a = q(0.02), b = q(0.98); if (a === b) [a, b] = [o[0], o[o.length - 1]]; if (a === b) return null; const w = ticks(0, b - a, 14)[1] || 1, k0 = Math.floor(a / w + 1e-9), k1 = Math.max(k0 + 1, Math.ceil(b / w - 1e-9)), bins = new Float64Array(k1 - k0); for (const z of v) bins[Math.max(0, Math.min(bins.length - 1, Math.floor(z / w + 1e-9) - k0))]++; return { c, w, k0, bins, mid: (o[(o.length - 1) >> 1] + o[o.length >> 1]) / 2, lo: o[0], hi: o[o.length - 1], m: { unit: x.unit, points: x.points, whole: x.whole } }; };
-  const binName = (x, i) => { const f = q => short(+(q * x.w).toPrecision(12), x.m); return i === 0 && x.lo < x.k0 * x.w ? T.under(f(x.k0 + 1)) : i === x.bins.length - 1 && x.hi >= (x.k0 + x.bins.length) * x.w ? T.over(f(x.k0 + i)) : T.between(f(x.k0 + i), f(x.k0 + i + 1)); };
+  /** How wide the bars of a histogram are. Whole numbers get bars of 1, 2 or 5 and not of 2.5. */
+  const wide = (x, all) => { const w = ticks(0, all, 14)[1] || 1; return x.whole && w % 1 ? (w < 1 ? 1 : w * 2) : w; };
+  const spreadOf = (s, c = byId[s.m].col !== undefined && C[byId[s.m].col].data ? byId[s.m].col : (p.sums[0] ?? p.means[0])) => c === undefined || c < 0 ? null : keep(`p${c}|${s.from}|${s.to}`, () => {
+    const x = C[c], v = []; for (const i of rows(null, s.from, s.to)) if (!Number.isNaN(x.data[i])) v.push(x.data[i]); if (v.length < 20) return null;
+    const o = Float64Array.from(v).sort(), q = f => o[Math.min(o.length - 1, Math.floor(f * o.length))]; let a = q(0.02), b = q(0.98); if (a === b) [a, b] = [o[0], o[o.length - 1]]; if (a === b) return null;
+    const w = wide(x, b - a);
+    const one = x.whole && w === 1, k0 = Math.floor(a / w + 1e-9), k1 = Math.max(k0 + 1, one ? Math.floor(b + 1e-9) + 1 : Math.ceil(b / w - 1e-9)), bins = new Float64Array(k1 - k0); for (const z of v) bins[Math.max(0, Math.min(bins.length - 1, Math.floor(z / w + 1e-9) - k0))]++;
+    return { c, w, k0, bins, one, mid: (o[(o.length - 1) >> 1] + o[o.length >> 1]) / 2, lo: o[0], hi: o[o.length - 1], m: { unit: x.unit, points: x.points, whole: x.whole } };
+  });
+  const binName = (x, i) => { const f = q => short(+(q * x.w).toPrecision(12), x.m); return i === 0 && x.lo < x.k0 * x.w ? T.under(f(x.k0 + 1)) : i === x.bins.length - 1 && x.hi >= (x.k0 + x.bins.length) * x.w ? T.over(f(x.k0 + i)) : x.one ? f(x.k0 + i) : T.between(f(x.k0 + i), x.m.whole ? short((x.k0 + i + 1) * x.w - 1, x.m) : f(x.k0 + i + 1)); };
   const spread = s => { const x = spreadOf(s); if (!x) return ''; const top = Math.max(...x.bins), under = x.lo < x.k0 * x.w, over = x.hi >= (x.k0 + x.bins.length) * x.w; return card('c-spread', T.spread(esc(nm(x.c))), `${T.spreadSay(bdi(esc(short(x.mid, x.m))))}${under || over ? ` ${T.spreadEnds[under && over ? 2 : +over]}` : ''}`, `<div class="hi" dir="ltr" role="img" aria-label="${esc(T.spreadSay(short(x.mid, x.m)))}">${[...x.bins].map((b, i) => `<i data-tip="b${i}"><u style="height:${((b / top) * 100).toFixed(1)}%"></u></i>`).join('')}</div><div class="hx" dir="ltr">${Array.from({ length: x.bins.length + 1 }, (_, i) => i).filter(i => i % Math.ceil(x.bins.length / 6) === 0).map(i => `<span${i === x.bins.length ? ' class="z"' : ''} style="left:${((i / x.bins.length) * 100).toFixed(1)}%">${esc(axis(+((x.k0 + i) * x.w).toPrecision(12), x.m))}</span>`).join('')}</div>`); };
 
   /* Sentences */
@@ -228,7 +345,7 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
   const facts = (s, m) => {
     const out = [], q = pair(s), st = timed ? stepOf(s) : null, inc = m.adds && m.how !== 'last';
     if (q) { const a = total(m, q.a, q.b), b = total(m, q.was.a, q.was.b), [A, B] = pairName(q), d = m.part ? Math.abs(a - b) * (m.unit === '%' ? 100 : 1) : b > 0 ? Math.abs(a / b - 1) * 100 : 0; if (d >= 0.5 && !Number.isNaN(d)) out.push((a > b ? T.sUp : T.sDown)(esc(m.title), strong(bdi(m.part ? `${d.toFixed(1)} ${T.points}` : d > 999 ? `×${(a / b).toFixed(1)}` : `${d.toFixed(d < 9.95 ? 1 : 0)}%`)), A, B, bdi(esc(short(b, m))), val(a, m))); }
-    if (timed && (inc || m.how === 'kinds')) { const x = slots(st), v = series(m, st), [a, b] = inside(s), l = []; for (let i = Math.max(a, x.first); i <= Math.min(b, x.last); i++) l.push(i); if (l.length > 3) { const top = l.reduce((i, j) => (v[j] > v[i] ? j : i)), avg = l.reduce((k, i) => k + v[i], 0) / l.length; if (avg > 0 && v[top] > avg * 1.1) out.push(T.sBest(strong(cap(slotName(st, x.k0 + top))), val(v[top], m), strong(bdi(v[top] / avg > 10 ? `×${(v[top] / avg).toFixed(0)}` : pct(v[top] / avg - 1, 0))))); } }
+    if (timed && (inc || m.how === 'kinds')) { const x = slots(st), v = series(m, st), l = wholes(s, m); if (l.length > 3) { const top = l.reduce((i, j) => (v[j] > v[i] ? j : i)), avg = l.reduce((k, i) => k + v[i], 0) / l.length; if (avg > 0 && v[top] > avg * 1.1) out.push(T.sBest(strong(cap(slotName(st, x.k0 + top))), val(v[top], m), strong(bdi(v[top] / avg > 10 ? `×${(v[top] / avg).toFixed(0)}` : pct(v[top] / avg - 1, 0))))); } }
     const lose = M.find(x => x.lose) ?? m; let minus = null;
     for (const d of p.dims.slice(0, 5)) {
       if (s.f[d]) continue; const l = ranked(s, m, d), all = l.reduce((a, r) => a + r[1], 0);
@@ -315,7 +432,7 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
   const receipt = (s, id) => {
     const m = byId[id], v = total(m, s.from, s.to), idx = rows(null, s.from, s.to), R = T.receipt, k = int(idx.length), f = formula(s, m), c = m.col === undefined ? '' : quote(nm(m.col)), typed = t.notes.find(x => x.k === 'textnum' && x.col === m.col), list = [...(s.from === null ? [] : [span(s.from, s.to)]), ...chosen(s).map(d => `${nm(d)}: ${s.f[d].map(x => label(d, x)).join(comma)}`), ...s.skip.map(i => T.without(int(notes[i].at.length)))];
     let seen = 0; if (typed && m.how === 'sum') { const has = new Set(typed.at); for (const i of idx) if (has.has(i)) seen += C[m.col].data[i]; }
-    return { title: m.title, say: m.how === 'rows' ? R.rows(k) : m.how === 'ratio' ? R.ratio(quote(nm(m.top)), quote(nm(m.low))) : m.how === 'last' ? !idx.length ? T.nothing : R.last(c, date(idx.reduce((a, i) => Math.max(a, Number.isNaN(C[m.col].data[i]) ? -1e9 : day[i]), -1e9))) : R[m.how](c, k), big: short(v, m), rows: [[R.exact, full(v, m)], [R.rowsN, k], [R.filters, list.length ? list.join('\n') : R.none]], formula: f, sheet: t.sheets.find(q => q.i === t.from[0])?.name ?? '', skips: f && seen ? R.skips(bdi(esc(full(v - seen, m)))) : f && m.how === 'kinds' ? R.newer : '' };
+    return { title: m.title, say: m.how === 'rows' ? R.rows(k) : m.how === 'ratio' ? R.ratio(quote(nm(m.top)), quote(nm(m.low))) : m.how === 'last' ? !idx.length ? T.nothing : R.last(c, lastDay(m, idx)) : R[m.how](c, k), big: short(v, m), rows: [[R.exact, full(v, m)], [R.rowsN, k], [R.filters, list.length ? list.join('\n') : R.none]], formula: f, sheet: t.sheets.find(q => q.i === t.from[0])?.name ?? '', skips: f && seen ? R.skips(bdi(esc(full(v - seen, m)))) : f && m.how === 'kinds' ? R.newer : '' };
   };
 
   const tip = (s, key) => {
@@ -324,11 +441,19 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
     if (k === 'c') { const [d, c] = x.split('-').map(Number), was = earlier(s, s.from, s.to); return [label(d, c), ...M.slice(0, 4).map(q => `${q.title}: ${full(parts(q, d, s.from, s.to)[c], q)}`), was ? `${span(was.a, was.b)}: ${full(parts(m, d, was.a, was.b)[c], m)}` : '']; }
     if (k === 'g') return gridTip(s, m, ...x.split('-').map(Number));
     if (k === 'b') { const q = spreadOf(s); return [binName(q, +x), T.nRows(int(q.bins[+x]))]; }
+    if (k === 'y') { const m = byId[s.m], q = recent(s, m), i = +x; return [cap(slotName(q.st, q.k + i)), `${m.title}: ${full(q.now[i], m)}`, `${T.keyYear}: ${full(q.then[i], m)}`]; }
+    if ('wtdhp'.includes(k)) { // the small charts of the cards
+      const [j, i] = x.split('-').map(Number), o = M[j], y = tiny(s, j), line = v => `${o.title}: ${full(v, o)}`, part = v => (!o.adds || !(v.reduce((a, q) => a + Math.min(0, q), 0) >= 0) ? null : v.reduce((a, q) => a + q, 0)), share = (q, all) => (all > 0 ? cap(T.share(portion(q / all, x => x))) : '');
+      if (k === 'w') { const z = slots(y.st); return [cap(slotName(y.st, z.k0 + i)), line(y.v[i]), i < z.first || i > z.last ? T.part : '']; }
+      if (k === 't') { const q = y.l.find(r => r[0] === i)?.[1]; return [label(y.d, i), line(q), share(q, part(y.l.map(r => r[1])))]; }
+      if (k === 'p') return [binName(y, i), T.nRows(int(y.bins[i]))];
+      return [k === 'd' ? T.weekFull[i] : T.hourOf(i), line(y.v[i]), share(y.v[i], part(y.v))];
+    }
     return null;
   };
   const first = { ...START, m: M[0].id };
   const html = s => { use(s); return `${top(s)}${opt.fixed ? '' : settings(s)}${s.view === 'file' ? '' : filters(s)}${chips(s)}<div class="bi-body">${s.view === 'rows' ? table(s) : s.view === 'file' ? file(s) : overview(s)}</div>`; };
-  return { T, first, html, tip: (s, k) => { use(s); return tip(s, k); }, receipt: (s, id) => { use(s); return receipt(s, id); }, csv: s => { use(s); return csv(s); }, timed, stepOf, slots, begin, slot, notes, looks, total: (s, id) => { use(s); return total(byId[id], s.from, s.to); }, parts: (s, id, d) => { use(s); return parts(byId[id], d, s.from, s.to); }, series: (s, id, st) => { use(s); return series(byId[id], st); }, formula: (s, id) => { use(s); return formula(s, byId[id]); }, M };
+  return { T, first, html, heading: nm, tip: (s, k) => { use(s); return tip(s, k); }, receipt: (s, id) => { use(s); return receipt(s, id); }, csv: s => { use(s); return csv(s); }, timed, stepOf, slots, begin, slot, notes, looks, total: (s, id) => { use(s); return total(byId[id], s.from, s.to); }, parts: (s, id, d) => { use(s); return parts(byId[id], d, s.from, s.to); }, series: (s, id, st) => { use(s); return series(byId[id], st); }, formula: (s, id) => { use(s); return formula(s, byId[id]); }, tiny: s => { use(s); return M.map((_, j) => tiny(s, j)); }, M };
 }
 
 /* ---------------------------------------------------------------- in the page */
@@ -358,6 +483,7 @@ export function board(root, data, lang, hooks = {}) {
   const act = {
     view: v => { set({ view: v, set: false, page: 0 }); up(); }, m: v => set({ m: v }), step: v => set({ step: v, focus: null }), more: () => set({ more: !state.more }), all: () => set({ all: true }), set: () => set({ set: !state.set }), reset: () => set({ f: {}, from: null, to: null, skip: [], only: null, page: 0, focus: null }),
     slot: v => { const [a, b] = slotDays(+v); if (state.from === a && state.to === b) set({ from: before?.[0] ?? null, to: before?.[1] ?? null, page: 0 }); else { if (state.from === null || state.to - state.from > b - a) before = [state.from, state.to]; set({ from: a, to: b, page: 0 }); } },
+    period: v => { const [a, b] = v.split(':').map(Number); set({ from: a, to: b, page: 0 }); },
     slotm: v => { const a = V.begin.month(+v), b = V.begin.month(+v + 1); set(state.from === a && state.to === b ? { from: null, to: null } : { from: a, to: b }); },
     two: v => { const [d, x, e, y] = v.split(':').map(Number), both = state.f[d]?.length === 1 && state.f[d][0] === x && state.f[e]?.length === 1 && state.f[e][0] === y, f = { ...state.f }; if (both) { delete f[d]; delete f[e]; } else { f[d] = [x]; f[e] = [y]; } set({ f, page: 0 }); },
     clear: v => { const [k, x] = v.split(':'); if (k === 'period') set({ from: null, to: null, page: 0 }); else if (k === 'skip') act.skip(x); else if (k === 'only') set({ only: null, page: 0 }); else filter(+k.slice(1), +x, true); },
@@ -373,12 +499,12 @@ export function board(root, data, lang, hooks = {}) {
     for (const [k, v] of r.rows) { const q = el('div'), y = el('dd', '', v); y.dir = 'auto'; q.append(el('dt', '', k), y); dl.append(q); }
     paper.append(x, h, line(r.say), big, dl);
     if (r.formula) { const pre = el('pre', '', r.formula), b = el('button', 'copy', T.receipt.copy); pre.dir = 'ltr'; b.type = 'button'; b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(r.formula); b.textContent = T.receipt.copied; } catch { getSelection().selectAllChildren(pre); } }); paper.append(el('h3', '', T.receipt.formula), pre, line(T.receipt.formulaSay(`<bdi>${esc(r.sheet)}</bdi>`)), ...(r.skips ? [line(r.skips)] : []), b); }
-    d.append(paper); x.addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => d.remove()); (document.fullscreenElement ?? document.body).append(d); d.showModal();
+    d.append(paper); x.addEventListener('click', () => d.close()); const opened = performance.now(); d.addEventListener('click', e => { if (e.target === d && performance.now() - opened > 500) d.close(); }); d.addEventListener('close', () => d.remove()); (document.fullscreenElement ?? document.body).append(d); d.showModal();
   }
 
   /* Clicks, choices and typing */
-  let from = null, dragged = false, typing = 0, byKey = false;
-  on(app, 'click', e => { const b = e.target.closest('[data-do]'); if (!b || b.disabled || dragged) return void (dragged = false); const [k, v] = b.dataset.do.split(/:(.*)/); hide(); /^f\d+$/.test(k) ? filter(+k.slice(1), +v, e.ctrlKey || e.metaKey || e.shiftKey) : act[k]?.(v); });
+  let from = null, dragged = false, typing = 0, byKey = false, touch = false;
+  on(app, 'click', e => { const b = e.target.closest('[data-do]'); if (!b || b.disabled || dragged) return void (dragged = false); const [k, v] = b.dataset.do.split(/:(.*)/); if (!(touch && b.matches('.k-g'))) hide(); /^f\d+$/.test(k) ? filter(+k.slice(1), +v, e.ctrlKey || e.metaKey || e.shiftKey) : act[k]?.(v); });
   on(app, 'submit', e => e.preventDefault());
   on(app, 'change', e => {
     const x = e.target, k = x.dataset.set, v = x.value;
@@ -397,7 +523,7 @@ export function board(root, data, lang, hooks = {}) {
   const mark = i => { if (state.focus === i) return; state = { ...state, focus: i }; cols().forEach((c, k) => { c.classList.toggle('now', k === i); }); };
   on(app, 'pointerover', e => { const i = col(e); if (e.pointerType !== 'mouse' || i === null) return; if (from !== null && e.buttons & 1) paint(from, i); else mark(i); });
   on(app, 'pointerout', e => { if (e.pointerType === 'mouse' && from === null && state.focus !== null && !e.relatedTarget?.closest?.('.tc')) mark(null); });
-  on(app, 'pointerdown', e => { dragged = false; hide(); if (e.pointerType === 'mouse' && e.button === 0) from = col(e); });
+  on(app, 'pointerdown', e => { dragged = false; touch = e.pointerType !== 'mouse'; hide(); if (e.pointerType === 'mouse' && e.button === 0) from = col(e); });
   on(window, 'pointerup', e => { if (from === null) return; const a = from, b = col(e) ?? a; from = null; cols().forEach(c => c.classList.remove('sel')); if (a !== b) { dragged = true; setTimeout(() => { dragged = false; }); set({ from: slotDays(Math.min(a, b))[0], to: slotDays(Math.max(a, b))[1], page: 0, focus: null }); } });
   on(app, 'dragstart', e => e.preventDefault());
   on(app, 'keydown', e => { const c = e.target.closest('.tc .col'); if (!c) return; const all = cols(), i = all.indexOf(c), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to === undefined || !all[to]) return; e.preventDefault(); mark(to); all.forEach((x, k) => { x.tabIndex = k === to ? 0 : -1; }); all[to].focus({ preventScroll: true }); });
@@ -410,7 +536,7 @@ export function board(root, data, lang, hooks = {}) {
   function place(x, a, b) {
     const r = x.getBoundingClientRect(); a ||= r.left + r.width / 2; b ||= r.top; tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, a + 16))}px`; tip.style.top = `${b - tip.offsetHeight - 16 < 8 ? b + 20 : b - tip.offsetHeight - 16}px`;
   }
-  on(app, 'pointermove', e => { if (e.pointerType === 'mouse' && from === null) show(e); }); on(app, 'pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); on(app, 'pointerup', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-do]')) show(e); });
+  on(app, 'pointermove', e => { if (e.pointerType === 'mouse' && from === null) show(e); }); on(app, 'pointerleave', e => { if (e.pointerType === 'mouse') hide(); }); on(app, 'pointerup', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-do]:not(.k-g)')) show(e); });
   on(app, 'focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) show(e); }); on(app, 'focusout', () => { if (byKey) hide(); });
   // Moving with the keyboard can scroll the page: then the words go along with the bar. With the mouse they go away.
   on(document, 'scroll', () => { const x = document.activeElement, r = byKey && x?.dataset.tip && app.contains(x) ? x.getBoundingClientRect() : null; if (!(r && r.bottom > 0 && r.top < innerHeight)) return hide(); tip.hidden = false; place(x); }, { passive: true, capture: true });

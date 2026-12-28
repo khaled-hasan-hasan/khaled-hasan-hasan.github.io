@@ -40,6 +40,25 @@
 
 /* With few numbers, the row also names the latest, the highest and the lowest */
 .bi .ex p { color: var(--ink); }
+
+/* The small charts of the cards */
+.bi .k-r { display: grid; grid-auto-rows: 19px; gap: 2px; height: 62px; }
+.bi .k-r button { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 5px; border: 0; background: none; font-size: 13px; line-height: 16px; text-align: start; }
+.bi .k-r i { position: absolute; inset: 0 auto 0 0; background: var(--off); } [dir=rtl] .bi .k-r i { inset: 0 0 0 auto; }
+.bi .k-r :is(span, b) { position: relative; white-space: nowrap; } .bi .k-r span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; } [dir=rtl] .bi .k-r span { text-align: right; }
+@media (pointer: coarse) { .bi .k-r { grid-auto-rows: 24px; height: 76px; } }
+.bi .k-r b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.bi .k-r button:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); } .bi .k-r [aria-pressed=true] { box-shadow: 0 0 0 2px var(--ink); }
+.bi .k-b.thin { gap: 1px; } .bi .k-b.wk { gap: 5px; } .bi .k-b.wh { gap: 1px; } .bi .k-b.hs { gap: 1px; }
+.bi .wn > * > i { opacity: .45; background: var(--grey); } .bi .wn > .in > i { opacity: 1; background: var(--off); } .bi .wn > .hot > i { background: var(--blue); }
+.bi .wn > .part > i { background: repeating-linear-gradient(-45deg, var(--off) 0 2px, transparent 2px 4px); }
+.bi .k-b.ng { border: 0; background: linear-gradient(var(--soft) 0 0) 0 calc(100% - var(--z)) / 100% 1px no-repeat; } .bi .ng > * > i { position: absolute; inset-inline: 0; }
+.bi .k-b.yr u { position: absolute; inset-inline: -1px; height: 2px; margin-bottom: -1px; background: var(--ink); }
+.bi .k-v { position: relative; height: 14px; margin: 24px 0 6px; background: var(--line); } .bi .k-v i { display: block; height: 100%; background: var(--blue); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
+.bi .k-v u { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); } .bi .ex .k-x span:has(u) { display: flex; align-items: center; gap: 6px; } .bi .ex .k-x u { width: 2px; height: 12px; background: var(--ink); }
+/* A list with one number and one category: the drawing stands beside the number */
+.bi-k.n1 { grid-template-columns: minmax(0, 1fr); }
+@container bi (min-width: 620px) { @supports (grid-template-rows: subgrid) { .bi .n1 .k:has(.k-g) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .bi .n1 .k-g { grid-area: 1 / 2 / 5; margin: 0; } .bi .n1 .k-s { grid-area: 5 / 2; } } }
 .bi .ex .k-n { font-size: clamp(23px, 2.1cqi, 32px); }
 .bi .all { justify-self: center; margin-top: 12px; }
 .bi .sd { display: flex; flex-direction: column; gap: var(--gap2); }

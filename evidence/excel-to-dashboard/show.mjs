@@ -1,5 +1,6 @@
 // What does the dashboard say? This opens every file the way the page does, makes random choices
-// (categories, periods, leaving repeated rows out) and writes down all the numbers it then shows.
+// (categories, periods, leaving repeated rows out) and writes down all the numbers it then shows,
+// and the sentences under the small charts of its cards.
 // check.py works the same numbers out again without any of this code.
 //
 //   ./get.sh                          downloads the public files into files/
@@ -42,7 +43,7 @@ for (const name of files) {
   const out = {
     file: name, rows: table.n, sheets: table.from.map(i => table.sheets.find(s => s.i === i).name),
     measures: board.M.map(m => ({ id: m.id, how: m.how, column: column(m.col), top: column(m.top), low: column(m.low) })),
-    categories: made.dims.map(d => ({ key: d, ...column(d) })), date: column(made.date),
+    main: board.first.m, steps, categories: made.dims.map(d => ({ key: d, ...column(d), title: board.heading(d) })), date: column(made.date),
     time: made.clock && !table.cols[made.date].clock ? column(made.role.indexOf('clock')) : null, // the hour is in a column of its own
     // Lines with a date far away from all the others: the page names them and keeps them off the timeline
     offTimeline: (made.asks.find(a => a.k === 'odddate')?.at ?? []).map(i => table.line[i]),
@@ -81,6 +82,15 @@ for (const name of files) {
       const x = board.slots(s.step), edge = i => iso(board.begin[s.step](x.k0 + i));
       shown.timeline = { step: s.step, slots: Array.from({ length: x.size }, (_, i) => [edge(i), edge(i + 1)]), values: Object.fromEntries(board.M.map(m => [m.id, Array.from(board.series(s, m.id, s.step), v => (Number.isNaN(v) ? null : v))])) };
     }
+    // The cards: the bars of their small charts, and the sentence under each one as a visitor reads it
+    const page = board.html(s), words = h => h.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, x => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" })[x]).trim();
+    const cards = [...page.slice(page.indexOf('<div class="bi-k')).matchAll(/data-do="f?([^:"]*)[^"]*" class="k-t"[^>]*>(.*?)<\/button>.*?class="k-n"[^>]*>(.*?)<\/(?:button|b)><p>(.*?)<\/p>.*?<p class="k-s">(.*?)<\/p>/g)].map(x => x.slice(1).map(words));
+    shown.small = board.tiny(s).map((x, j) => ({
+      measure: board.M[j].id, kind: x?.k ?? null, says: cards[j][4],
+      ...(x?.k === 'top' && { category: String(x.d) }), ...((x?.k === 'days' || x?.k === 'hours') && { bars: x.v }),
+      ...(x?.k === 'spread' && { start: x.k0 * x.w, width: x.w, bars: [...x.bins] }),
+    }));
+    shown.ends = cards.slice(board.M.length).map(([from, head, number, under, says]) => ({ ...(/^\d/.test(from) && { category: from }), head, number, under, says }));
     // The tables of colours, read from the words a visitor sees when pointing at a cell
     const seen = new Set();
     for (let grid = 0; grid < 7; grid++) {
