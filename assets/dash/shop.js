@@ -48,7 +48,7 @@ async function live() {
 async function go(change, { quiet = false } = {}) {
   state = { ...state, ...change };
   if (state.from > state.to) [state.from, state.to] = 'from' in change ? [state.from, state.from] : [state.to, state.to];
-  if (quiet) { draw(); if ('measure' in change) save(); return; }
+  if (quiet) { draw(busy); if ('measure' in change) save(); return; }
   draw(true);
   if (busy) { waiting = true; return; }
   busy = true;
