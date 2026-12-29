@@ -368,7 +368,7 @@ ${Array.from({ length: x.size }, (_, i) => { const q = v[i], z = back(i), inn = 
     const c = timed && most.length ? drift(s, m) : '', g = grids.length ? grid(s, m) : ''; if (c) l.push([2.1, c]); if (g) l.push([2.2, g]);
     const list = l.sort((a, b) => a[0] - b[0]).map(x => x[1]); let main = timed ? chart(s, m) : list.shift(), wide = '';
     if (timed && most.length < 2) list.push(...M.filter(x => x !== m && x.how !== 'rows').slice(0, 4).map(x => mini(s, x)).filter(Boolean));
-    if (!timed) { const h = spread(s); if (h) (main ? side.push(h) : (main = h)); } else if (list.length % 2 && list.length < 7) { const h = spread(s); if (h) list.push(h); }
+    if (!timed) { const h = spread(s); if (h && main && some.length > 1 && cat(some[0]).size < 6) main = `<div class="mn">${main}${list.shift()}</div>`; if (h) (main ? side.push(h) : (main = h)); } else if (list.length % 2 && list.length < 7) { const h = spread(s); if (h) list.push(h); }
     if (most.length > some.length) wide = button('all', T.moreDims(most.length - some.length), ' class="tool all"');
     return `${cards(s)}<div class="bi-main">${main ?? ''}<div class="sd">${side.join('')}</div></div>${list.length ? `<div class="bi-two">${list.join('')}</div>` : ''}${wide}`;
   };

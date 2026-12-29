@@ -226,7 +226,8 @@
 :where(.bi) .dv u { position: absolute; inset-block: 0; transition: width .35s; }
 :where(.bi) .dv .p u { inset-inline-start: 50%; background: var(--green); }
 :where(.bi) .dv .n u { inset-inline-end: 50%; background: var(--red); }
-:where(.bi) .dv span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.2; }
+/* A box that cuts long names keeps room for what stands under and over Arabic letters */
+:where(.bi) .dv span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-block: 3px; margin-block: -3px; line-height: 1.2; }
 [dir=rtl] :where(.bi) .dv.wp span { direction: ltr; text-align: right; } /* an English name is cut at its end, not at its start */
 
 /* Hours and days */

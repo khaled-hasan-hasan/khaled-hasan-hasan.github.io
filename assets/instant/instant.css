@@ -1,6 +1,8 @@
 /* What the dashboard for a visitor's own file adds to dash.css. */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bi-name h2:focus { outline: none; }
+/* A box that cuts long names keeps room for what stands under and over Arabic letters */
+.bi :is(.bi-name h2, .k-r span, .rk span), .bi-chips bdi { padding-block: 5px; margin-block: -5px; }
 .bi-name h2 { overflow: hidden; max-width: 26em; text-overflow: ellipsis; white-space: nowrap; }
 .bi-tabs i, .bi .tool i { min-width: 22px; margin-inline-start: 8px; padding: 1px 6px; background: #ffe04a; color: #14161a; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; }
 .bi .tool i { margin: 0; }
@@ -35,7 +37,7 @@
 @container bi (min-width: 1000px) { .bi-k.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .bi-k.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bi-k.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-k.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container bi (max-width: 999px) { .bi-k:is(.n2, .n4) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bi-k:is(.n1, .n3, .n5) > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @container bi (min-width: 620px) and (max-width: 999px) { .bi-k.n3 > :last-child { grid-column: auto !important; } }
-.bi .k-t { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.bi .k-t { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; padding-block: 1px 2px; margin-block: -3px -4px; line-height: 1.65; }
 .bi-two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* With few numbers, the row also names the latest, the highest and the lowest */
@@ -61,7 +63,8 @@
 @container bi (min-width: 620px) { @supports (grid-template-rows: subgrid) { .bi .n1 .k:has(.k-g) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .bi .n1 .k-g { grid-area: 1 / 2 / 5; margin: 0; } .bi .n1 .k-s { grid-area: 5 / 2; } } }
 .bi .ex .k-n { font-size: clamp(23px, 2.1cqi, 32px); }
 .bi .all { justify-self: center; margin-top: 12px; }
-.bi .sd { display: flex; flex-direction: column; gap: var(--gap2); }
+.bi :is(.sd, .mn) { display: flex; flex-direction: column; gap: var(--gap2); min-width: 0; }
+.bi .mn > .card { flex: 1 0 auto; }
 .bi .sd > :last-child { flex: 1; }
 
 /* Timeline with bars above and below zero */
@@ -109,7 +112,7 @@
 .bi .gr .coh { width: 100%; font-size: 14px; }
 .bi .gr .coh :is(th, td) { padding: 0; }
 .bi .gr .coh thead th { padding: 0 4px 5px; vertical-align: bottom; }
-.bi .gr .coh thead span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 8em; margin: auto; line-height: 1.2; white-space: normal; text-align: center; }
+.bi .gr .coh thead span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 8em; padding-block: 2px 3px; margin: -2px auto -3px; line-height: 1.2; white-space: normal; text-align: center; }
 .bi .gr .coh tbody th { max-width: 12em; padding-inline-end: 10px; overflow: hidden; text-overflow: ellipsis; }
 .bi .gr .coh td { height: 38px; min-width: 52px; --l: #000; --d: #fff; }
 .bi .gr.hrs .coh td { min-width: 22px; height: 34px; }
