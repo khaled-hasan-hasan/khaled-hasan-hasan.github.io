@@ -282,8 +282,9 @@ ${opt.checks ? `<section class="card"><h3>${T.tests}</h3><p class="sub">${T.test
   };
   const page = (s, D) => `${top(s)}${filters(s)}<div class="bi-body" id="bi-body">${warning(s, D)}${body(s, D)}</div>${opt.home ? `<p class="bi-more-l"><a class="btn" href="${opt.home}" data-open>${T.open}</a></p>` : ''}`;
 
-  /** What a tooltip says: [title, line, line…]. */
-  const tip = (key, s, D) => {
+  /** What a tooltip says: [title, line, line…]. In Arabic an amount keeps its own direction, so the minus and the £ stay in front of it. */
+  const tip = (key, s, D) => { const l = lines(key, s, D); return ar && l ? l.map(x => x && x.replace(/[<>]?[−+]?(?:£\d(?:[\d.,]*\d)?[KMB]?|\d(?:[\d.,]*\d)?%)/g, '\u2066$&\u2069')) : l; };
+  const lines = (key, s, D) => {
     const k = key[0], n = +key.slice(1), r = D.r;
     if (k === 'm') { const f = FORM[s.measure], v = monthly(s.measure, r), b = r.best[n][0]; return [month(n), `${T.m[s.measure]}: ${told(s.measure, v[n], 'exact')}`, n === CUT ? T.part : n >= 12 && v[n - 12] > 0 ? `${T.keyWasLine}: ${f.exact(v[n - 12])}` : '', b && `${T.seller}: ${label(b[0])}${and}${short(b[1])}`]; }
     if (k === 'c') { const c = r.countries.find(x => x[0] === n), total = sum(r.countries.map(x => Math.max(0, x[1]))) || 1; return c ? [land(n), `${T.m.net}: ${full(c[1])} (${part(c[1] / total)})`, `${T.m.orders}: ${int(c[3])}`, r.was && c[2] ? `${T.keyWasLine}: ${full(c[2])}` : ''] : [land(n), T.closed]; }

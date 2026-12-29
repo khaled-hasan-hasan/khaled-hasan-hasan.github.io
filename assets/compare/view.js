@@ -13,7 +13,7 @@ export const START = { field: null, by: null, tab: null, only: null, sort: null,
 
 /** The words and numbers both the page and the download need. */
 function speak(lang) {
-  const T = WORDS[lang], ar = lang === 'ar', auto = x => `<bdi>${esc(x)}</bdi>`, quote = x => (ar ? `«${auto(x)}»` : `“${auto(x)}”`), bdi = x => (ar ? `<bdi dir="ltr" class="nw">${x}</bdi>` : `<span class="nw">${x}</span>`), int = v => G.format(v);
+  const T = WORDS[lang], ar = lang === 'ar', auto = x => `<bdi>${esc(x)}</bdi>`, quote = x => (ar ? `«${auto(x)}»` : `“${auto(x)}”`), arabic = x => /[\u0600-\u06ff]/.test(x), signed = x => x.replace(/[−+]\d[\d.,]*/g, '\u2066$&\u2069'), iso = x => (!ar ? x : arabic(x) ? signed(x) : `\u2066${x}\u2069`), bdi = x => (ar ? `<bdi dir="${arabic(x) ? 'rtl' : 'ltr'}" class="nw">${arabic(x) ? signed(x) : x}</bdi>` : `<span class="nw">${x}</span>`), int = v => G.format(v);
   const civil = d => { const t = new Date(Math.floor(d + 1e-9) * DAY); return [t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()]; };
   const nameOf = x => (typeof x === 'string' ? x : x?.d !== undefined ? date(x.d) : x?.a !== undefined ? T.times(nameOf(x.a), nameOf(x.b)) : x?.key ? (x.key === 'value' && x.title ? x.title : T.names[x.key]) : T.column(x?.letter ?? ''));
   /** A date in words, as fine as the reports have it. */
@@ -28,7 +28,7 @@ function speak(lang) {
     const u = part || f.points ? '' : f.unit ?? '', s = /[1-9]/.test(body) ? (x < 0 ? '−' : sign ? '+' : '') : ''; return `${s}${BEFORE.test(u) ? u : ''}${body}${part || f.points ? '%' : u && !BEFORE.test(u) ? ` ${u}` : ''}`;
   };
   const pct = x => { const v = x * 100, k = v >= 99.95 || v === 0 ? 0 : v < 9.95 || v > 99 ? 1 : 0; return `${k ? (v > 99 ? Math.floor(v * 10) / 10 : v).toFixed(1) : Math.round(v)}%`; };
-  return { T, ar, auto, quote, bdi, int, nameOf, civil, date, say, num, pct };
+  return { T, ar, auto, quote, bdi, iso, int, nameOf, civil, date, say, num, pct };
 }
 const pairName = (L, r, k) => { const p = r.pairs[k], x = r.a.cols[p.a]?.name, y = r.b.cols[p.b]?.name; return L.nameOf(typeof y === 'string' ? y : typeof x === 'string' ? x : y?.title ? y : x ?? y); };
 
@@ -46,7 +46,7 @@ const reading = (L, list) => `<section class="card c-read"><h3>${L.T.read}</h3>$
 
 /** Everything the page can say about the comparison `r`. `names` holds the names of the two files. */
 export function view(r, names, lang, opt = {}) {
-  const L = speak(lang), { T, ar, auto, quote, bdi, int, nameOf, civil, date, say, num, pct } = L, F = r.fields, N = F.length, col = k => pairName(L, r, k), strong = k => `<b>${auto(col(k))}</b>`, V = k => values(r.a, r.b, r.pairs[k]), marked = F.map((_, j) => r.rows.changed.some(i => r.marks[i * N + j]));
+  const L = speak(lang), { T, ar, auto, quote, bdi, iso, int, nameOf, civil, date, say, num, pct } = L, F = r.fields, N = F.length, col = k => pairName(L, r, k), strong = k => `<b>${auto(col(k))}</b>`, V = k => values(r.a, r.b, r.pairs[k]), marked = F.map((_, j) => r.rows.changed.some(i => r.marks[i * N + j]));
   const kept = {}, keep = (k, make) => (kept[k] ??= make()), bad = r.changed + r.onlyA + r.onlyB, met = r.same + r.changed > 0 || !r.all, W = j => keep(`w${j}`, () => where(r, j)), why = keep('why', () => causes(r));
   const sums = F.flatMap((f, j) => (f.kind === 'number' && f.how === 'sum' ? [j] : [])), main = sums.find(j => !r.totals[j].ok) ?? sums.find(j => W(j).length) ?? sums[0] ?? null;
   const first = { ...START, tab: r.changed ? 'changed' : r.onlyA ? 'onlyA' : r.onlyB ? 'onlyB' : 'same' }, small = (l, most, f) => [...l.slice(0, most).map(f), ...(l.length > most ? [T.more(int(l.length - most))] : [])];
@@ -75,7 +75,7 @@ export function view(r, names, lang, opt = {}) {
     const tool = l.length > 1 ? `<label class="pk"><span class="vh">${T.split}</span><select data-set="by" data-v="${w.pair}" autocomplete="off">${l.map(x => `<option value="${x.pair}"${x === w ? ' selected' : ''}>${esc(col(x.pair))}</option>`).join('')}</select></label>` : '';
     return `<section class="card c-gap"><div class="cap"><h3>${T.where(name)}</h3>${tool}</div><p class="sub">${text}</p>${timeline(s, f, w) ?? ranking(s, f, w)}</section>`;
   };
-  const tip = (f, w, x, o) => { const [a, b] = o(x.id); return esc([partName(w, x), ...[num(a, f), num(b, f), num(x.gap, f, true)].map((q, i) => T.tip[i](q))].join('\n')); }, chosen = (s, w, id) => s.only?.pair === w.pair && s.only.id === id;
+  const tip = (f, w, x, o) => { const [a, b] = o(x.id); return esc([partName(w, x), ...[num(a, f), num(b, f), num(x.gap, f, true)].map((q, i) => T.tip[i](iso(q)))].join('\n')); }, chosen = (s, w, id) => s.only?.pair === w.pair && s.only.id === id;
   /** What each report has in one part, for the words beside the pointer. */
   const levels = (f, w) => keep(`l${f.pair}|${w.pair}`, () => { const v = V(w.pair), m = new Map(), n = r.a.n + r.b.n, to = v.short?.to; for (let i = 0; i < n; i++) { const x = f.v.data[i]; if (Number.isNaN(x)) continue; const id = to ? to[v.ids[i]] : v.ids[i]; let q = m.get(id); if (!q) m.set(id, (q = [0, 0])); q[i < r.a.n ? 0 : 1] += x; } return id => m.get(id) ?? [NaN, NaN]; });
   const ranking = (s, f, w) => {

@@ -496,7 +496,7 @@ export function board(root, data, lang, hooks = {}) {
   };
   function receipt(r) {
     const d = el('dialog'), paper = el('div', 'rc'), x = el('button', 'x', '×'), h = el('h2', '', r.title), big = el('span', 'big', r.big), dl = el('dl'), line = html => { const q = el('p'); q.innerHTML = html; return q; };
-    d.id = 'rc'; d.className = 'live'; h.id = 'rc-h'; d.setAttribute('aria-labelledby', 'rc-h'); big.dir = 'ltr'; x.type = 'button'; x.setAttribute('aria-label', T.receipt.close); h.dir = 'auto';
+    d.id = 'rc'; d.className = 'live'; h.id = 'rc-h'; d.setAttribute('aria-labelledby', 'rc-h'); big.dir = /[\u0600-\u06ff]/.test(big.textContent) ? 'rtl' : 'ltr'; x.type = 'button'; x.setAttribute('aria-label', T.receipt.close); h.dir = 'auto';
     for (const [k, v] of r.rows) { const q = el('div'), y = el('dd', '', v); y.dir = 'auto'; q.append(el('dt', '', k), y); dl.append(q); }
     paper.append(x, h, line(r.say), big, dl);
     if (r.formula) { const pre = el('pre', '', r.formula), b = el('button', 'copy', T.receipt.copy); pre.dir = 'ltr'; b.type = 'button'; b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(r.formula); b.textContent = T.receipt.copied; } catch { getSelection().selectAllChildren(pre); } }); paper.append(el('h3', '', T.receipt.formula), pre, line(T.receipt.formulaSay(`<bdi>${esc(r.sheet)}</bdi>`)), ...(r.skips ? [line(r.skips)] : []), b); }
